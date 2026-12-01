@@ -2980,23 +2980,6 @@
     ]
   },
   {
-    "id": 488,
-    "brand": "Living Divani",
-    "name": "Agra Sofa",
-    "section": "INDOOR",
-    "category": "Sofas",
-    "qty": 1,
-    "listEur": 9055,
-    "outletEur": 4980,
-    "saleEur": 4980,
-    "discountPct": 45,
-    "dims": "200 x 90cm H:40cm",
-    "dekupe": "photos/dekupe/living-divani-agra-sofa.webp",
-    "lifes": [
-      "photos/life/living-divani-agra-sofa-life.webp"
-    ]
-  },
-  {
     "id": 489,
     "brand": "Cassina",
     "name": "Leggera 647 Outdoor Chair — Set of 12",
