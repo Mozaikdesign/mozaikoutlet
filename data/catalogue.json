@@ -1,160 +1,5 @@
 [
   {
-    "id": 621,
-    "brand": "Ceccotti",
-    "name": "Teahouse Table",
-    "section": "INDOOR",
-    "category": "Tables & Consoles",
-    "qty": 1,
-    "listEur": 8087,
-    "outletEur": 4450,
-    "saleEur": 4450,
-    "discountPct": 45,
-    "dims": "183 x 70cm H:66,5cm · American walnut",
-    "dekupe": "photos/dekupe/ceccotti-teahouse-table.webp",
-    "lifes": [
-      "photos/life/ceccotti-teahouse-2.webp",
-      "photos/life/ceccotti-teahouse-3.webp"
-    ]
-  },
-  {
-    "id": 622,
-    "brand": "Ceccotti",
-    "name": "Teahouse Chair",
-    "section": "INDOOR",
-    "category": "Chairs",
-    "qty": 4,
-    "listEur": 23083,
-    "outletEur": 12695,
-    "saleEur": 12695,
-    "discountPct": 45,
-    "dims": "59 x 59cm H:41,5/75cm · Natural leather, American walnut · İndirimli 4 adet fiyatı (1 adet: 3.173 €)",
-    "dekupe": "photos/dekupe/ceccotti-teahouse-chair.webp",
-    "lifes": [
-      "photos/life/ceccotti-teahouse-chair-2.webp",
-      "photos/life/ceccotti-teahouse-chair-3.webp"
-    ]
-  },
-  {
-    "id": 623,
-    "brand": "Ceccotti",
-    "name": "Teahouse Console",
-    "section": "INDOOR",
-    "category": "Tables & Consoles",
-    "qty": 1,
-    "listEur": 10037,
-    "outletEur": 5520,
-    "saleEur": 5520,
-    "discountPct": 45,
-    "dims": "144 x 45cm H:84cm · American walnut, sliding tray",
-    "dekupe": "photos/dekupe/ceccotti-teahouse-console.webp",
-    "lifes": [
-      "photos/life/ceccotti-teahouse-console-3.webp",
-      "photos/life/ceccotti-teahouse-console-2.webp"
-    ]
-  },
-  {
-    "id": 624,
-    "brand": "Zanotta",
-    "name": "Sacco Anatomical Easy Chair",
-    "section": "INDOOR",
-    "category": "Armchairs",
-    "qty": 1,
-    "listEur": 3320,
-    "outletEur": 1830,
-    "saleEur": 1830,
-    "discountPct": 45,
-    "dims": "80 x 80cm H:68cm · Pelle Extra cat.99 gold",
-    "dekupe": "photos/dekupe/zanotta-sacco.webp",
-    "lifes": [
-      "photos/life/zanotta-sacco-3.webp"
-    ]
-  },
-  {
-    "id": 625,
-    "brand": "Fendi Casa",
-    "name": "Ohe Table",
-    "section": "INDOOR",
-    "category": "Tables & Consoles",
-    "qty": 1,
-    "listEur": 12213,
-    "outletEur": 6720,
-    "saleEur": 6720,
-    "discountPct": 45,
-    "dims": "Ø180cm H:72cm · Green marble top",
-    "dekupe": "photos/dekupe/fendi-casa-ohe-table.webp",
-    "lifes": [
-      "photos/life/fendi-casa-ohe-2.webp"
-    ]
-  },
-  {
-    "id": 626,
-    "brand": "Fendi Casa",
-    "name": "Ohe Chair",
-    "section": "INDOOR",
-    "category": "Chairs",
-    "qty": 6,
-    "listEur": 26910,
-    "outletEur": 14800,
-    "saleEur": 14800,
-    "discountPct": 45,
-    "dims": "70 x 60cm H:44/73cm · İndirimli 6 adet fiyatı (1 adet: 2.466 €)",
-    "dekupe": "photos/dekupe/fendi-casa-ohe-chair.webp",
-    "lifes": [
-      "photos/dekupe/fendi-ohe-chair-new.webp"
-    ]
-  },
-  {
-    "id": 627,
-    "brand": "Living Divani",
-    "name": "Gala Armchair",
-    "section": "INDOOR",
-    "category": "Armchairs",
-    "qty": 2,
-    "listEur": 13822,
-    "outletEur": 7605,
-    "saleEur": 7605,
-    "discountPct": 45,
-    "dims": "95 x 90cm H:38/57cm · Leather · İndirimli 2 adet fiyatı (1 adet: 3.802 €)",
-    "dekupe": "photos/dekupe/living-divani-gala-armchair.webp",
-    "lifes": [
-      "photos/life/living-divani-gala-2.webp",
-      "photos/life/living-divani-gala-3.webp"
-    ]
-  },
-  {
-    "id": 628,
-    "brand": "Fendi Casa",
-    "name": "Efo Coffee Table",
-    "section": "INDOOR",
-    "category": "Coffee & Side Tables",
-    "qty": 1,
-    "listEur": 22057,
-    "outletEur": 12135,
-    "saleEur": 12135,
-    "discountPct": 45,
-    "dims": "2 parça: 121 x 65cm H:40,5cm + 121 x 61cm H:32cm",
-    "dekupe": "photos/dekupe/fendi-casa-efo-coffee-table.webp",
-    "lifes": []
-  },
-  {
-    "id": 629,
-    "brand": "Acerbis",
-    "name": "Free System Sofa",
-    "section": "INDOOR",
-    "category": "Sofas",
-    "qty": 1,
-    "listEur": 28210,
-    "outletEur": 15515,
-    "saleEur": 15515,
-    "discountPct": 45,
-    "dims": "400 x 200cm H:39/74cm",
-    "dekupe": "photos/dekupe/acerbis-freesystem-sofa.webp",
-    "lifes": [
-      "photos/life/acerbis-freesystem-2.webp"
-    ]
-  },
-  {
     "id": 3,
     "brand": "Gallotti & Radice",
     "name": "Evolis Next Sofa",
@@ -4745,6 +4590,161 @@
     "dekupe": "photos/dekupe/paola-lenti-smile-container-pouf.webp",
     "lifes": [
       "photos/life/paola-lenti-smile-container-pouf-life.webp"
+    ]
+  },
+  {
+    "id": 621,
+    "brand": "Ceccotti",
+    "name": "Teahouse Table",
+    "section": "INDOOR",
+    "category": "Tables & Consoles",
+    "qty": 1,
+    "listEur": 8087,
+    "outletEur": 4450,
+    "saleEur": 4450,
+    "discountPct": 45,
+    "dims": "183 x 70cm H:66,5cm · American walnut",
+    "dekupe": "photos/dekupe/ceccotti-teahouse-table.webp",
+    "lifes": [
+      "photos/life/ceccotti-teahouse-2.webp",
+      "photos/life/ceccotti-teahouse-3.webp"
+    ]
+  },
+  {
+    "id": 622,
+    "brand": "Ceccotti",
+    "name": "Teahouse Chair",
+    "section": "INDOOR",
+    "category": "Chairs",
+    "qty": 4,
+    "listEur": 23083,
+    "outletEur": 12695,
+    "saleEur": 12695,
+    "discountPct": 45,
+    "dims": "59 x 59cm H:41,5/75cm · Natural leather, American walnut · İndirimli 4 adet fiyatı (1 adet: 3.173 €)",
+    "dekupe": "photos/dekupe/ceccotti-teahouse-chair.webp",
+    "lifes": [
+      "photos/life/ceccotti-teahouse-chair-2.webp",
+      "photos/life/ceccotti-teahouse-chair-3.webp"
+    ]
+  },
+  {
+    "id": 623,
+    "brand": "Ceccotti",
+    "name": "Teahouse Console",
+    "section": "INDOOR",
+    "category": "Tables & Consoles",
+    "qty": 1,
+    "listEur": 10037,
+    "outletEur": 5520,
+    "saleEur": 5520,
+    "discountPct": 45,
+    "dims": "144 x 45cm H:84cm · American walnut, sliding tray",
+    "dekupe": "photos/dekupe/ceccotti-teahouse-console.webp",
+    "lifes": [
+      "photos/life/ceccotti-teahouse-console-3.webp",
+      "photos/life/ceccotti-teahouse-console-2.webp"
+    ]
+  },
+  {
+    "id": 624,
+    "brand": "Zanotta",
+    "name": "Sacco Anatomical Easy Chair",
+    "section": "INDOOR",
+    "category": "Armchairs",
+    "qty": 1,
+    "listEur": 3320,
+    "outletEur": 1830,
+    "saleEur": 1830,
+    "discountPct": 45,
+    "dims": "80 x 80cm H:68cm · Pelle Extra cat.99 gold",
+    "dekupe": "photos/dekupe/zanotta-sacco.webp",
+    "lifes": [
+      "photos/life/zanotta-sacco-3.webp"
+    ]
+  },
+  {
+    "id": 625,
+    "brand": "Fendi Casa",
+    "name": "Ohe Table",
+    "section": "INDOOR",
+    "category": "Tables & Consoles",
+    "qty": 1,
+    "listEur": 12213,
+    "outletEur": 6720,
+    "saleEur": 6720,
+    "discountPct": 45,
+    "dims": "Ø180cm H:72cm · Green marble top",
+    "dekupe": "photos/dekupe/fendi-casa-ohe-table.webp",
+    "lifes": [
+      "photos/life/fendi-casa-ohe-2.webp"
+    ]
+  },
+  {
+    "id": 626,
+    "brand": "Fendi Casa",
+    "name": "Ohe Chair",
+    "section": "INDOOR",
+    "category": "Chairs",
+    "qty": 6,
+    "listEur": 26910,
+    "outletEur": 14800,
+    "saleEur": 14800,
+    "discountPct": 45,
+    "dims": "70 x 60cm H:44/73cm · İndirimli 6 adet fiyatı (1 adet: 2.466 €)",
+    "dekupe": "photos/dekupe/fendi-casa-ohe-chair.webp",
+    "lifes": [
+      "photos/dekupe/fendi-ohe-chair-new.webp"
+    ]
+  },
+  {
+    "id": 627,
+    "brand": "Living Divani",
+    "name": "Gala Armchair",
+    "section": "INDOOR",
+    "category": "Armchairs",
+    "qty": 2,
+    "listEur": 13822,
+    "outletEur": 7605,
+    "saleEur": 7605,
+    "discountPct": 45,
+    "dims": "95 x 90cm H:38/57cm · Leather · İndirimli 2 adet fiyatı (1 adet: 3.802 €)",
+    "dekupe": "photos/dekupe/living-divani-gala-armchair.webp",
+    "lifes": [
+      "photos/life/living-divani-gala-2.webp",
+      "photos/life/living-divani-gala-3.webp"
+    ]
+  },
+  {
+    "id": 628,
+    "brand": "Fendi Casa",
+    "name": "Efo Coffee Table",
+    "section": "INDOOR",
+    "category": "Coffee & Side Tables",
+    "qty": 1,
+    "listEur": 22057,
+    "outletEur": 12135,
+    "saleEur": 12135,
+    "discountPct": 45,
+    "dims": "2 parça: 121 x 65cm H:40,5cm + 121 x 61cm H:32cm",
+    "dekupe": "photos/dekupe/fendi-casa-efo-coffee-table.webp",
+    "lifes": []
+  },
+  {
+    "id": 629,
+    "brand": "Acerbis",
+    "name": "Free System Sofa",
+    "section": "INDOOR",
+    "category": "Sofas",
+    "qty": 1,
+    "listEur": 28210,
+    "outletEur": 15515,
+    "saleEur": 15515,
+    "discountPct": 45,
+    "dims": "400 x 200cm H:39/74cm",
+    "dekupe": "photos/dekupe/acerbis-freesystem-sofa.webp",
+    "lifes": [
+      "photos/life/acerbis-freesystem-2.webp"
     ]
   }
 ]
