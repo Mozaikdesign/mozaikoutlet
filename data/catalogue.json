@@ -246,25 +246,6 @@
     ]
   },
   {
-    "id": 52,
-    "brand": "Vitra",
-    "name": "Eames Coffee Table",
-    "section": "INDOOR",
-    "category": "Coffee & Side Tables",
-    "qty": 1,
-    "listEur": 2148,
-    "outletEur": 1505,
-    "saleEur": 1185,
-    "discountPct": 45,
-    "dims": "76x76cm H:39cm · Carrara marble top · Black ash base",
-    "dekupe": "photos/dekupe/vitra-eames-coffee-table.webp",
-    "lifes": [
-      "photos/life/vitra-eames-coffee-table-life1.webp",
-      "photos/life/vitra-eames-coffee-table-life2.webp",
-      "photos/life/vitra-eames-coffee-table-life3.webp"
-    ]
-  },
-  {
     "id": 57,
     "brand": "Gallotti & Radice",
     "name": "Arch Low Table",
@@ -2040,36 +2021,6 @@
     ]
   },
   {
-    "id": 364,
-    "brand": "Flexform",
-    "name": "Eaton Coffee Table",
-    "section": "INDOOR",
-    "category": "Coffee & Side Tables",
-    "qty": 1,
-    "listEur": 2100,
-    "outletEur": 1155,
-    "saleEur": 1155,
-    "discountPct": 45,
-    "dims": "Ø36 cm H:46cm",
-    "dekupe": "photos/dekupe/flexform-eaton-coffee-table-36.webp",
-    "lifes": []
-  },
-  {
-    "id": 365,
-    "brand": "Flexform",
-    "name": "Eaton Coffee Table",
-    "section": "INDOOR",
-    "category": "Coffee & Side Tables",
-    "qty": 1,
-    "listEur": 2800,
-    "outletEur": 1540,
-    "saleEur": 1540,
-    "discountPct": 45,
-    "dims": "70 x 50 cm H:27cm",
-    "dekupe": "photos/dekupe/flexform-eaton-coffee-table-70b.webp",
-    "lifes": []
-  },
-  {
     "id": 368,
     "brand": "Davide Groppi",
     "name": "TeTaTet Table Lamp",
@@ -2786,24 +2737,6 @@
     ]
   },
   {
-    "id": 481,
-    "brand": "Cassina",
-    "name": "Sengu Sofa",
-    "section": "INDOOR",
-    "category": "Sofas",
-    "qty": 1,
-    "listEur": 25944,
-    "outletEur": 14270,
-    "saleEur": 14270,
-    "discountPct": 45,
-    "dims": "350 x 250cm H:37/65cm",
-    "dekupe": "photos/dekupe/cassina-sengu-sofa.webp",
-    "lifes": [
-      "photos/life/cassina-sengu-sofa-life.webp",
-      "photos/life/cassina-sengu-sofa-life-2.webp"
-    ]
-  },
-  {
     "id": 486,
     "brand": "Brokis",
     "name": "Big One Pendant",
@@ -3362,24 +3295,6 @@
     ]
   },
   {
-    "id": 526,
-    "brand": "Maxalto",
-    "name": "Loto Small Table",
-    "section": "INDOOR",
-    "category": "Coffee & Side Tables",
-    "qty": 1,
-    "listEur": 1472,
-    "outletEur": 810,
-    "saleEur": 810,
-    "discountPct": 45,
-    "dims": "Ø35cm H:44cm",
-    "dekupe": "photos/dekupe/maxalto-loto-small-table-black.webp",
-    "lifes": [
-      "photos/life/maxalto-loto-small-table-group.webp",
-      "photos/life/maxalto-loto-small-table-black-life.webp"
-    ]
-  },
-  {
     "id": 527,
     "brand": "Maxalto",
     "name": "Loto Small Table",
@@ -3561,23 +3476,6 @@
     "dekupe": "photos/dekupe/moroso-gogan-armchair.webp",
     "lifes": [
       "photos/life/moroso-gogan-armchair-life.webp"
-    ]
-  },
-  {
-    "id": 544,
-    "brand": "B&B Italia",
-    "name": "Eryt Armchair",
-    "section": "INDOOR",
-    "category": "Armchairs",
-    "qty": 2,
-    "listEur": 10384,
-    "outletEur": 5715,
-    "saleEur": 5715,
-    "discountPct": 45,
-    "dims": "74 x 64cm H:36/67cm · 1 adet: 2857 €",
-    "dekupe": "photos/dekupe/bb-italia-eryt-armchair.webp",
-    "lifes": [
-      "photos/life/bb-italia-eryt-armchair-life.webp"
     ]
   },
   {
@@ -4027,23 +3925,6 @@
     }
   },
   {
-    "id": 586,
-    "brand": "B&B Italia",
-    "name": "Le Bambole Sofa",
-    "section": "INDOOR",
-    "category": "Sofas",
-    "qty": 1,
-    "listEur": 10131,
-    "outletEur": 5575,
-    "saleEur": 5575,
-    "discountPct": 45,
-    "dims": "244 × 116 cm, H 42 / 75 cm",
-    "dekupe": "photos/dekupe/bb-italia-le-bambole-sofa.webp",
-    "lifes": [
-      "photos/life/bb-italia-le-bambole-sofa-life.webp"
-    ]
-  },
-  {
     "id": 587,
     "brand": "B&B Italia",
     "name": "Tortello Sofa",
@@ -4078,27 +3959,6 @@
     ]
   },
   {
-    "id": 589,
-    "brand": "Cassina",
-    "name": "Dudet Chair",
-    "section": "INDOOR",
-    "category": "Chairs",
-    "qty": 6,
-    "listEur": 12060,
-    "outletEur": 6635,
-    "saleEur": 6635,
-    "discountPct": 45,
-    "dims": "60 × 51 cm, H 46 / 75 cm",
-    "dekupe": "photos/dekupe/cassina-dudet-chair.webp",
-    "lifes": [
-      "photos/life/cassina-dudet-chair-life.webp"
-    ],
-    "note": {
-      "tr": "6 adet fiyatıdır — adet fiyatı 1.105 €.",
-      "en": "Price for 6 — €1,105 each."
-    }
-  },
-  {
     "id": 591,
     "brand": "Knoll",
     "name": "Spark Chair",
@@ -4112,22 +3972,6 @@
     "dekupe": "photos/dekupe/knoll-spark-chair.webp",
     "lifes": [
       "photos/life/knoll-spark-chair-life.webp"
-    ]
-  },
-  {
-    "id": 592,
-    "brand": "Vitra",
-    "name": "Tip Ton Chair Red",
-    "section": "OFFICE",
-    "category": "Chairs",
-    "qty": 1,
-    "listEur": 275,
-    "outletEur": 165,
-    "saleEur": 165,
-    "discountPct": 40,
-    "dekupe": "photos/dekupe/vitra-tipton-chair-red.webp",
-    "lifes": [
-      "photos/life/vitra-tipton-chair-red-life.webp"
     ]
   },
   {
@@ -4745,6 +4589,112 @@
     "dekupe": "photos/dekupe/acerbis-freesystem-sofa.webp",
     "lifes": [
       "photos/life/acerbis-freesystem-2.webp"
+    ]
+  },
+  {
+    "id": 630,
+    "brand": "Knoll",
+    "name": "Side Chair Black Cowhide",
+    "section": "INDOOR",
+    "category": "Chairs",
+    "qty": 3,
+    "listEur": 4311,
+    "outletEur": 2375,
+    "saleEur": 2375,
+    "discountPct": 45,
+    "dims": "54 x 58cm H:46/73cm",
+    "dekupe": "photos/dekupe/knoll-side-chair-black-cowhide.webp",
+    "lifes": [
+      "photos/life/knoll-side-chair-black-cowhide-life.webp"
+    ],
+    "note": {
+      "tr": "3 adet fiyatıdır — adet fiyatı 791 €.",
+      "en": "Price for 3 — €791 each."
+    }
+  },
+  {
+    "id": 631,
+    "brand": "Andreu World",
+    "name": "Costa Chair",
+    "section": "INDOOR",
+    "category": "Chairs",
+    "qty": 1,
+    "listEur": 930,
+    "outletEur": 515,
+    "saleEur": 515,
+    "discountPct": 45,
+    "dims": "52,5 x 50cm H:64/89cm",
+    "dekupe": "photos/dekupe/andreu-world-costa-chair.webp",
+    "lifes": [
+      "photos/life/andreu-world-costa-chair-life.webp"
+    ]
+  },
+  {
+    "id": 632,
+    "brand": "Cimento",
+    "name": "Zaccaria Stool",
+    "section": "OUTDOOR",
+    "category": "Outdoor Accents",
+    "qty": 1,
+    "listEur": 3560,
+    "outletEur": 1960,
+    "saleEur": 1960,
+    "discountPct": 45,
+    "dims": "45 x 48cm H:56cm",
+    "dekupe": "photos/dekupe/cimento-zaccaria-stool.webp",
+    "lifes": [
+      "photos/life/cimento-zaccaria-stool-life.webp"
+    ]
+  },
+  {
+    "id": 633,
+    "brand": "Roda",
+    "name": "Root Side Table",
+    "section": "OUTDOOR",
+    "category": "Outdoor Tables",
+    "qty": 1,
+    "listEur": 1434,
+    "outletEur": 790,
+    "saleEur": 790,
+    "discountPct": 45,
+    "dims": "Ø45cm H:45cm",
+    "dekupe": "photos/dekupe/roda-root-side-table.webp",
+    "lifes": [
+      "photos/life/roda-root-side-table-life.webp"
+    ]
+  },
+  {
+    "id": 634,
+    "brand": "Cassina",
+    "name": "Utrecht Armchair",
+    "section": "INDOOR",
+    "category": "Armchairs",
+    "qty": 1,
+    "listEur": 4440,
+    "outletEur": 2445,
+    "saleEur": 2445,
+    "discountPct": 45,
+    "dims": "64 x 85cm H:37/70cm",
+    "dekupe": "photos/dekupe/cassina-utrecht-armchair.webp",
+    "lifes": [
+      "photos/life/cassina-utrecht-armchair-life.webp"
+    ]
+  },
+  {
+    "id": 635,
+    "brand": "Gandia Blasco",
+    "name": "Hos Lounge Chair + Footrest",
+    "section": "OUTDOOR",
+    "category": "Outdoor Seating",
+    "qty": 1,
+    "listEur": 12000,
+    "outletEur": 6600,
+    "saleEur": 6600,
+    "discountPct": 45,
+    "dims": "Lounge chair 118 x 86cm H:23/35/74cm · Footrest 68 x 86cm H:31/35cm",
+    "dekupe": "photos/dekupe/gandia-blasco-hos.webp",
+    "lifes": [
+      "photos/life/gandia-blasco-hos-life.webp"
     ]
   }
 ]
