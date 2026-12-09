@@ -1540,23 +1540,6 @@
     "lifes": []
   },
   {
-    "id": 305,
-    "brand": "Tobias Grau",
-    "name": "Niceone Hanging Lamp (3'lü)",
-    "section": "LIGHTING",
-    "category": "Pendants & Chandeliers",
-    "qty": 1,
-    "listEur": 2325,
-    "outletEur": 1510,
-    "saleEur": 1510,
-    "discountPct": 35,
-    "dims": "",
-    "dekupe": "photos/dekupe/tobias-grau-niceone-3.webp",
-    "lifes": [
-      "photos/life/tobias-grau-niceone-3-life.webp"
-    ]
-  },
-  {
     "id": 306,
     "brand": "Moooi",
     "name": "Raimond II (R89)",
@@ -4664,23 +4647,6 @@
     ]
   },
   {
-    "id": 634,
-    "brand": "Cassina",
-    "name": "Utrecht Armchair",
-    "section": "INDOOR",
-    "category": "Armchairs",
-    "qty": 1,
-    "listEur": 4440,
-    "outletEur": 2445,
-    "saleEur": 2445,
-    "discountPct": 45,
-    "dims": "64 x 85cm H:37/70cm",
-    "dekupe": "photos/dekupe/cassina-utrecht-armchair.webp",
-    "lifes": [
-      "photos/life/cassina-utrecht-armchair-life.webp"
-    ]
-  },
-  {
     "id": 635,
     "brand": "Gandia Blasco",
     "name": "Hos Lounge Chair + Footrest",
@@ -4696,5 +4662,98 @@
     "lifes": [
       "photos/life/gandia-blasco-hos-life.webp"
     ]
+  },
+  {
+    "id": 636,
+    "brand": "Cassina",
+    "name": "Monta Table",
+    "section": "INDOOR",
+    "category": "Coffee & Side Tables",
+    "qty": 1,
+    "listEur": 12780,
+    "outletEur": 7030,
+    "saleEur": 7030,
+    "discountPct": 45,
+    "dims": "165 x 128cm H:34cm",
+    "dekupe": "photos/dekupe/cassina-monta-table.webp",
+    "lifes": []
+  },
+  {
+    "id": 637,
+    "brand": "B&B Italia",
+    "name": "Doyl Chair",
+    "section": "INDOOR",
+    "category": "Chairs",
+    "qty": 8,
+    "listEur": 15792,
+    "outletEur": 8685,
+    "saleEur": 8685,
+    "discountPct": 45,
+    "dims": "48 x 53cm H:47,5/80cm · İndirimli 8 adet fiyatı (1 adet: 1.085 €)",
+    "dekupe": "photos/dekupe/bb-italia-doyl-chair.webp",
+    "lifes": []
+  },
+  {
+    "id": 638,
+    "brand": "B&B Italia",
+    "name": "Nooch Sofa",
+    "section": "OUTDOOR",
+    "category": "Outdoor Seating",
+    "qty": 1,
+    "listEur": 27592,
+    "outletEur": 15175,
+    "saleEur": 15175,
+    "discountPct": 45,
+    "dims": "420 x 195cm H:43/63cm",
+    "dekupe": "photos/dekupe/bb-italia-nooch-sofa.webp",
+    "lifes": []
+  },
+  {
+    "id": 639,
+    "brand": "B&B Italia",
+    "name": "Nooch Coffee Table",
+    "section": "OUTDOOR",
+    "category": "Outdoor Tables",
+    "qty": 1,
+    "listEur": 5411,
+    "outletEur": 2980,
+    "saleEur": 2980,
+    "discountPct": 45,
+    "dims": "136 x 95cm H:24cm",
+    "dekupe": "photos/dekupe/bb-nooch-outdoor-coffee-table.webp",
+    "lifes": [
+      "photos/life/bb-nooch-outdoor-coffee-table-life.webp",
+      "photos/life/bb-nooch-outdoor-coffee-table-life2.webp"
+    ]
+  },
+  {
+    "id": 640,
+    "brand": "Promemoria",
+    "name": "Rachele Armchair",
+    "section": "INDOOR",
+    "category": "Armchairs",
+    "qty": 2,
+    "listEur": 17576,
+    "outletEur": 9666,
+    "saleEur": 9666,
+    "discountPct": 45,
+    "dims": "56 x 62cm H:63cm · İndirimli 2 adet fiyatı (1 adet: 4.833 €)",
+    "dekupe": "photos/dekupe/promemoria-rachele-armchair.webp",
+    "lifes": []
+  },
+  {
+    "id": 641,
+    "brand": "MDF Italia",
+    "name": "Peggy Armchair & Pouf",
+    "section": "INDOOR",
+    "category": "Armchairs",
+    "qty": 1,
+    "listEur": 7025,
+    "outletEur": 3865,
+    "saleEur": 3865,
+    "discountPct": 45,
+    "dims": "110 x 89cm H:39/74cm",
+    "dekupe": "photos/dekupe/mdf-italia-peggy-armchair-pouf.webp",
+    "lifes": []
   }
 ]
