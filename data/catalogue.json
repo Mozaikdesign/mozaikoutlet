@@ -3796,9 +3796,9 @@
     "saleEur": 25715,
     "discountPct": 45,
     "dims": "407 x 371cm H:42/88cm",
-    "dekupe": "photos/dekupe/flexform-harper-sofa.webp",
+    "dekupe": "photos/dekupe/flexform-harper-sofa-v2.webp",
     "lifes": [
-      "photos/life/flexform-harper-sofa-life.webp"
+      "photos/life/flexform-harper-sofa-life-v2.webp"
     ]
   },
   {
@@ -4541,21 +4541,6 @@
       "photos/life/living-divani-gala-2.webp",
       "photos/life/living-divani-gala-3.webp"
     ]
-  },
-  {
-    "id": 628,
-    "brand": "Fendi Casa",
-    "name": "Efo Coffee Table",
-    "section": "INDOOR",
-    "category": "Coffee & Side Tables",
-    "qty": 1,
-    "listEur": 22057,
-    "outletEur": 12135,
-    "saleEur": 12135,
-    "discountPct": 45,
-    "dims": "2 parça: 121 x 65cm H:40,5cm + 121 x 61cm H:32cm",
-    "dekupe": "photos/dekupe/fendi-casa-efo-coffee-table.webp",
-    "lifes": []
   },
   {
     "id": 629,
