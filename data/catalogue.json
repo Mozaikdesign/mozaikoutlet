@@ -1118,23 +1118,6 @@
     ]
   },
   {
-    "id": 254,
-    "brand": "ClassiCon",
-    "name": "Mars Chair",
-    "section": "INDOOR",
-    "category": "Chairs",
-    "qty": 6,
-    "listEur": 26712,
-    "outletEur": 18700,
-    "saleEur": 18700,
-    "discountPct": 30,
-    "dims": "48 x 55 cm H:75cm · İndirimli 6 adet fiyatı:",
-    "dekupe": "photos/dekupe/classicon-mars-chair.webp",
-    "lifes": [
-      "photos/life/classicon-mars-chair-life.webp"
-    ]
-  },
-  {
     "id": 258,
     "brand": "B&B Italia",
     "name": "Overscale Flames",
