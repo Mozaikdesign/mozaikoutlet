@@ -4543,21 +4543,6 @@
     ]
   },
   {
-    "id": 628,
-    "brand": "Fendi Casa",
-    "name": "Efo Coffee Table",
-    "section": "INDOOR",
-    "category": "Coffee & Side Tables",
-    "qty": 1,
-    "listEur": 22057,
-    "outletEur": 12135,
-    "saleEur": 12135,
-    "discountPct": 45,
-    "dims": "2 parça: 121 x 65cm H:40,5cm + 121 x 61cm H:32cm",
-    "dekupe": "photos/dekupe/fendi-casa-efo-coffee-table.webp",
-    "lifes": []
-  },
-  {
     "id": 629,
     "brand": "Acerbis",
     "name": "Free System Sofa",
