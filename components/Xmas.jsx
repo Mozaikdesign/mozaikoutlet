@@ -1,8 +1,6 @@
 /* global React */
 /* New Year music: "Jingle Bells" (public-domain melody) played as soft bells
-   with the Web Audio API, so no music file is needed. Browsers don't allow
-   sound before the visitor interacts; it never starts by itself and
-   so it never starts by itself: visitors turn it on/off with the round button. */
+   with the Web Audio API. It never starts by itself: visitors turn it on/off with the round button. */
 (function () {
   const { useState, useEffect, useRef } = React;
   const N = { C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.0, A4: 440.0, C5: 523.25 };
