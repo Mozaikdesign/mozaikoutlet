@@ -120,10 +120,9 @@ function TopBar({ onSearch, searchQuery, cartCount, onBagClick, onOpenFilters, o
    from the catalogue, so it stays current with the weekly updates. */
 const MEGA_SECTIONS = { indoor: 'INDOOR', outdoor: 'OUTDOOR', lighting: 'LIGHTING', office: 'OFFICE' };
 const MEGA_BANDS = [
-  { key: '60-plus', tr: '%60 ve üzeri', en: '60% and more', test: p => p.discountPct >= 60 },
-  { key: '45-59', tr: '%45–59', en: '45–59%', test: p => p.discountPct >= 45 && p.discountPct < 60 },
   { key: '30-44', tr: '%30–44', en: '30–44%', test: p => p.discountPct >= 30 && p.discountPct < 45 },
-  { key: '15-29', tr: '%15–29', en: '15–29%', test: p => p.discountPct >= 15 && p.discountPct < 30 },
+  { key: '45-59', tr: '%45–59', en: '45–59%', test: p => p.discountPct >= 45 && p.discountPct < 60 },
+  { key: '60-plus', tr: '%60 ve üzeri', en: '60% and more', test: p => p.discountPct >= 60 },
 ];
 function MegaMenu({ kind, products, onPick, onClose }) {
   const { t, lang } = useI18n();
@@ -250,12 +249,11 @@ function BrandStrip({ products }) {
    One card per discount band; photos, counts and bands come straight
    from the catalogue, so it updates itself with the weekly changes. */
 const DISCOUNT_BANDS = [
-  { key: '70-plus', min: 70, max: 100 },
-  { key: '60-69',  min: 60, max: 69 },
-  { key: '50-59',  min: 50, max: 59 },
-  { key: '40-49',  min: 40, max: 49 },
   { key: '30-39',  min: 30, max: 39 },
-  { key: 'under-30', min: 0, max: 29 },
+  { key: '40-49',  min: 40, max: 49 },
+  { key: '50-59',  min: 50, max: 59 },
+  { key: '60-69',  min: 60, max: 69 },
+  { key: '70-plus', min: 70, max: 100 },
 ];
 window.DISCOUNT_BANDS = DISCOUNT_BANDS;
 
