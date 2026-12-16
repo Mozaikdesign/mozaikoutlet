@@ -2497,3 +2497,21 @@ body, body *:not(svg):not(path) { font-family: var(--sans) !important; font-styl
 }
 .xmas-music.is-on { animation: xmasPulse 1.8s ease-in-out infinite; }
 @keyframes xmasPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(196,30,46,0.45); } 50% { box-shadow: 0 0 0 10px rgba(196,30,46,0); } }
+/* Banner: smaller, and the cutouts keep flowing (no pause on hover) */
+.outlet-banner { min-height: 0; height: 400px; grid-template-columns: 1.25fr 14px 1fr; }
+.outlet-banner:hover .outlet-banner__strip { animation-play-state: running; }
+.outlet-banner__rows { gap: 14px; padding: 26px 0; }
+.outlet-banner__item { width: 96px; height: 96px; }
+.outlet-banner__strip { gap: 40px; animation-duration: 45s; }
+.outlet-banner__row--1 .outlet-banner__strip { animation-duration: 52s; }
+.outlet-banner__row--2 .outlet-banner__strip { animation-duration: 40s; }
+.outlet-banner__text { padding: 28px 6% 28px 7%; }
+.outlet-banner__title { font-size: clamp(20px, 1.8vw, 28px); padding: 10px 20px; margin-bottom: 18px; }
+.outlet-banner__text p { font-size: 15px; line-height: 1.6; margin-bottom: 10px; }
+.outlet-banner__cta { margin-top: 12px; padding: 13px 30px; min-width: 220px; font-size: 14px; }
+@keyframes obSnow { from { transform: translateY(-10px); } to { transform: translateY(420px); } }
+@media (max-width: 1100px) {
+  .outlet-banner { height: auto; grid-template-columns: 1fr; }
+  .outlet-banner__item { width: 80px; height: 80px; }
+  .outlet-banner__text { padding: 28px 20px 22px; }
+}
