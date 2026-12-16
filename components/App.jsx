@@ -372,12 +372,39 @@ function App() {
           </div>
 
           <section className="catalogue-main__grid-wrap">
-            <div className="catalogue-main__breadcrumb">
-              <span>{filters.section === 'All' ? t.breadcrumb.whole : (filters.section === 'INDOOR' ? t.hero.indoorTitle : (filters.section === 'LIGHTING' ? t.hero.lightingTitle : t.hero.outdoorTitle))}</span>
-              {filters.category && <span> · {filters.category}</span>}
-              {filters.brand && <span> · {filters.brand}</span>}
-              <strong>{visible.length} {t.breadcrumb.pieces}</strong>
-            </div>
+            {(() => {
+              const tr = lang === 'tr';
+              const secLabel = { INDOOR: t.hero.indoorTitle, OUTDOOR: t.hero.outdoorTitle, LIGHTING: t.hero.lightingTitle, OFFICE: t.hero.officeTitle };
+              const band = filters.discountBand && filters.discountBand !== 'any' ? filters.discountBand : null;
+              const bandLabel = band && (/plus$/.test(band) ? (tr ? `%${parseInt(band)} ve üzeri indirim` : `${parseInt(band)}%+ off`)
+                : band === 'under-30' ? (tr ? '%30 altı indirim' : 'under 30% off')
+                : (tr ? `%${band.replace('-', '–')} indirim` : `${band.replace('-', '–')}% off`));
+              const parts = [
+                filters.section !== 'All' && secLabel[filters.section],
+                filters.category,
+                filters.categories && filters.categories.length && filters.categories.join(', '),
+                filters.brand,
+                bandLabel,
+                searchQuery && `“${searchQuery}”`,
+              ].filter(Boolean);
+              return (
+                <div className="catalogue-main__breadcrumb">
+                  <div className="crumbs">
+                    {parts.length === 0
+                      ? <span className="crumbs__current">{t.breadcrumb.whole}</span>
+                      : parts.map((x, i) => (
+                          <span key={i} className={i === parts.length - 1 ? 'crumbs__current' : 'crumbs__part'}>{x}</span>
+                        ))}
+                    {parts.length > 0 && (
+                      <button type="button" className="crumbs__all" onClick={resetFilters}>
+                        {tr ? 'Tümü' : 'All'} <span aria-hidden="true">×</span>
+                      </button>
+                    )}
+                  </div>
+                  <strong>{visible.length} {t.breadcrumb.pieces}</strong>
+                </div>
+              );
+            })()}
 
             {view === 'grid' && (
               <div className={'grid grid--' + tweaks.density}>

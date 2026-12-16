@@ -2556,3 +2556,19 @@ body, body *:not(svg):not(path) { font-family: var(--sans) !important; font-styl
   .selection__hero-name { font-size: 16px; }
   .selection__hero-price { font-size: 15px; }
 }
+/* Breadcrumb shows what's selected + quick "Tümü" to clear */
+.catalogue-main__breadcrumb { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.crumbs { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; }
+.crumbs__part { font-size: 14px; opacity: 0.75; }
+.crumbs__part::after { content: '›'; margin-left: 10px; opacity: 0.6; }
+.crumbs__current { font-size: 22px; font-weight: 500; letter-spacing: -0.01em; }
+.crumbs__all {
+  margin-left: 8px; display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px;
+  border: 1px solid currentColor; border-radius: 999px; font-size: 12px; font-weight: 500;
+  letter-spacing: 0.1em; text-transform: uppercase; color: inherit;
+}
+.crumbs__all:hover { background: #fff; color: #7d1418; border-color: #fff; }
+.catalogue-zone:not(.is-xmas) .crumbs__all:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+@media (max-width: 720px) { .crumbs__current { font-size: 18px; } }
+.catalogue-main { scroll-margin-top: 104px; }
+@media (max-width: 720px) { .catalogue-main { scroll-margin-top: 150px; } }
