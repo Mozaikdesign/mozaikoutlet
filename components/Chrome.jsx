@@ -336,14 +336,16 @@ function BrandCarousel({ products, onBand, onAll }) {
    a red striped divider and a red title block (Silvera-style holiday edit).
    Only cutouts whose corners are white are used, checked in the browser,
    so it keeps working with every weekly catalogue update. */
-function useWhiteCutouts(products, limit) {
+function useWhiteCutouts(products, limit, maxCheck = 90) {
   const [list, setList] = useState([]);
   React.useEffect(() => {
-    let alive = true;
-    const cands = products.filter(p => p.dekupe).slice(0, 90);
+    let alive = true, finished = false;
+    const cands = products.filter(p => p.dekupe).slice(0, maxCheck);
     const ok = [];
     let pending = cands.length;
-    const done = () => { if (--pending === 0 && alive) setList(ok.slice(0, limit)); };
+    const finish = () => { if (alive && !finished) { finished = true; setList(ok.slice(0, limit)); } };
+    const done = () => { if (--pending <= 0) finish(); };
+    const guard = setTimeout(finish, 5000); // never wait forever on a slow photo
     cands.forEach(p => {
       const img = new Image();
       img.onload = () => {
@@ -351,6 +353,8 @@ function useWhiteCutouts(products, limit) {
           const c = document.createElement('canvas'); const w = 24, h = 24; c.width = w; c.height = h;
           const ctx = c.getContext('2d'); ctx.drawImage(img, 0, 0, w, h);
           const d = ctx.getImageData(0, 0, w, h).data;
+          let opaque = false; for (let i = 3; i < d.length; i += 4) if (d[i] > 10) { opaque = true; break; }
+          if (!opaque) return; // placeholder while the real photo loads: wait for the next load
           const px = (x, y) => { const i = (y * w + x) * 4; return d[i + 3] < 10 ? 255 : Math.min(d[i], d[i + 1], d[i + 2]); };
           const pts = [[0,0],[w-1,0],[0,h-1],[w-1,h-1],[w>>1,0],[w>>1,h-1],[0,h>>1],[w-1,h>>1]];
           if (pts.every(([x, y]) => px(x, y) > 236)) ok.push(p);
@@ -360,9 +364,9 @@ function useWhiteCutouts(products, limit) {
       img.onerror = done;
       img.src = p.dekupe;
     });
-    if (!cands.length) setList([]);
-    return () => { alive = false; };
-  }, [products, limit]);
+    if (!cands.length) finish();
+    return () => { alive = false; clearTimeout(guard); };
+  }, [products, limit, maxCheck]);
   return list;
 }
 
@@ -409,29 +413,31 @@ function OutletBanner({ products, onOpen, onExplore }) {
    with a title, short text, "Tüm ürünler" link, a big lifestyle photo and
    4 pieces. Filled from the catalogue, so it follows the weekly updates. */
 const SELECTIONS = [
-  { key: 'sofas', cats: ['Sofas'], tr: ['Kanepeler', 'Showroom’dan oturma grupları: modüler kanepeler, şezlonglar ve ikonik tasarımlar. Her biri tek parça, ilk gelen alır.'], en: ['Sofas', 'Showroom seating: modular sofas, chaises and design icons. One of each, first come first served.'] },
-  { key: 'armchairs', cats: ['Armchairs', 'Poufs & Ottomans'], tr: ['Koltuklar', 'Okuma köşesi ya da salonun yıldızı olacak berjerler ve tekli koltuklar, outlet fiyatlarıyla.'], en: ['Armchairs', 'Lounge and accent chairs for a reading corner or the centre of the room, at outlet prices.'] },
-  { key: 'lighting', section: 'LIGHTING', tr: ['Aydınlatma', 'Masa, lambader ve sarkıt aydınlatmalar. Flos, Artemide ve daha fazlasından ışığı tasarımla buluşturan parçalar.'], en: ['Lighting', 'Table, floor and pendant lights: pieces where light meets design.'] },
-  { key: 'tables', cats: ['Coffee & Side Tables', 'Tables & Consoles'], tr: ['Masalar & Sehpalar', 'Yemek masaları, konsollar ve orta sehpalar. Mekânı tamamlayan, zamansız yüzeyler.'], en: ['Tables', 'Dining tables, consoles and coffee tables: timeless surfaces that complete a room.'] },
-  { key: 'chairs', cats: ['Chairs'], tr: ['Sandalyeler', 'Yemek masası, çalışma alanı ya da kafe için ikonik sandalyeler. Bazıları set halinde.'], en: ['Chairs', 'Iconic chairs for dining, work or hospitality. Some come as sets.'] },
-  { key: 'outdoor', section: 'OUTDOOR', tr: ['Dış Mekan', 'Teras, bahçe ve havuz başı için dayanıklı ve şık dış mekan mobilyaları.'], en: ['Outdoor', 'Durable, elegant furniture for terraces, gardens and poolside.'] },
+  { key: 'sofas', hero: 4, cats: ['Sofas'], tr: ['Kanepeler', 'Showroom’dan oturma grupları: modüler kanepeler, şezlonglar ve ikonik tasarımlar. Her biri tek parça, ilk gelen alır.'], en: ['Sofas', 'Showroom seating: modular sofas, chaises and design icons. One of each, first come first served.'] },
+  { key: 'armchairs', hero: 512, cats: ['Armchairs', 'Poufs & Ottomans'], tr: ['Koltuklar', 'Okuma köşesi ya da salonun yıldızı olacak berjerler ve tekli koltuklar, outlet fiyatlarıyla.'], en: ['Armchairs', 'Lounge and accent chairs for a reading corner or the centre of the room, at outlet prices.'] },
+  { key: 'lighting', hero: 315, section: 'LIGHTING', tr: ['Aydınlatma', 'Masa, lambader ve sarkıt aydınlatmalar. Flos, Artemide ve daha fazlasından ışığı tasarımla buluşturan parçalar.'], en: ['Lighting', 'Table, floor and pendant lights: pieces where light meets design.'] },
+  { key: 'tables', hero: 382, cats: ['Coffee & Side Tables', 'Tables & Consoles'], tr: ['Masalar & Sehpalar', 'Yemek masaları, konsollar ve orta sehpalar. Mekânı tamamlayan, zamansız yüzeyler.'], en: ['Tables', 'Dining tables, consoles and coffee tables: timeless surfaces that complete a room.'] },
+  { key: 'chairs', hero: 70, cats: ['Chairs'], tr: ['Sandalyeler', 'Yemek masası, çalışma alanı ya da kafe için ikonik sandalyeler. Bazıları set halinde.'], en: ['Chairs', 'Iconic chairs for dining, work or hospitality. Some come as sets.'] },
+  { key: 'outdoor', hero: 159, section: 'OUTDOOR', tr: ['Dış Mekan', 'Teras, bahçe ve havuz başı için dayanıklı ve şık dış mekan mobilyaları.'], en: ['Outdoor', 'Durable, elegant furniture for terraces, gardens and poolside.'] },
 ];
 
 function Selections({ products, onAll, onSelection, onOpen }) {
   const { lang } = useI18n();
   const tr = lang === 'tr';
   const eur = (window.DATA && window.DATA.eurFmt) || (n => '€' + Number(n).toLocaleString('en-US'));
+  const white = useWhiteCutouts(products, 9999, 9999);
+  const whiteIds = React.useMemo(() => new Set(white.map(p => p.id)), [white]);
   const blocks = React.useMemo(() => {
     const usedHero = new Set();
     return SELECTIONS.map(sel => {
       const items = products.filter(p => sel.section ? p.section === sel.section : sel.cats.includes(p.category));
       const byDisc = [...items].sort((a, b) => (b.discountPct || 0) - (a.discountPct || 0));
-      const hero = byDisc.find(p => (p.lifes || []).length && !usedHero.has(p.lifes[0]));
+      const hero = items.find(p => p.id === sel.hero && (p.lifes || []).length) || byDisc.find(p => (p.lifes || []).length && !usedHero.has(p.lifes[0]));
       if (hero) usedHero.add(hero.lifes[0]);
-      const four = byDisc.filter(p => p !== hero && p.dekupe).slice(0, 4);
+      const four = byDisc.filter(p => p !== hero && p.dekupe && (!whiteIds.size || whiteIds.has(p.id))).slice(0, 4);
       return { sel, items, hero, four };
     }).filter(b => b.hero && b.four.length === 4);
-  }, [products]);
+  }, [products, whiteIds]);
   React.useEffect(() => { window.scrollTo({ top: 0 }); }, []);
   return (
     <section className="selections">
@@ -458,6 +464,14 @@ function Selections({ products, onAll, onSelection, onOpen }) {
             <div className="feature-banner__grid">
               <button type="button" className="feature-banner__hero" onClick={() => onOpen(hero)}>
                 <img src={hero.lifes[0]} alt={hero.name}/>
+                <span className="selection__hero-info">
+                  <span className="selection__hero-name"><small>{hero.brand}</small>{hero.name}</span>
+                  <span className="selection__hero-price">
+                    {hero.discountPct > 0 && <i>-{hero.discountPct}%</i>}
+                    <b>{eur(hero.saleEur || hero.outletEur)}</b>
+                    {hero.listEur > (hero.saleEur || hero.outletEur) && <s>{eur(hero.listEur)}</s>}
+                  </span>
+                </span>
               </button>
               <div className="feature-banner__tiles">
                 {four.map(p => (
