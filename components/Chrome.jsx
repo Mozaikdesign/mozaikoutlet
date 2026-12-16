@@ -33,23 +33,32 @@ function LangToggle() {
   );
 }
 
-function TopBar({ onSearch, searchQuery, cartCount, onBagClick, onOpenFilters, onNav }) {
+function TopBar({ onSearch, searchQuery, cartCount, onBagClick, onOpenFilters, onNav, products, onFilter }) {
   const { t, lang } = useI18n();
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [mega, setMega] = useState(null);
   const handleNav = (key) => (e) => {
     e.preventDefault();
-    setMenuOpen(false);
+    setMega(null);
     onNav && onNav(key);
   };
+  // Clicking/tapping a section link toggles its dropdown; hovering opens it.
+  const toggleMega = (key) => (e) => { e.preventDefault(); setMega(m => m === key ? null : key); };
+  const pick = (patch) => { setMega(null); onFilter && onFilter(patch); };
+  const MEGA_KEYS = ['indoor', 'outdoor', 'lighting', 'office', 'objects', 'brands'];
   return (
-    <header className="site-header">
+    <header className="site-header" onMouseLeave={() => setMega(null)}>
       {window.PROMO && window.PROMO.promoActive() ? <window.PROMO.PromoBanner/> : <div className="site-header__announce">{t.announce}</div>}
       <div className="site-header__main">
         <div className="site-header__nav site-header__nav--left">
-          <button type="button" className="site-header__menu" aria-label="Menu" aria-expanded={menuOpen} onClick={() => setMenuOpen(true)}>
+          <button type="button" className="site-header__menu" aria-label={lang === 'tr' ? 'Filtreler' : 'Filters'} onClick={() => { setMega(null); onOpenFilters && onOpenFilters(); }}>
             <svg width="22" height="16" viewBox="0 0 22 16" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M0 1h22M0 8h22M0 15h22"/></svg>
-            <span className="site-header__menu-label">{lang === 'tr' ? 'Menü' : 'Menu'}</span>
           </button>
+          {MEGA_KEYS.map(k => (
+            <a key={k} href={'#' + k}
+              className={'site-header__link' + (mega === k ? ' is-open' : '')}
+              onMouseEnter={() => setMega(k)}
+              onClick={toggleMega(k)}>{t.nav[k]}</a>
+          ))}
         </div>
         <a href="#top" className="site-header__logo" onClick={handleNav('home')}>
           <img src="assets/mozaik-logo-trimmed.png" alt="Mozaik" className="logo-img"/>
@@ -101,23 +110,71 @@ function TopBar({ onSearch, searchQuery, cartCount, onBagClick, onOpenFilters, o
           {lang === 'tr' ? 'Filtrele & Sırala' : 'Filter & Sort'}
         </button>
       </div>
-      {menuOpen && (
-        <div className="menu-drawer" onClick={() => setMenuOpen(false)}>
-          <nav className="menu-drawer__panel" onClick={(e) => e.stopPropagation()}>
-            <button type="button" className="menu-drawer__close" aria-label="Close" onClick={() => setMenuOpen(false)}>
-              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M2 2l14 14M16 2L2 16"/></svg>
-            </button>
-            <a href="#indoor" onClick={handleNav('indoor')}>{t.nav.indoor}</a>
-            <a href="#outdoor" onClick={handleNav('outdoor')}>{t.nav.outdoor}</a>
-            <a href="#lighting" onClick={handleNav('lighting')}>{t.nav.lighting}</a>
-            <a href="#office" onClick={handleNav('office')}>{t.nav.office}</a>
-            <a href="#objects" onClick={handleNav('objects')}>{t.nav.objects}</a>
-            <a href="#brands" onClick={handleNav('brands')}>{t.nav.brands}</a>
-            <div className="menu-drawer__foot"><LangToggle/></div>
-          </nav>
-        </div>
-      )}
+      {mega && <MegaMenu kind={mega} products={products || []} onPick={pick} onClose={() => setMega(null)}/>}
     </header>
+  );
+}
+
+/* Dropdown under the header links: "Tümü" + categories, brands and
+   discount bands for that part of the catalogue. Everything is computed
+   from the catalogue, so it stays current with the weekly updates. */
+const MEGA_SECTIONS = { indoor: 'INDOOR', outdoor: 'OUTDOOR', lighting: 'LIGHTING', office: 'OFFICE' };
+const MEGA_BANDS = [
+  { key: '60-plus', tr: '%60 ve üzeri', en: '60% and more', test: p => p.discountPct >= 60 },
+  { key: '45-59', tr: '%45–59', en: '45–59%', test: p => p.discountPct >= 45 && p.discountPct < 60 },
+  { key: '30-44', tr: '%30–44', en: '30–44%', test: p => p.discountPct >= 30 && p.discountPct < 45 },
+  { key: '15-29', tr: '%15–29', en: '15–29%', test: p => p.discountPct >= 15 && p.discountPct < 30 },
+];
+function MegaMenu({ kind, products, onPick, onClose }) {
+  const { t, lang } = useI18n();
+  const tr = lang === 'tr';
+  const section = MEGA_SECTIONS[kind] || 'All';
+  const isObjects = kind === 'objects';
+  const scoped = products.filter(p =>
+    isObjects ? p.category === 'Objects & Vases' : (section === 'All' || p.section === section));
+  const base = isObjects ? { section: 'All', category: 'Objects & Vases' } : { section, category: null };
+  const count = (arr, f) => { const m = {}; arr.forEach(p => { const k = f(p); if (k) m[k] = (m[k] || 0) + 1; }); return m; };
+  const cats = Object.entries(count(scoped, p => p.category));
+  const order = (window.DATA && window.DATA.CATEGORY_ORDER) || [];
+  cats.sort((a, b) => { const ia = order.indexOf(a[0]), ib = order.indexOf(b[0]); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a[0].localeCompare(b[0]); });
+  const brands = Object.entries(count(scoped, p => p.brand)).sort((a, b) => a[0].localeCompare(b[0]));
+  const bands = MEGA_BANDS.map(b => ({ ...b, n: scoped.filter(b.test).length })).filter(b => b.n > 0);
+  const title = t.nav[kind];
+  const catLabel = c => (window.I18N && window.I18N.catLabel) ? window.I18N.catLabel(c, lang) : c;
+  return (
+    <div className="mega" onMouseLeave={onClose}>
+      <div className="mega__inner">
+        {kind !== 'brands' && (
+          <div className="mega__col">
+            <h5>{tr ? 'Kategoriler' : 'Categories'}</h5>
+            <button type="button" className="mega__all" onClick={() => onPick(base)}>
+              {tr ? 'Tümü' : 'All'} — {title} <em>{scoped.length}</em>
+            </button>
+            {!isObjects && cats.map(([c, n]) => (
+              <button type="button" key={c} onClick={() => onPick({ section, category: c })}>{catLabel(c)} <em>{n}</em></button>
+            ))}
+          </div>
+        )}
+        <div className={'mega__col mega__col--brands' + (kind === 'brands' ? ' mega__col--wide' : '')}>
+          <h5>{t.nav.brands}</h5>
+          {kind === 'brands' && <button type="button" className="mega__all" onClick={() => onPick({ section: 'All', category: null })}>{tr ? 'Tüm markalar' : 'All brands'} <em>{brands.length}</em></button>}
+          <div className="mega__brands">
+            {brands.map(([b, n]) => (
+              <button type="button" key={b} onClick={() => onPick({ ...base, brand: b })}>{b} <em>{n}</em></button>
+            ))}
+          </div>
+        </div>
+        <div className="mega__col">
+          <h5>{tr ? 'İndirim aralığı' : 'Discount'}</h5>
+          {bands.map(b => (
+            <button type="button" key={b.key} onClick={() => onPick({ ...base, discountBand: b.key })}>{tr ? b.tr : b.en} <em>{b.n}</em></button>
+          ))}
+          <h5 className="mega__h-gap">{tr ? 'Öne çıkanlar' : 'Highlights'}</h5>
+          <button type="button" onClick={() => onPick({ ...base, sort: 'discount' })}>{tr ? 'En yüksek indirim' : 'Biggest discounts'}</button>
+          <button type="button" onClick={() => onPick({ ...base, sort: 'price-low' })}>{tr ? 'Fiyat: düşükten yükseğe' : 'Price: low to high'}</button>
+        </div>
+      </div>
+    </div>
   );
 }
 

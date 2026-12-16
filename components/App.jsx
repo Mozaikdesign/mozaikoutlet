@@ -260,6 +260,13 @@ function App() {
         cartCount={savedIds.size}
         onBagClick={() => setSavedTrayOpen(true)}
         onOpenFilters={() => setMobileFiltersOpen(true)}
+        products={catalogue}
+        onFilter={(patch) => {
+          setFilters({ ...filters, section: 'All', category: null, categories: null, brand: null, discountBand: 'any', minDiscount: 0, ...patch });
+          setTimeout(() => {
+            document.querySelector('.catalogue-main')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 50);
+        }}
         onNav={(key) => {
           const scrollToCatalogue = () => setTimeout(() => {
             document.querySelector('.catalogue-main')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
