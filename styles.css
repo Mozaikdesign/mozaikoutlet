@@ -2580,3 +2580,5 @@ body, body *:not(svg):not(path) { font-family: var(--sans) !important; font-styl
 .feature-tile__badge--pct { left: auto; right: 18px; }
 @media (max-width: 1100px) { .new-grid { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 720px) { .new-grid { grid-template-columns: repeat(2, 1fr); } .new-grid .feature-tile { min-height: 220px; } .feature-tile__badge--pct { right: 12px; } }
+/* Banner now sits at the very top, right under the header */
+.outlet-banner { margin: 0 0 8px; border-top: 0; }

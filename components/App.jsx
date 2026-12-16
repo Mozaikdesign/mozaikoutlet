@@ -317,6 +317,12 @@ function App() {
           }}
         />
       ) : (<>
+      <OutletBanner
+        products={catalogue}
+        onOpen={(p) => setOpenProduct(p)}
+        onExplore={() => setSelectionsOpen(true)}
+      />
+
       <Hero
         view={view}
         setView={setView}
@@ -338,11 +344,6 @@ function App() {
         }}
       />
 
-      <OutletBanner
-        products={catalogue}
-        onOpen={(p) => setOpenProduct(p)}
-        onExplore={() => setSelectionsOpen(true)}
-      />
 
       {/* New Year look for the product area: on until 1 January 2027 (Istanbul) */}
       <div className={'catalogue-zone' + (XMAS_ON ? ' is-xmas' : '')}>
