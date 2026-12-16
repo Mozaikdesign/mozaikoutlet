@@ -448,6 +448,46 @@ function Selections({ products, onAll, onSelection, onOpen }) {
           <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M2 2l8 8M10 3.5V10H3.5"/></svg>
         </button>
       </div>
+      {(() => {
+        // "Haftanın ürünleri / New Arrivals": pieces with the latest "added" date
+        // in the catalogue (set by the weekly update for each new piece).
+        const dates = products.map(p => p.added).filter(Boolean).sort();
+        const last = dates[dates.length - 1];
+        const fresh = last ? products.filter(p => p.added === last) : [];
+        if (!fresh.length) return null;
+        const d = new Date(last + 'T12:00:00');
+        const dateTxt = d.toLocaleDateString(tr ? 'tr-TR' : 'en-GB', { day: 'numeric', month: 'long' });
+        return (
+          <div className="selection selection--new">
+            <div className="selection__head">
+              <span className="selection__eyebrow">New Arrivals · {dateTxt}</span>
+              <h2>{tr ? 'Haftanın ürünleri' : 'This week’s pieces'}</h2>
+              <p>{tr ? `Bu hafta outlet’e eklenen ${fresh.length} yeni parça. Her birinden yalnızca bir tane var.`
+                     : `${fresh.length} pieces added to the outlet this week. There is only one of each.`}</p>
+              <button type="button" className="brand-carousel__all" onClick={() => onSelection({ newOnly: last })}>
+                {tr ? `Tümünü gör (${fresh.length})` : `See all (${fresh.length})`}
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M2 2l8 8M10 3.5V10H3.5"/></svg>
+              </button>
+            </div>
+            <div className="new-grid">
+              {fresh.map(p => (
+                <button type="button" key={p.id} className="feature-tile" onClick={() => onOpen(p)}>
+                  <span className="feature-tile__badge feature-tile__badge--new">{tr ? 'YENİ' : 'NEW'}</span>
+                  {p.discountPct > 0 && <span className="feature-tile__badge feature-tile__badge--pct">-{p.discountPct}%</span>}
+                  <img className="feature-tile__img" src={p.dekupe} alt={p.name} loading="lazy"/>
+                  <span className="feature-tile__foot">
+                    <span className="feature-tile__name"><small>{p.brand}</small>{p.name}</span>
+                    <span className="feature-tile__price">
+                      <b>{eur(p.saleEur || p.outletEur)}</b>
+                      {p.listEur > (p.saleEur || p.outletEur) && <s>{eur(p.listEur)}</s>}
+                    </span>
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+        );
+      })()}
       {blocks.map(({ sel, items, hero, four }) => {
         const [title, text] = tr ? sel.tr : sel.en;
         const filter = sel.section ? { section: sel.section } : (sel.cats.length === 1 ? { category: sel.cats[0] } : { categories: sel.cats });

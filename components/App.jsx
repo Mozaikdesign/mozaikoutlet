@@ -111,6 +111,7 @@ function App() {
     if (filters.category) list = list.filter(p => p.category === filters.category);
     if (filters.categories && filters.categories.length) list = list.filter(p => filters.categories.includes(p.category));
     if (filters.brand) list = list.filter(p => p.brand === filters.brand);
+    if (filters.newOnly) list = list.filter(p => p.added === filters.newOnly);
     if (filters.discountBand && filters.discountBand !== 'any') {
       const bandTests = {
         '15-29': p => p.discountPct >= 15 && p.discountPct < 30,
@@ -227,7 +228,7 @@ function App() {
   };
 
   const resetFilters = () => {
-    setFilters({ section: 'All', category: null, brand: null, minDiscount: 0, discountBand: 'any', sort: 'featured' });
+    setFilters({ section: 'All', category: null, brand: null, newOnly: null, minDiscount: 0, discountBand: 'any', sort: 'featured' });
     setSearchQuery('');
   };
 
@@ -267,7 +268,7 @@ function App() {
         products={catalogue}
         onFilter={(patch) => {
           setSelectionsOpen(false);
-          setFilters({ ...filters, section: 'All', category: null, categories: null, brand: null, discountBand: 'any', minDiscount: 0, ...patch });
+          setFilters({ ...filters, section: 'All', category: null, categories: null, brand: null, newOnly: null, discountBand: 'any', minDiscount: 0, ...patch });
           setTimeout(() => {
             document.querySelector('.catalogue-main')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
           }, 50);
@@ -306,12 +307,12 @@ function App() {
           onOpen={(p) => setOpenProduct(p)}
           onAll={() => {
             setSelectionsOpen(false);
-            setFilters({ ...filters, section: 'All', category: null, categories: null, brand: null, discountBand: 'any', sort: 'featured' });
+            setFilters({ ...filters, section: 'All', category: null, categories: null, brand: null, newOnly: null, discountBand: 'any', sort: 'featured' });
             setTimeout(() => document.querySelector('.catalogue-main')?.scrollIntoView({ block: 'start' }), 80);
           }}
           onSelection={(patch) => {
             setSelectionsOpen(false);
-            setFilters({ ...filters, section: 'All', category: null, categories: null, brand: null, discountBand: 'any', ...patch });
+            setFilters({ ...filters, section: 'All', category: null, categories: null, brand: null, newOnly: null, discountBand: 'any', ...patch });
             setTimeout(() => document.querySelector('.catalogue-main')?.scrollIntoView({ block: 'start' }), 80);
           }}
         />
@@ -385,6 +386,7 @@ function App() {
                 filters.categories && filters.categories.length && filters.categories.join(', '),
                 filters.brand,
                 bandLabel,
+                filters.newOnly && 'New Arrivals',
                 searchQuery && `“${searchQuery}”`,
               ].filter(Boolean);
               return (
