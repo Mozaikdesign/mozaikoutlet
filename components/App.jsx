@@ -1,6 +1,6 @@
 /* global React, ReactDOM, DATA, CHROME, FILTERS, CARDS, MODAL, I18N */
 const { useState, useEffect, useMemo } = React;
-const { TopBar, Hero, BrandStrip, BrandCarousel, Footer } = CHROME;
+const { TopBar, Hero, BrandStrip, BrandCarousel, FeatureBanner, Footer } = CHROME;
 const { Filters } = FILTERS;
 const { GridCard, EditorialCard, ListRow } = CARDS;
 const { QuickView } = MODAL;
@@ -114,6 +114,7 @@ function App() {
         '45-59': p => p.discountPct >= 45 && p.discountPct < 60,
         '60-plus': p => p.discountPct >= 60,
       };
+      (window.DISCOUNT_BANDS || []).forEach(b => { bandTests[b.key] = p => (p.discountPct || 0) >= b.min && (p.discountPct || 0) <= b.max; });
       const t = bandTests[filters.discountBand];
       if (t) list = list.filter(t);
     }
@@ -279,8 +280,7 @@ function App() {
             setFilters({ ...filters, section: 'All', category: 'Objects & Vases', categories: null });
             scrollToCatalogue();
           } else if (key === 'brands') {
-            const el = document.querySelector('.brand-carousel');
-            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); else setBrandsOpen(true);
+            setBrandsOpen(true);
           } else if (key === 'home') {
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }
@@ -310,12 +310,22 @@ function App() {
 
       <BrandCarousel
         products={catalogue}
-        onAll={() => setBrandsOpen(true)}
+        onAll={() => {
+          setFilters({ ...filters, section: 'All', category: null, categories: null, brand: null, discountBand: 'any' });
+          setTimeout(() => document.querySelector('.catalogue-main')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+        }}
+        onBand={(band) => {
+          setFilters({ ...filters, section: 'All', category: null, categories: null, brand: null, discountBand: band });
+          setTimeout(() => document.querySelector('.catalogue-main')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+        }}
+      />
+
+      <FeatureBanner
+        products={catalogue}
+        onOpen={(p) => setOpenProduct(p)}
         onBrand={(b) => {
-          setFilters({ ...filters, section: 'All', category: null, categories: null, brand: b });
-          setTimeout(() => {
-            document.querySelector('.catalogue-main')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }, 50);
+          setFilters({ ...filters, section: 'All', category: null, categories: null, brand: b, discountBand: 'any' });
+          setTimeout(() => document.querySelector('.catalogue-main')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
         }}
       />
 

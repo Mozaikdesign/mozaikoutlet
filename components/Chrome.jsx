@@ -189,28 +189,33 @@ function BrandStrip({ products }) {
   );
 }
 
-/* Silvera-style "Markalar" carousel: one big lifestyle card per brand,
-   showing the brand's biggest discount. Data comes straight from the
-   catalogue, so it updates itself with the weekly product changes. */
-function BrandCarousel({ products, onBrand, onAll }) {
+/* "İndirim aralıkları" carousel (Silvera-style big photo cards).
+   One card per discount band; photos, counts and bands come straight
+   from the catalogue, so it updates itself with the weekly changes. */
+const DISCOUNT_BANDS = [
+  { key: '70-plus', min: 70, max: 100 },
+  { key: '60-69',  min: 60, max: 69 },
+  { key: '50-59',  min: 50, max: 59 },
+  { key: '40-49',  min: 40, max: 49 },
+  { key: '30-39',  min: 30, max: 39 },
+  { key: 'under-30', min: 0, max: 29 },
+];
+window.DISCOUNT_BANDS = DISCOUNT_BANDS;
+
+function BrandCarousel({ products, onBand, onAll }) {
   const { lang } = useI18n();
   const trackRef = useRef(null);
   const [progress, setProgress] = useState(0);
-  const brands = React.useMemo(() => {
-    const map = {};
-    products.forEach(p => {
-      if (!p.brand) return;
-      const b = map[p.brand] || (map[p.brand] = { name: p.brand, count: 0, max: 0, img: null, imgPct: -1 });
-      b.count += 1;
-      const pct = p.discountPct || 0;
-      if (pct > b.max) b.max = pct;
-      const life = (p.lifes || [])[0];
-      if (life && !b.img) { b.img = life; }
-    });
-    return Object.values(map)
-      .filter(b => b.img && b.max > 0)
-      .sort((a, b) => b.count - a.count)
-      .slice(0, 14);
+  const bands = React.useMemo(() => {
+    const used = new Set();
+    return DISCOUNT_BANDS.map(b => {
+      const items = products.filter(p => (p.discountPct || 0) >= b.min && (p.discountPct || 0) <= b.max);
+      const withPhoto = items.filter(p => (p.lifes || []).length)
+        .sort((x, y) => (y.discountPct || 0) - (x.discountPct || 0));
+      let img = null;
+      for (const p of withPhoto) { const l = p.lifes[0]; if (!used.has(l)) { img = l; used.add(l); break; } }
+      return { ...b, count: items.length, img };
+    }).filter(b => b.count > 0 && b.img);
   }, [products]);
 
   const onScroll = () => {
@@ -226,28 +231,35 @@ function BrandCarousel({ products, onBrand, onAll }) {
     const step = card ? card.getBoundingClientRect().width + 24 : el.clientWidth * 0.8;
     el.scrollBy({ left: dir * step, behavior: 'smooth' });
   };
-  if (!brands.length) return null;
-  const visibleShare = trackRef.current ? Math.min(1, trackRef.current.clientWidth / trackRef.current.scrollWidth) : 0.25;
+  if (!bands.length) return null;
+  const visibleShare = trackRef.current ? Math.min(1, trackRef.current.clientWidth / trackRef.current.scrollWidth) : 0.3;
+  const tr = lang === 'tr';
+  const big = b => b.key === 'under-30' ? (tr ? '%30' : '30%') : (tr ? `-%${b.min}` : `-${b.min}%`);
+  const small = b => {
+    if (b.key === '70-plus') return tr ? <>VE<br/>ÜZERİ</> : <>AND<br/>MORE</>;
+    if (b.key === 'under-30') return tr ? <>ALTI<br/>İNDİRİM</> : <>OFF<br/>UNDER</>;
+    return tr ? <>%{b.min}–{b.max}<br/>ARASI</> : <>{b.min}–{b.max}%<br/>OFF</>;
+  };
   return (
-    <section className="brand-carousel" id="brands">
+    <section className="brand-carousel" id="discounts">
       <div className="brand-carousel__head">
-        <h2 className="brand-carousel__title">{lang === 'tr' ? 'Markalar' : 'Brands'}</h2>
+        <h2 className="brand-carousel__title">{tr ? 'İndirim aralıkları' : 'Shop by discount'}</h2>
         <button type="button" className="brand-carousel__all" onClick={onAll}>
-          {lang === 'tr' ? 'Tüm markalar' : 'All brands'}
+          {tr ? 'Tüm ürünler' : 'All pieces'}
           <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M2 2l8 8M10 3.5V10H3.5"/></svg>
         </button>
       </div>
       <div className="brand-carousel__viewport">
         <div className="brand-carousel__track" ref={trackRef} onScroll={onScroll}>
-          {brands.map(b => (
-            <button type="button" key={b.name} className="brand-card" onClick={() => onBrand(b.name)}>
+          {bands.map(b => (
+            <button type="button" key={b.key} className="brand-card" onClick={() => onBand(b.key)}>
               <img className="brand-card__img" src={b.img} alt="" loading="lazy"/>
               <span className="brand-card__shade"/>
               <span className="brand-card__pct">
-                <small>{lang === 'tr' ? <>EN FAZLA<br/>İNDİRİM</> : <>UP TO<br/>OFF</>}</small>
-                {lang === 'tr' ? `-%${b.max}` : `-${b.max}%`}
+                <small>{small(b)}</small>
+                {big(b)}
               </span>
-              <span className="brand-card__brand">{b.name}</span>
+              <span className="brand-card__brand">{b.count} {tr ? 'parça' : (b.count === 1 ? 'piece' : 'pieces')}</span>
             </button>
           ))}
         </div>
@@ -261,6 +273,75 @@ function BrandCarousel({ products, onBrand, onAll }) {
       <div className="brand-carousel__progress">
         <span style={{ width: (visibleShare * 100) + '%', left: (progress * (1 - visibleShare) * 100) + '%' }}/>
       </div>
+    </section>
+  );
+}
+
+/* Rotating "seçki" banner: big lifestyle photo on the left, 4 pieces of the
+   same brand on the right. Changes by itself every few seconds. */
+function FeatureBanner({ products, onOpen, onBrand }) {
+  const { lang } = useI18n();
+  const tr = lang === 'tr';
+  const eur = (window.DATA && window.DATA.eurFmt) || (n => '€' + Number(n).toLocaleString('en-US'));
+  const slides = React.useMemo(() => {
+    const by = {};
+    products.forEach(p => { if (p.dekupe) (by[p.brand] = by[p.brand] || []).push(p); });
+    return Object.entries(by)
+      .map(([brand, items]) => {
+        const hero = items.find(p => (p.lifes || []).length);
+        const four = items.filter(p => p !== hero).sort((x, y) => (y.discountPct || 0) - (x.discountPct || 0)).slice(0, 4);
+        return { brand, hero, four, n: items.length };
+      })
+      .filter(s => s.hero && s.four.length === 4)
+      .sort((a, b) => b.n - a.n)
+      .slice(0, 8);
+  }, [products]);
+  const [i, setI] = useState(0);
+  const [paused, setPaused] = useState(false);
+  React.useEffect(() => {
+    if (paused || slides.length < 2) return;
+    const id = setInterval(() => setI(x => (x + 1) % slides.length), 6000);
+    return () => clearInterval(id);
+  }, [paused, slides.length]);
+  if (!slides.length) return null;
+  const s = slides[i % slides.length];
+  const go = d => setI(x => (x + d + slides.length) % slides.length);
+  return (
+    <section className="feature-banner" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+      <div className="feature-banner__grid" key={s.brand}>
+        <button type="button" className="feature-banner__hero" onClick={() => onBrand(s.brand)}>
+          <img src={s.hero.lifes[0]} alt=""/>
+          <span className="feature-banner__label">
+            <small>{tr ? 'Seçki' : 'Edit'}</small>
+            {s.brand}
+            <em>{tr ? 'Tümünü gör →' : 'See all →'}</em>
+          </span>
+        </button>
+        <div className="feature-banner__tiles">
+          {s.four.map(p => (
+            <button type="button" key={p.id} className="feature-tile" onClick={() => onOpen(p)}>
+              {p.discountPct > 0 && <span className="feature-tile__badge">-{p.discountPct}%</span>}
+              <img className="feature-tile__img" src={p.dekupe} alt={p.name} loading="lazy"/>
+              <span className="feature-tile__foot">
+                <span className="feature-tile__name">{p.name}</span>
+                <span className="feature-tile__price">
+                  <b>{eur(p.saleEur || p.outletEur)}</b>
+                  {p.listEur > (p.saleEur || p.outletEur) && <s>{eur(p.listEur)}</s>}
+                </span>
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+      {slides.length > 1 && (
+        <div className="feature-banner__nav">
+          <button type="button" onClick={() => go(-1)} aria-label="Previous">←</button>
+          <span className="feature-banner__dots">
+            {slides.map((x, k) => <button type="button" key={x.brand} className={k === i % slides.length ? 'is-active' : ''} onClick={() => setI(k)} aria-label={x.brand}/>)}
+          </span>
+          <button type="button" onClick={() => go(1)} aria-label="Next">→</button>
+        </div>
+      )}
     </section>
   );
 }
@@ -487,4 +568,4 @@ function Footer({ onShopFilter, onInfo, onBrands }) {
   );
 }
 
-window.CHROME = { TopBar, Hero, BrandStrip, BrandCarousel, Footer };
+window.CHROME = { TopBar, Hero, BrandStrip, BrandCarousel, FeatureBanner, Footer };
