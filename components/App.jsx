@@ -272,6 +272,9 @@ function App() {
           } else if (key === 'lighting') {
             setFilters({ ...filters, section: 'LIGHTING', category: null, categories: null });
             scrollToCatalogue();
+          } else if (key === 'office') {
+            setFilters({ ...filters, section: 'OFFICE', category: null, categories: null });
+            scrollToCatalogue();
           } else if (key === 'objects') {
             setFilters({ ...filters, section: 'All', category: 'Objects & Vases', categories: null });
             scrollToCatalogue();

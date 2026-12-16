@@ -35,8 +35,10 @@ function LangToggle() {
 
 function TopBar({ onSearch, searchQuery, cartCount, onBagClick, onOpenFilters, onNav }) {
   const { t, lang } = useI18n();
+  const [menuOpen, setMenuOpen] = useState(false);
   const handleNav = (key) => (e) => {
     e.preventDefault();
+    setMenuOpen(false);
     onNav && onNav(key);
   };
   return (
@@ -44,15 +46,10 @@ function TopBar({ onSearch, searchQuery, cartCount, onBagClick, onOpenFilters, o
       {window.PROMO && window.PROMO.promoActive() ? <window.PROMO.PromoBanner/> : <div className="site-header__announce">{t.announce}</div>}
       <div className="site-header__main">
         <div className="site-header__nav site-header__nav--left">
-          <a href="#indoor" className="site-header__menu" onClick={handleNav('indoor')}>
-            <svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M0 1h18M0 7h18M0 13h18"/></svg>
-            {t.nav.indoor}
-          </a>
-          <a href="#outdoor" onClick={handleNav('outdoor')}>{t.nav.outdoor}</a>
-          <a href="#lighting" onClick={handleNav('lighting')}>{t.nav.lighting}</a>
-          <a href="#office" onClick={handleNav('office')}>{t.nav.office}</a>
-          <a href="#objects" onClick={handleNav('objects')}>{t.nav.objects}</a>
-          <a href="#brands" onClick={handleNav('brands')}>{t.nav.brands}</a>
+          <button type="button" className="site-header__menu" aria-label="Menu" aria-expanded={menuOpen} onClick={() => setMenuOpen(true)}>
+            <svg width="22" height="16" viewBox="0 0 22 16" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M0 1h22M0 8h22M0 15h22"/></svg>
+            <span className="site-header__menu-label">{lang === 'tr' ? 'Menü' : 'Menu'}</span>
+          </button>
         </div>
         <a href="#top" className="site-header__logo" onClick={handleNav('home')}>
           <img src="assets/mozaik-logo-trimmed.png" alt="Mozaik" className="logo-img"/>
@@ -104,6 +101,22 @@ function TopBar({ onSearch, searchQuery, cartCount, onBagClick, onOpenFilters, o
           {lang === 'tr' ? 'Filtrele & Sırala' : 'Filter & Sort'}
         </button>
       </div>
+      {menuOpen && (
+        <div className="menu-drawer" onClick={() => setMenuOpen(false)}>
+          <nav className="menu-drawer__panel" onClick={(e) => e.stopPropagation()}>
+            <button type="button" className="menu-drawer__close" aria-label="Close" onClick={() => setMenuOpen(false)}>
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M2 2l14 14M16 2L2 16"/></svg>
+            </button>
+            <a href="#indoor" onClick={handleNav('indoor')}>{t.nav.indoor}</a>
+            <a href="#outdoor" onClick={handleNav('outdoor')}>{t.nav.outdoor}</a>
+            <a href="#lighting" onClick={handleNav('lighting')}>{t.nav.lighting}</a>
+            <a href="#office" onClick={handleNav('office')}>{t.nav.office}</a>
+            <a href="#objects" onClick={handleNav('objects')}>{t.nav.objects}</a>
+            <a href="#brands" onClick={handleNav('brands')}>{t.nav.brands}</a>
+            <div className="menu-drawer__foot"><LangToggle/></div>
+          </nav>
+        </div>
+      )}
     </header>
   );
 }
@@ -143,86 +156,6 @@ function Hero({ view, setView, section, setSection, counts, cubeImages, pickerIm
         {t.hero.stats.map((s, i) => (i === 2 && window.PROMO && window.PROMO.promoActive()) ? (lang === 'tr' ? ['%70', "'e varan indirim · Bu haftaya özel"] : ['−70%', 'off list price · this week only']) : s).map(([v, l], i) => (
           <div key={i} className={'hero__stat' + (i === 2 && window.PROMO && window.PROMO.promoActive() ? ' hero__stat--promo' : '')}><span>{window.fillCount(v)}</span><label>{l}</label></div>
         ))}
-      </div>
-
-      <div className="hero__picker">
-
-        <div className="hero__picker-grid" ref={pickerRef}>
-          <button
-            className={'pick-card ' + (section === 'INDOOR' ? 'is-active' : '')}
-            onClick={() => setSection('INDOOR')}
-          >
-            <span className="pick-card__media">
-              <img className="pick-card__img pick-card__img--base" src={(pickerImages && pickerImages.indoor || [])[0]} alt="" loading="lazy"/>
-              {(pickerImages && pickerImages.indoor || [])[1] && <img className="pick-card__img pick-card__img--hover" src={pickerImages.indoor[1]} alt="" loading="lazy"/>}
-            </span>
-            <span className="pick-card__label">{t.hero.indoorTitle}</span>
-            <span className="pick-card__foot">
-              <span className="pick-card__sub">{t.hero.indoorSub}</span>
-              <span className="pick-card__cta">{t.hero.enter} →</span>
-            </span>
-          </button>
-          <button
-            className={'pick-card ' + (section === 'OUTDOOR' ? 'is-active' : '')}
-            onClick={() => setSection('OUTDOOR')}
-          >
-            <span className="pick-card__media">
-              <img className="pick-card__img pick-card__img--base" src={(pickerImages && pickerImages.outdoor || [])[0]} alt="" loading="lazy"/>
-              {(pickerImages && pickerImages.outdoor || [])[1] && <img className="pick-card__img pick-card__img--hover" src={pickerImages.outdoor[1]} alt="" loading="lazy"/>}
-            </span>
-            <span className="pick-card__label">{t.hero.outdoorTitle}</span>
-            <span className="pick-card__foot">
-              <span className="pick-card__sub">{t.hero.outdoorSub}</span>
-              <span className="pick-card__cta">{t.hero.enter} →</span>
-            </span>
-          </button>
-          <button
-            className={'pick-card ' + (section === 'LIGHTING' ? 'is-active' : '')}
-            onClick={() => setSection('LIGHTING')}
-          >
-            <span className="pick-card__media">
-              <img className="pick-card__img pick-card__img--base" src={(pickerImages && pickerImages.lighting || [])[0]} alt="" loading="lazy"/>
-              {(pickerImages && pickerImages.lighting || [])[1] && <img className="pick-card__img pick-card__img--hover" src={pickerImages.lighting[1]} alt="" loading="lazy"/>}
-            </span>
-            <span className="pick-card__label">{t.hero.lightingTitle}</span>
-            <span className="pick-card__foot">
-              <span className="pick-card__sub">{t.hero.lightingSub}</span>
-              <span className="pick-card__cta">{t.hero.enter} →</span>
-            </span>
-          </button>
-          <button
-            className={'pick-card ' + (section === 'OFFICE' ? 'is-active' : '')}
-            onClick={() => setSection('OFFICE')}
-          >
-            <span className="pick-card__media">
-              <img className="pick-card__img pick-card__img--base" src={(pickerImages && pickerImages.office || [])[0]} alt="" loading="lazy"/>
-              {(pickerImages && pickerImages.office || [])[1] && <img className="pick-card__img pick-card__img--hover" src={pickerImages.office[1]} alt="" loading="lazy"/>}
-            </span>
-            <span className="pick-card__label">{t.hero.officeTitle}</span>
-            <span className="pick-card__foot">
-              <span className="pick-card__sub">{t.hero.officeSub}</span>
-              <span className="pick-card__cta">{t.hero.enter} →</span>
-            </span>
-          </button>
-          <button
-            className={'pick-card pick-card--all ' + (section === 'All' ? 'is-active' : '')}
-            onClick={() => setSection('All')}
-          >
-            <span className="pick-card__media">
-              <img className="pick-card__img pick-card__img--base" src={(pickerImages && pickerImages.all || [])[0]} alt="" loading="lazy"/>
-              {(pickerImages && pickerImages.all || [])[1] && <img className="pick-card__img pick-card__img--hover" src={pickerImages.all[1]} alt="" loading="lazy"/>}
-            </span>
-            <span className="pick-card__label">{t.hero.allTitle}</span>
-            <span className="pick-card__foot">
-              <span className="pick-card__sub">{t.hero.allSub}</span>
-              <span className="pick-card__cta">{t.hero.enter} →</span>
-            </span>
-          </button>
-        </div>
-        <div className="hero__picker-arrows">
-          <button className="hero__picker-arrow hero__picker-arrow--prev" onClick={() => scrollPicker(-1)} aria-label="Previous">‹</button>
-          <button className="hero__picker-arrow hero__picker-arrow--next" onClick={() => scrollPicker(1)} aria-label="Next">›</button>
-        </div>
       </div>
 
       <div className="hero__controls">
