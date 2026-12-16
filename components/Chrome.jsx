@@ -33,39 +33,49 @@ function LangToggle() {
   );
 }
 
-function TopBar({ onSearch, searchQuery, cartCount, onBagClick, onOpenFilters, onNav }) {
+function TopBar({ onSearch, searchQuery, cartCount, onBagClick, onOpenFilters, onNav, products, onFilter }) {
   const { t, lang } = useI18n();
+  const [mega, setMega] = useState(null);
   const handleNav = (key) => (e) => {
     e.preventDefault();
+    setMega(null);
     onNav && onNav(key);
   };
+  // Clicking/tapping a section link toggles its dropdown; hovering opens it.
+  const toggleMega = (key) => (e) => { e.preventDefault(); setMega(m => m === key ? null : key); };
+  const pick = (patch) => { setMega(null); onFilter && onFilter(patch); };
+  const MEGA_KEYS = ['indoor', 'outdoor', 'lighting', 'office', 'objects', 'brands'];
   return (
-    <header className="site-header">
+    <header className="site-header" onMouseLeave={() => setMega(null)}>
       {window.PROMO && window.PROMO.promoActive() ? <window.PROMO.PromoBanner/> : <div className="site-header__announce">{t.announce}</div>}
       <div className="site-header__main">
         <div className="site-header__nav site-header__nav--left">
-          <a href="#indoor" onClick={handleNav('indoor')}>{t.nav.indoor}</a>
-          <a href="#outdoor" onClick={handleNav('outdoor')}>{t.nav.outdoor}</a>
-          <a href="#lighting" onClick={handleNav('lighting')}>{t.nav.lighting}</a>
-          <a href="#office" onClick={handleNav('office')}>{t.nav.office}</a>
-          <a href="#objects" onClick={handleNav('objects')}>{t.nav.objects}</a>
-          <a href="#brands" onClick={handleNav('brands')}>{t.nav.brands}</a>
+          <button type="button" className="site-header__menu" aria-label={lang === 'tr' ? 'Filtreler' : 'Filters'} onClick={() => { setMega(null); onOpenFilters && onOpenFilters(); }}>
+            <svg width="22" height="16" viewBox="0 0 22 16" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M0 1h22M0 8h22M0 15h22"/></svg>
+          </button>
+          {MEGA_KEYS.map(k => (
+            <a key={k} href={'#' + k}
+              className={'site-header__link' + (mega === k ? ' is-open' : '')}
+              onMouseEnter={() => setMega(k)}
+              onClick={toggleMega(k)}>{t.nav[k]}</a>
+          ))}
         </div>
         <a href="#top" className="site-header__logo" onClick={handleNav('home')}>
           <img src="assets/mozaik-logo-trimmed.png" alt="Mozaik" className="logo-img"/>
           <span className="logo-tag">Outlet Catalogue</span>
         </a>
         <div className="site-header__nav site-header__nav--right">
-          <div className="site-header__search">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
-            </svg>
+          <label className="site-header__search site-header__search--line">
             <input
               value={searchQuery}
               onChange={e => onSearch(e.target.value)}
-              placeholder={window.fillCount(t.searchPlaceholder)}
+              placeholder={lang === 'tr' ? 'Ara' : 'Search'}
+              aria-label={window.fillCount(t.searchPlaceholder)}
             />
-          </div>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+              <circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/>
+            </svg>
+          </label>
           <LangToggle/>
           <a href="#newsletter" className="site-header__subscribe" onClick={(e) => {
             e.preventDefault();
@@ -74,9 +84,11 @@ function TopBar({ onSearch, searchQuery, cartCount, onBagClick, onOpenFilters, o
             form?.scrollIntoView({ behavior: 'smooth', block: 'center' });
             setTimeout(() => input?.focus(), 600);
           }}>{t.subscribe}</a>
-          <a href="#">{t.account}</a>
-          <a href="#" className="site-header__cart" onClick={(e) => { e.preventDefault(); onBagClick && onBagClick(); }}>
-            {t.bag} <span className="site-header__cart-badge">{cartCount}</span>
+          <a href="#" className="site-header__cart site-header__icon" aria-label={t.bag} title={t.bag} onClick={(e) => { e.preventDefault(); onBagClick && onBagClick(); }}>
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round">
+              <path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/>
+            </svg>
+            {cartCount > 0 && <span className="site-header__cart-badge">{cartCount}</span>}
           </a>
         </div>
       </div>
@@ -98,7 +110,70 @@ function TopBar({ onSearch, searchQuery, cartCount, onBagClick, onOpenFilters, o
           {lang === 'tr' ? 'Filtrele & Sırala' : 'Filter & Sort'}
         </button>
       </div>
+      {mega && <MegaMenu kind={mega} products={products || []} onPick={pick} onClose={() => setMega(null)}/>}
     </header>
+  );
+}
+
+/* Dropdown under the header links: "Tümü" + categories, brands and
+   discount bands for that part of the catalogue. Everything is computed
+   from the catalogue, so it stays current with the weekly updates. */
+const MEGA_SECTIONS = { indoor: 'INDOOR', outdoor: 'OUTDOOR', lighting: 'LIGHTING', office: 'OFFICE' };
+const MEGA_BANDS = [
+  { key: '30-44', tr: '%30–44', en: '30–44%', test: p => p.discountPct >= 30 && p.discountPct < 45 },
+  { key: '45-59', tr: '%45–59', en: '45–59%', test: p => p.discountPct >= 45 && p.discountPct < 60 },
+  { key: '60-plus', tr: '%60 ve üzeri', en: '60% and more', test: p => p.discountPct >= 60 },
+];
+function MegaMenu({ kind, products, onPick, onClose }) {
+  const { t, lang } = useI18n();
+  const tr = lang === 'tr';
+  const section = MEGA_SECTIONS[kind] || 'All';
+  const isObjects = kind === 'objects';
+  const scoped = products.filter(p =>
+    isObjects ? p.category === 'Objects & Vases' : (section === 'All' || p.section === section));
+  const base = isObjects ? { section: 'All', category: 'Objects & Vases' } : { section, category: null };
+  const count = (arr, f) => { const m = {}; arr.forEach(p => { const k = f(p); if (k) m[k] = (m[k] || 0) + 1; }); return m; };
+  const cats = Object.entries(count(scoped, p => p.category));
+  const order = (window.DATA && window.DATA.CATEGORY_ORDER) || [];
+  cats.sort((a, b) => { const ia = order.indexOf(a[0]), ib = order.indexOf(b[0]); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a[0].localeCompare(b[0]); });
+  const brands = Object.entries(count(scoped, p => p.brand)).sort((a, b) => a[0].localeCompare(b[0]));
+  const bands = MEGA_BANDS.map(b => ({ ...b, n: scoped.filter(b.test).length })).filter(b => b.n > 0);
+  const title = t.nav[kind];
+  const catLabel = c => (window.I18N && window.I18N.catLabel) ? window.I18N.catLabel(c, lang) : c;
+  return (
+    <div className="mega" onMouseLeave={onClose}>
+      <div className="mega__inner">
+        {kind !== 'brands' && (
+          <div className="mega__col">
+            <h5>{tr ? 'Kategoriler' : 'Categories'}</h5>
+            <button type="button" className="mega__all" onClick={() => onPick(base)}>
+              {tr ? 'Tümü' : 'All'} — {title} <em>{scoped.length}</em>
+            </button>
+            {!isObjects && cats.map(([c, n]) => (
+              <button type="button" key={c} onClick={() => onPick({ section, category: c })}>{catLabel(c)} <em>{n}</em></button>
+            ))}
+          </div>
+        )}
+        <div className={'mega__col mega__col--brands' + (kind === 'brands' ? ' mega__col--wide' : '')}>
+          <h5>{t.nav.brands}</h5>
+          {kind === 'brands' && <button type="button" className="mega__all" onClick={() => onPick({ section: 'All', category: null })}>{tr ? 'Tüm markalar' : 'All brands'} <em>{brands.length}</em></button>}
+          <div className="mega__brands">
+            {brands.map(([b, n]) => (
+              <button type="button" key={b} onClick={() => onPick({ ...base, brand: b })}>{b} <em>{n}</em></button>
+            ))}
+          </div>
+        </div>
+        <div className="mega__col">
+          <h5>{tr ? 'İndirim aralığı' : 'Discount'}</h5>
+          {bands.map(b => (
+            <button type="button" key={b.key} onClick={() => onPick({ ...base, discountBand: b.key })}>{tr ? b.tr : b.en} <em>{b.n}</em></button>
+          ))}
+          <h5 className="mega__h-gap">{tr ? 'Öne çıkanlar' : 'Highlights'}</h5>
+          <button type="button" onClick={() => onPick({ ...base, sort: 'discount' })}>{tr ? 'En yüksek indirim' : 'Biggest discounts'}</button>
+          <button type="button" onClick={() => onPick({ ...base, sort: 'price-low' })}>{tr ? 'Fiyat: düşükten yükseğe' : 'Price: low to high'}</button>
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -139,86 +214,6 @@ function Hero({ view, setView, section, setSection, counts, cubeImages, pickerIm
         ))}
       </div>
 
-      <div className="hero__picker">
-
-        <div className="hero__picker-grid" ref={pickerRef}>
-          <button
-            className={'pick-card ' + (section === 'INDOOR' ? 'is-active' : '')}
-            onClick={() => setSection('INDOOR')}
-          >
-            <span className="pick-card__media">
-              <img className="pick-card__img pick-card__img--base" src={(pickerImages && pickerImages.indoor || [])[0]} alt="" loading="lazy"/>
-              {(pickerImages && pickerImages.indoor || [])[1] && <img className="pick-card__img pick-card__img--hover" src={pickerImages.indoor[1]} alt="" loading="lazy"/>}
-            </span>
-            <span className="pick-card__label">{t.hero.indoorTitle}</span>
-            <span className="pick-card__foot">
-              <span className="pick-card__sub">{t.hero.indoorSub}</span>
-              <span className="pick-card__cta">{t.hero.enter} →</span>
-            </span>
-          </button>
-          <button
-            className={'pick-card ' + (section === 'OUTDOOR' ? 'is-active' : '')}
-            onClick={() => setSection('OUTDOOR')}
-          >
-            <span className="pick-card__media">
-              <img className="pick-card__img pick-card__img--base" src={(pickerImages && pickerImages.outdoor || [])[0]} alt="" loading="lazy"/>
-              {(pickerImages && pickerImages.outdoor || [])[1] && <img className="pick-card__img pick-card__img--hover" src={pickerImages.outdoor[1]} alt="" loading="lazy"/>}
-            </span>
-            <span className="pick-card__label">{t.hero.outdoorTitle}</span>
-            <span className="pick-card__foot">
-              <span className="pick-card__sub">{t.hero.outdoorSub}</span>
-              <span className="pick-card__cta">{t.hero.enter} →</span>
-            </span>
-          </button>
-          <button
-            className={'pick-card ' + (section === 'LIGHTING' ? 'is-active' : '')}
-            onClick={() => setSection('LIGHTING')}
-          >
-            <span className="pick-card__media">
-              <img className="pick-card__img pick-card__img--base" src={(pickerImages && pickerImages.lighting || [])[0]} alt="" loading="lazy"/>
-              {(pickerImages && pickerImages.lighting || [])[1] && <img className="pick-card__img pick-card__img--hover" src={pickerImages.lighting[1]} alt="" loading="lazy"/>}
-            </span>
-            <span className="pick-card__label">{t.hero.lightingTitle}</span>
-            <span className="pick-card__foot">
-              <span className="pick-card__sub">{t.hero.lightingSub}</span>
-              <span className="pick-card__cta">{t.hero.enter} →</span>
-            </span>
-          </button>
-          <button
-            className={'pick-card ' + (section === 'OFFICE' ? 'is-active' : '')}
-            onClick={() => setSection('OFFICE')}
-          >
-            <span className="pick-card__media">
-              <img className="pick-card__img pick-card__img--base" src={(pickerImages && pickerImages.office || [])[0]} alt="" loading="lazy"/>
-              {(pickerImages && pickerImages.office || [])[1] && <img className="pick-card__img pick-card__img--hover" src={pickerImages.office[1]} alt="" loading="lazy"/>}
-            </span>
-            <span className="pick-card__label">{t.hero.officeTitle}</span>
-            <span className="pick-card__foot">
-              <span className="pick-card__sub">{t.hero.officeSub}</span>
-              <span className="pick-card__cta">{t.hero.enter} →</span>
-            </span>
-          </button>
-          <button
-            className={'pick-card pick-card--all ' + (section === 'All' ? 'is-active' : '')}
-            onClick={() => setSection('All')}
-          >
-            <span className="pick-card__media">
-              <img className="pick-card__img pick-card__img--base" src={(pickerImages && pickerImages.all || [])[0]} alt="" loading="lazy"/>
-              {(pickerImages && pickerImages.all || [])[1] && <img className="pick-card__img pick-card__img--hover" src={pickerImages.all[1]} alt="" loading="lazy"/>}
-            </span>
-            <span className="pick-card__label">{t.hero.allTitle}</span>
-            <span className="pick-card__foot">
-              <span className="pick-card__sub">{t.hero.allSub}</span>
-              <span className="pick-card__cta">{t.hero.enter} →</span>
-            </span>
-          </button>
-        </div>
-        <div className="hero__picker-arrows">
-          <button className="hero__picker-arrow hero__picker-arrow--prev" onClick={() => scrollPicker(-1)} aria-label="Previous">‹</button>
-          <button className="hero__picker-arrow hero__picker-arrow--next" onClick={() => scrollPicker(1)} aria-label="Next">›</button>
-        </div>
-      </div>
-
       <div className="hero__controls">
         <span className="hero__controls-label">{t.hero.view}</span>
         <div className="hero__view-toggle">
@@ -245,6 +240,300 @@ function BrandStrip({ products }) {
         {[...brands, ...brands].map((b, i) => (
           <span key={i}>{b}</span>
         ))}
+      </div>
+    </section>
+  );
+}
+
+/* "İndirim aralıkları" carousel (Silvera-style big photo cards).
+   One card per discount band; photos, counts and bands come straight
+   from the catalogue, so it updates itself with the weekly changes. */
+const DISCOUNT_BANDS = [
+  { key: '30-39',  min: 30, max: 39 },
+  { key: '40-49',  min: 40, max: 49 },
+  { key: '50-59',  min: 50, max: 59 },
+  { key: '60-69',  min: 60, max: 69 },
+  { key: '70-plus', min: 70, max: 100 },
+];
+window.DISCOUNT_BANDS = DISCOUNT_BANDS;
+
+function BrandCarousel({ products, onBand, onAll }) {
+  const { lang } = useI18n();
+  const trackRef = useRef(null);
+  const [progress, setProgress] = useState(0);
+  const bands = React.useMemo(() => {
+    const used = new Set();
+    return DISCOUNT_BANDS.map(b => {
+      const items = products.filter(p => (p.discountPct || 0) >= b.min && (p.discountPct || 0) <= b.max);
+      const withPhoto = items.filter(p => (p.lifes || []).length)
+        .sort((x, y) => (y.discountPct || 0) - (x.discountPct || 0));
+      let img = null;
+      for (const p of withPhoto) { const l = p.lifes[0]; if (!used.has(l)) { img = l; used.add(l); break; } }
+      return { ...b, count: items.length, img };
+    }).filter(b => b.count > 0 && b.img);
+  }, [products]);
+
+  const onScroll = () => {
+    const el = trackRef.current;
+    if (!el) return;
+    const max = el.scrollWidth - el.clientWidth;
+    setProgress(max > 0 ? el.scrollLeft / max : 0);
+  };
+  const scroll = (dir) => {
+    const el = trackRef.current;
+    if (!el) return;
+    const card = el.querySelector('.brand-card');
+    const step = card ? card.getBoundingClientRect().width + 24 : el.clientWidth * 0.8;
+    el.scrollBy({ left: dir * step, behavior: 'smooth' });
+  };
+  if (!bands.length) return null;
+  const visibleShare = trackRef.current ? Math.min(1, trackRef.current.clientWidth / trackRef.current.scrollWidth) : 0.3;
+  const tr = lang === 'tr';
+  const big = b => b.key === 'under-30' ? (tr ? '%30' : '30%') : (tr ? `-%${b.min}` : `-${b.min}%`);
+  const small = b => {
+    if (b.key === '70-plus') return tr ? <>VE<br/>ÜZERİ</> : <>AND<br/>MORE</>;
+    if (b.key === 'under-30') return tr ? <>ALTI<br/>İNDİRİM</> : <>OFF<br/>UNDER</>;
+    return tr ? <>%{b.min}–{b.max}<br/>ARASI</> : <>{b.min}–{b.max}%<br/>OFF</>;
+  };
+  return (
+    <section className="brand-carousel" id="discounts">
+      <div className="brand-carousel__head">
+        <h2 className="brand-carousel__title">{tr ? 'İndirim aralıkları' : 'Shop by discount'}</h2>
+        <button type="button" className="brand-carousel__all" onClick={onAll}>
+          {tr ? 'Tüm ürünler' : 'All pieces'}
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M2 2l8 8M10 3.5V10H3.5"/></svg>
+        </button>
+      </div>
+      <div className="brand-carousel__viewport">
+        <div className="brand-carousel__track" ref={trackRef} onScroll={onScroll}>
+          {bands.map(b => (
+            <button type="button" key={b.key} className="brand-card" onClick={() => onBand(b.key)}>
+              <img className="brand-card__img" src={b.img} alt="" loading="lazy"/>
+              <span className="brand-card__shade"/>
+              <span className="brand-card__pct">
+                <small>{small(b)}</small>
+                {big(b)}
+              </span>
+              <span className="brand-card__brand">{b.count} {tr ? 'parça' : (b.count === 1 ? 'piece' : 'pieces')}</span>
+            </button>
+          ))}
+        </div>
+        <button type="button" className="brand-carousel__arrow brand-carousel__arrow--prev" onClick={() => scroll(-1)} aria-label="Previous">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M13 8H3M7 4L3 8l4 4"/></svg>
+        </button>
+        <button type="button" className="brand-carousel__arrow brand-carousel__arrow--next" onClick={() => scroll(1)} aria-label="Next">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </button>
+      </div>
+      <div className="brand-carousel__progress">
+        <span style={{ width: (visibleShare * 100) + '%', left: (progress * (1 - visibleShare) * 100) + '%' }}/>
+      </div>
+    </section>
+  );
+}
+
+/* Moving outlet banner: rows of white-background cutouts drifting sideways,
+   a red striped divider and a red title block (Silvera-style holiday edit).
+   Only cutouts whose corners are white are used, checked in the browser,
+   so it keeps working with every weekly catalogue update. */
+function useWhiteCutouts(products, limit, maxCheck = 90) {
+  const [list, setList] = useState([]);
+  React.useEffect(() => {
+    let alive = true, finished = false;
+    const cands = products.filter(p => p.dekupe).slice(0, maxCheck);
+    const ok = [];
+    let pending = cands.length;
+    const finish = () => { if (alive && !finished) { finished = true; setList(ok.slice(0, limit)); } };
+    const done = () => { if (--pending <= 0) finish(); };
+    const guard = setTimeout(finish, 5000); // never wait forever on a slow photo
+    cands.forEach(p => {
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const c = document.createElement('canvas'); const w = 24, h = 24; c.width = w; c.height = h;
+          const ctx = c.getContext('2d'); ctx.drawImage(img, 0, 0, w, h);
+          const d = ctx.getImageData(0, 0, w, h).data;
+          let opaque = false; for (let i = 3; i < d.length; i += 4) if (d[i] > 10) { opaque = true; break; }
+          if (!opaque) return; // placeholder while the real photo loads: wait for the next load
+          const px = (x, y) => { const i = (y * w + x) * 4; return d[i + 3] < 10 ? 255 : Math.min(d[i], d[i + 1], d[i + 2]); };
+          const pts = [[0,0],[w-1,0],[0,h-1],[w-1,h-1],[w>>1,0],[w>>1,h-1],[0,h>>1],[w-1,h>>1]];
+          if (pts.every(([x, y]) => px(x, y) > 236)) ok.push(p);
+        } catch (e) {}
+        done();
+      };
+      img.onerror = done;
+      img.src = p.dekupe;
+    });
+    if (!cands.length) finish();
+    return () => { alive = false; clearTimeout(guard); };
+  }, [products, limit, maxCheck]);
+  return list;
+}
+
+function OutletBanner({ products, onOpen, onExplore }) {
+  const { lang } = useI18n();
+  const tr = lang === 'tr';
+  const items = useWhiteCutouts(products, 30);
+  const rows = [0, 1, 2].map(r => items.filter((_, k) => k % 3 === r));
+  const flakes = React.useMemo(() => Array.from({ length: 26 }, (_, k) => ({
+    left: (k * 37) % 100, delay: -((k * 1.7) % 12), dur: 10 + (k % 7), size: 4 + (k % 4) * 2,
+  })), []);
+  return (
+    <section className="outlet-banner">
+      <div className="outlet-banner__rows">
+        {items.length > 0 && rows.map((row, r) => (
+          <div key={r} className={'outlet-banner__row outlet-banner__row--' + r}>
+            <div className="outlet-banner__strip">
+              {[...row, ...row].map((p, k) => (
+                <button type="button" key={k} className="outlet-banner__item" onClick={() => onOpen(p)} title={p.brand + ' — ' + p.name}>
+                  <img src={p.dekupe} alt={p.name} loading="lazy"/>
+                </button>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="outlet-banner__divider"/>
+      <div className="outlet-banner__text">
+        <h2 className="outlet-banner__title">{tr ? 'Mozaik’te Yılbaşı Outlet Seçkisi' : 'Mozaik Holiday Outlet Edit'}</h2>
+        <p>{tr ? 'Showroom’umuzdan seçilen ikonik tasarımlar, yılın son günlerine özel fiyatlarla.'
+               : 'Iconic pieces from our showroom, at special prices for the last days of the year.'}</p>
+        <p>{tr ? 'Yeni yıla evinize ya da sevdiklerinize ilham veren bir tasarımla girin; her parçadan yalnızca bir tane var.'
+               : 'Start the new year with a design that inspires you or someone you love; there is only one of each piece.'}</p>
+        <button type="button" className="outlet-banner__cta" onClick={onExplore}>{tr ? 'Outlet Seçkisini Keşfet' : 'Explore the outlet edit'}</button>
+      </div>
+      <div className="outlet-banner__snow" aria-hidden="true">
+        {flakes.map((f, k) => <span key={k} style={{ left: f.left + '%', width: f.size, height: f.size, animationDelay: f.delay + 's', animationDuration: f.dur + 's' }}/>)}
+      </div>
+    </section>
+  );
+}
+
+/* "Seçkilerimiz" page (opened from the outlet banner): one block per theme
+   with a title, short text, "Tüm ürünler" link, a big lifestyle photo and
+   4 pieces. Filled from the catalogue, so it follows the weekly updates. */
+const SELECTIONS = [
+  { key: 'sofas', hero: 4, cats: ['Sofas'], tr: ['Kanepeler', 'Showroom’dan oturma grupları: modüler kanepeler, şezlonglar ve ikonik tasarımlar. Her biri tek parça, ilk gelen alır.'], en: ['Sofas', 'Showroom seating: modular sofas, chaises and design icons. One of each, first come first served.'] },
+  { key: 'armchairs', hero: 512, cats: ['Armchairs', 'Poufs & Ottomans'], tr: ['Koltuklar', 'Okuma köşesi ya da salonun yıldızı olacak berjerler ve tekli koltuklar, outlet fiyatlarıyla.'], en: ['Armchairs', 'Lounge and accent chairs for a reading corner or the centre of the room, at outlet prices.'] },
+  { key: 'lighting', hero: 315, section: 'LIGHTING', tr: ['Aydınlatma', 'Masa, lambader ve sarkıt aydınlatmalar. Flos, Artemide ve daha fazlasından ışığı tasarımla buluşturan parçalar.'], en: ['Lighting', 'Table, floor and pendant lights: pieces where light meets design.'] },
+  { key: 'tables', hero: 382, cats: ['Coffee & Side Tables', 'Tables & Consoles'], tr: ['Masalar & Sehpalar', 'Yemek masaları, konsollar ve orta sehpalar. Mekânı tamamlayan, zamansız yüzeyler.'], en: ['Tables', 'Dining tables, consoles and coffee tables: timeless surfaces that complete a room.'] },
+  { key: 'chairs', hero: 70, cats: ['Chairs'], tr: ['Sandalyeler', 'Yemek masası, çalışma alanı ya da kafe için ikonik sandalyeler. Bazıları set halinde.'], en: ['Chairs', 'Iconic chairs for dining, work or hospitality. Some come as sets.'] },
+  { key: 'outdoor', hero: 159, section: 'OUTDOOR', tr: ['Dış Mekan', 'Teras, bahçe ve havuz başı için dayanıklı ve şık dış mekan mobilyaları.'], en: ['Outdoor', 'Durable, elegant furniture for terraces, gardens and poolside.'] },
+];
+
+function Selections({ products, onAll, onSelection, onOpen }) {
+  const { lang } = useI18n();
+  const tr = lang === 'tr';
+  const eur = (window.DATA && window.DATA.eurFmt) || (n => '€' + Number(n).toLocaleString('en-US'));
+  const white = useWhiteCutouts(products, 9999, 9999);
+  const whiteIds = React.useMemo(() => new Set(white.map(p => p.id)), [white]);
+  const blocks = React.useMemo(() => {
+    const usedHero = new Set();
+    return SELECTIONS.map(sel => {
+      const items = products.filter(p => sel.section ? p.section === sel.section : sel.cats.includes(p.category));
+      const byDisc = [...items].sort((a, b) => (b.discountPct || 0) - (a.discountPct || 0));
+      const hero = items.find(p => p.id === sel.hero && (p.lifes || []).length) || byDisc.find(p => (p.lifes || []).length && !usedHero.has(p.lifes[0]));
+      if (hero) usedHero.add(hero.lifes[0]);
+      const four = byDisc.filter(p => p !== hero && p.dekupe && (!whiteIds.size || whiteIds.has(p.id))).slice(0, 4);
+      return { sel, items, hero, four };
+    }).filter(b => b.hero && b.four.length === 4);
+  }, [products, whiteIds]);
+  React.useEffect(() => { window.scrollTo({ top: 0 }); }, []);
+  return (
+    <section className="selections">
+      <div className="selections__top">
+        <h1 className="selections__title">{tr ? 'Seçkilerimiz' : 'Our selections'}</h1>
+        <button type="button" className="selections__all" onClick={onAll}>
+          {tr ? 'Tüm ürünleri gör' : 'See all pieces'}
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M2 2l8 8M10 3.5V10H3.5"/></svg>
+        </button>
+      </div>
+      {(() => {
+        // "Haftanın ürünleri / New Arrivals": pieces with the latest "added" date
+        // in the catalogue (set by the weekly update for each new piece).
+        const dates = products.map(p => p.added).filter(Boolean).sort();
+        const last = dates[dates.length - 1];
+        const fresh = last ? products.filter(p => p.added === last) : [];
+        if (!fresh.length) return null;
+        const d = new Date(last + 'T12:00:00');
+        const dateTxt = d.toLocaleDateString(tr ? 'tr-TR' : 'en-GB', { day: 'numeric', month: 'long' });
+        return (
+          <div className="selection selection--new">
+            <div className="selection__head">
+              <span className="selection__eyebrow">New Arrivals · {dateTxt}</span>
+              <h2>{tr ? 'Haftanın ürünleri' : 'This week’s pieces'}</h2>
+              <p>{tr ? `Bu hafta outlet’e eklenen ${fresh.length} yeni parça. Her birinden yalnızca bir tane var.`
+                     : `${fresh.length} pieces added to the outlet this week. There is only one of each.`}</p>
+              <button type="button" className="brand-carousel__all" onClick={() => onSelection({ newOnly: last })}>
+                {tr ? `Tümünü gör (${fresh.length})` : `See all (${fresh.length})`}
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M2 2l8 8M10 3.5V10H3.5"/></svg>
+              </button>
+            </div>
+            <div className="new-grid">
+              {fresh.map(p => (
+                <button type="button" key={p.id} className="feature-tile" onClick={() => onOpen(p)}>
+                  <span className="feature-tile__badge feature-tile__badge--new">{tr ? 'YENİ' : 'NEW'}</span>
+                  {p.discountPct > 0 && <span className="feature-tile__badge feature-tile__badge--pct">-{p.discountPct}%</span>}
+                  <img className="feature-tile__img" src={p.dekupe} alt={p.name} loading="lazy"/>
+                  <span className="feature-tile__foot">
+                    <span className="feature-tile__name"><small>{p.brand}</small>{p.name}</span>
+                    <span className="feature-tile__price">
+                      <b>{eur(p.saleEur || p.outletEur)}</b>
+                      {p.listEur > (p.saleEur || p.outletEur) && <s>{eur(p.listEur)}</s>}
+                    </span>
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+        );
+      })()}
+      {blocks.map(({ sel, items, hero, four }) => {
+        const [title, text] = tr ? sel.tr : sel.en;
+        const filter = sel.section ? { section: sel.section } : (sel.cats.length === 1 ? { category: sel.cats[0] } : { categories: sel.cats });
+        return (
+          <div className="selection" key={sel.key}>
+            <div className="selection__head">
+              <h2>{title}</h2>
+              <p>{text}</p>
+              <button type="button" className="brand-carousel__all" onClick={() => onSelection(filter)}>
+                {tr ? `Tüm ürünler (${items.length})` : `All pieces (${items.length})`}
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M2 2l8 8M10 3.5V10H3.5"/></svg>
+              </button>
+            </div>
+            <div className="feature-banner__grid">
+              <button type="button" className="feature-banner__hero" onClick={() => onOpen(hero)}>
+                <img src={hero.lifes[0]} alt={hero.name}/>
+                <span className="selection__hero-info">
+                  <span className="selection__hero-name"><small>{hero.brand}</small>{hero.name}</span>
+                  <span className="selection__hero-price">
+                    {hero.discountPct > 0 && <i>-{hero.discountPct}%</i>}
+                    <b>{eur(hero.saleEur || hero.outletEur)}</b>
+                    {hero.listEur > (hero.saleEur || hero.outletEur) && <s>{eur(hero.listEur)}</s>}
+                  </span>
+                </span>
+              </button>
+              <div className="feature-banner__tiles">
+                {four.map(p => (
+                  <button type="button" key={p.id} className="feature-tile" onClick={() => onOpen(p)}>
+                    {p.discountPct > 0 && <span className="feature-tile__badge">-{p.discountPct}%</span>}
+                    <img className="feature-tile__img" src={p.dekupe} alt={p.name} loading="lazy"/>
+                    <span className="feature-tile__foot">
+                      <span className="feature-tile__name"><small>{p.brand}</small>{p.name}</span>
+                      <span className="feature-tile__price">
+                        <b>{eur(p.saleEur || p.outletEur)}</b>
+                        {p.listEur > (p.saleEur || p.outletEur) && <s>{eur(p.listEur)}</s>}
+                      </span>
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        );
+      })}
+      <div className="selections__bottom">
+        <button type="button" className="selections__all" onClick={onAll}>{tr ? 'Tüm ürünleri gör' : 'See all pieces'} →</button>
       </div>
     </section>
   );
@@ -472,4 +761,4 @@ function Footer({ onShopFilter, onInfo, onBrands }) {
   );
 }
 
-window.CHROME = { TopBar, Hero, BrandStrip, Footer };
+window.CHROME = { TopBar, Hero, BrandStrip, BrandCarousel, OutletBanner, Selections, Footer };

@@ -1,10 +1,13 @@
 /* global React, ReactDOM, DATA, CHROME, FILTERS, CARDS, MODAL, I18N */
 const { useState, useEffect, useMemo } = React;
-const { TopBar, Hero, BrandStrip, Footer } = CHROME;
+const { TopBar, Hero, BrandStrip, BrandCarousel, OutletBanner, Selections, Footer } = CHROME;
 const { Filters } = FILTERS;
 const { GridCard, EditorialCard, ListRow } = CARDS;
 const { QuickView } = MODAL;
 const { I18nProvider, useI18n } = I18N;
+
+// New Year theme (red product area, snow, music button) until this moment.
+const XMAS_ON = Date.now() < Date.parse('2027-01-01T00:00:00+03:00') || /[?&]xmas=1/.test(location.search);
 
 // Render a string, turning any email address into a mailto: link.
 function linkifyEmail(text) {
@@ -55,6 +58,7 @@ function App() {
   const [savedTrayOpen, setSavedTrayOpen] = useState(false);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [brandsOpen, setBrandsOpen] = useState(false);
+  const [selectionsOpen, setSelectionsOpen] = useState(false);
   const [toast, setToast] = useState(null); // { msg, action?: { label, onClick } }
   const [page, setPage] = useState(1);
   const PAGE_SIZE = 24;
@@ -66,7 +70,7 @@ function App() {
       setCatalogue(window.__resolveCatalogue__());
       return;
     }
-    fetch('data/catalogue.json?v=1216')
+    fetch('data/catalogue.json?v=1216b')
       .then(r => r.json())
       .then(d => { window.CAT_COUNT = d.length; window.CAT_BRANDS = new Set(d.map(p => p.brand)).size; setCatalogue(d); });
   }, []);
@@ -107,6 +111,7 @@ function App() {
     if (filters.category) list = list.filter(p => p.category === filters.category);
     if (filters.categories && filters.categories.length) list = list.filter(p => filters.categories.includes(p.category));
     if (filters.brand) list = list.filter(p => p.brand === filters.brand);
+    if (filters.newOnly) list = list.filter(p => p.added === filters.newOnly);
     if (filters.discountBand && filters.discountBand !== 'any') {
       const bandTests = {
         '15-29': p => p.discountPct >= 15 && p.discountPct < 30,
@@ -114,6 +119,7 @@ function App() {
         '45-59': p => p.discountPct >= 45 && p.discountPct < 60,
         '60-plus': p => p.discountPct >= 60,
       };
+      (window.DISCOUNT_BANDS || []).forEach(b => { bandTests[b.key] = p => (p.discountPct || 0) >= b.min && (p.discountPct || 0) <= b.max; });
       const t = bandTests[filters.discountBand];
       if (t) list = list.filter(t);
     }
@@ -222,7 +228,7 @@ function App() {
   };
 
   const resetFilters = () => {
-    setFilters({ section: 'All', category: null, brand: null, minDiscount: 0, discountBand: 'any', sort: 'featured' });
+    setFilters({ section: 'All', category: null, brand: null, newOnly: null, minDiscount: 0, discountBand: 'any', sort: 'featured' });
     setSearchQuery('');
   };
 
@@ -259,7 +265,16 @@ function App() {
         cartCount={savedIds.size}
         onBagClick={() => setSavedTrayOpen(true)}
         onOpenFilters={() => setMobileFiltersOpen(true)}
+        products={catalogue}
+        onFilter={(patch) => {
+          setSelectionsOpen(false);
+          setFilters({ ...filters, section: 'All', category: null, categories: null, brand: null, newOnly: null, discountBand: 'any', minDiscount: 0, ...patch });
+          setTimeout(() => {
+            document.querySelector('.catalogue-main')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 50);
+        }}
         onNav={(key) => {
+          if (key !== 'brands') setSelectionsOpen(false);
           const scrollToCatalogue = () => setTimeout(() => {
             document.querySelector('.catalogue-main')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
           }, 50);
@@ -272,6 +287,9 @@ function App() {
           } else if (key === 'lighting') {
             setFilters({ ...filters, section: 'LIGHTING', category: null, categories: null });
             scrollToCatalogue();
+          } else if (key === 'office') {
+            setFilters({ ...filters, section: 'OFFICE', category: null, categories: null });
+            scrollToCatalogue();
           } else if (key === 'objects') {
             setFilters({ ...filters, section: 'All', category: 'Objects & Vases', categories: null });
             scrollToCatalogue();
@@ -281,6 +299,28 @@ function App() {
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }
         }}
+      />
+
+      {selectionsOpen ? (
+        <Selections
+          products={catalogue}
+          onOpen={(p) => setOpenProduct(p)}
+          onAll={() => {
+            setSelectionsOpen(false);
+            setFilters({ ...filters, section: 'All', category: null, categories: null, brand: null, newOnly: null, discountBand: 'any', sort: 'featured' });
+            setTimeout(() => document.querySelector('.catalogue-main')?.scrollIntoView({ block: 'start' }), 80);
+          }}
+          onSelection={(patch) => {
+            setSelectionsOpen(false);
+            setFilters({ ...filters, section: 'All', category: null, categories: null, brand: null, newOnly: null, discountBand: 'any', ...patch });
+            setTimeout(() => document.querySelector('.catalogue-main')?.scrollIntoView({ block: 'start' }), 80);
+          }}
+        />
+      ) : (<>
+      <OutletBanner
+        products={catalogue}
+        onOpen={(p) => setOpenProduct(p)}
+        onExplore={() => setSelectionsOpen(true)}
       />
 
       <Hero
@@ -304,6 +344,9 @@ function App() {
         }}
       />
 
+
+      {/* New Year look for the product area: on until 1 January 2027 (Istanbul) */}
+      <div className={'catalogue-zone' + (XMAS_ON ? ' is-xmas' : '')}>
       <main className="catalogue-main">
         <div className="catalogue-main__layout">
           <button
@@ -331,12 +374,40 @@ function App() {
           </div>
 
           <section className="catalogue-main__grid-wrap">
-            <div className="catalogue-main__breadcrumb">
-              <span>{filters.section === 'All' ? t.breadcrumb.whole : (filters.section === 'INDOOR' ? t.hero.indoorTitle : (filters.section === 'LIGHTING' ? t.hero.lightingTitle : t.hero.outdoorTitle))}</span>
-              {filters.category && <span> · {filters.category}</span>}
-              {filters.brand && <span> · {filters.brand}</span>}
-              <strong>{visible.length} {t.breadcrumb.pieces}</strong>
-            </div>
+            {(() => {
+              const tr = lang === 'tr';
+              const secLabel = { INDOOR: t.hero.indoorTitle, OUTDOOR: t.hero.outdoorTitle, LIGHTING: t.hero.lightingTitle, OFFICE: t.hero.officeTitle };
+              const band = filters.discountBand && filters.discountBand !== 'any' ? filters.discountBand : null;
+              const bandLabel = band && (/plus$/.test(band) ? (tr ? `%${parseInt(band)} ve üzeri indirim` : `${parseInt(band)}%+ off`)
+                : band === 'under-30' ? (tr ? '%30 altı indirim' : 'under 30% off')
+                : (tr ? `%${band.replace('-', '–')} indirim` : `${band.replace('-', '–')}% off`));
+              const parts = [
+                filters.section !== 'All' && secLabel[filters.section],
+                filters.category,
+                filters.categories && filters.categories.length && filters.categories.join(', '),
+                filters.brand,
+                bandLabel,
+                filters.newOnly && 'New Arrivals',
+                searchQuery && `“${searchQuery}”`,
+              ].filter(Boolean);
+              return (
+                <div className="catalogue-main__breadcrumb">
+                  <div className="crumbs">
+                    {parts.length === 0
+                      ? <span className="crumbs__current">{t.breadcrumb.whole}</span>
+                      : parts.map((x, i) => (
+                          <span key={i} className={i === parts.length - 1 ? 'crumbs__current' : 'crumbs__part'}>{x}</span>
+                        ))}
+                    {parts.length > 0 && (
+                      <button type="button" className="crumbs__all" onClick={resetFilters}>
+                        {tr ? 'Tümü' : 'All'} <span aria-hidden="true">×</span>
+                      </button>
+                    )}
+                  </div>
+                  <strong>{visible.length} {t.breadcrumb.pieces}</strong>
+                </div>
+              );
+            })()}
 
             {view === 'grid' && (
               <div className={'grid grid--' + tweaks.density}>
@@ -420,6 +491,8 @@ function App() {
           </section>
         </div>
       </main>
+      </div>
+      </>)}
 
       <Footer onShopFilter={(action) => {
         setFilters({
