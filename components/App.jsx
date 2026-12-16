@@ -1,6 +1,6 @@
 /* global React, ReactDOM, DATA, CHROME, FILTERS, CARDS, MODAL, I18N */
 const { useState, useEffect, useMemo } = React;
-const { TopBar, Hero, BrandStrip, BrandCarousel, OutletBanner, Footer } = CHROME;
+const { TopBar, Hero, BrandStrip, BrandCarousel, OutletBanner, Selections, Footer } = CHROME;
 const { Filters } = FILTERS;
 const { GridCard, EditorialCard, ListRow } = CARDS;
 const { QuickView } = MODAL;
@@ -58,6 +58,7 @@ function App() {
   const [savedTrayOpen, setSavedTrayOpen] = useState(false);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [brandsOpen, setBrandsOpen] = useState(false);
+  const [selectionsOpen, setSelectionsOpen] = useState(false);
   const [toast, setToast] = useState(null); // { msg, action?: { label, onClick } }
   const [page, setPage] = useState(1);
   const PAGE_SIZE = 24;
@@ -265,12 +266,14 @@ function App() {
         onOpenFilters={() => setMobileFiltersOpen(true)}
         products={catalogue}
         onFilter={(patch) => {
+          setSelectionsOpen(false);
           setFilters({ ...filters, section: 'All', category: null, categories: null, brand: null, discountBand: 'any', minDiscount: 0, ...patch });
           setTimeout(() => {
             document.querySelector('.catalogue-main')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
           }, 50);
         }}
         onNav={(key) => {
+          if (key !== 'brands') setSelectionsOpen(false);
           const scrollToCatalogue = () => setTimeout(() => {
             document.querySelector('.catalogue-main')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
           }, 50);
@@ -297,6 +300,22 @@ function App() {
         }}
       />
 
+      {selectionsOpen ? (
+        <Selections
+          products={catalogue}
+          onOpen={(p) => setOpenProduct(p)}
+          onAll={() => {
+            setSelectionsOpen(false);
+            setFilters({ ...filters, section: 'All', category: null, categories: null, brand: null, discountBand: 'any', sort: 'featured' });
+            setTimeout(() => document.querySelector('.catalogue-main')?.scrollIntoView({ block: 'start' }), 80);
+          }}
+          onSelection={(patch) => {
+            setSelectionsOpen(false);
+            setFilters({ ...filters, section: 'All', category: null, categories: null, brand: null, discountBand: 'any', ...patch });
+            setTimeout(() => document.querySelector('.catalogue-main')?.scrollIntoView({ block: 'start' }), 80);
+          }}
+        />
+      ) : (<>
       <Hero
         view={view}
         setView={setView}
@@ -333,10 +352,7 @@ function App() {
       <OutletBanner
         products={catalogue}
         onOpen={(p) => setOpenProduct(p)}
-        onExplore={() => {
-          setFilters({ ...filters, section: 'All', category: null, categories: null, brand: null, discountBand: 'any', sort: 'discount' });
-          setTimeout(() => document.querySelector('.catalogue-main')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
-        }}
+        onExplore={() => setSelectionsOpen(true)}
       />
 
       {/* New Year look for the product area: on until 1 January 2027 (Istanbul) */}
@@ -458,6 +474,7 @@ function App() {
         </div>
       </main>
       </div>
+      </>)}
       {XMAS_ON && window.XMAS && <window.XMAS.MusicButton/>}
 
       <Footer onShopFilter={(action) => {

@@ -405,6 +405,86 @@ function OutletBanner({ products, onOpen, onExplore }) {
   );
 }
 
+/* "Seçkilerimiz" page (opened from the outlet banner): one block per theme
+   with a title, short text, "Tüm ürünler" link, a big lifestyle photo and
+   4 pieces. Filled from the catalogue, so it follows the weekly updates. */
+const SELECTIONS = [
+  { key: 'sofas', cats: ['Sofas'], tr: ['Kanepeler', 'Showroom’dan oturma grupları: modüler kanepeler, şezlonglar ve ikonik tasarımlar. Her biri tek parça, ilk gelen alır.'], en: ['Sofas', 'Showroom seating: modular sofas, chaises and design icons. One of each, first come first served.'] },
+  { key: 'armchairs', cats: ['Armchairs', 'Poufs & Ottomans'], tr: ['Koltuklar', 'Okuma köşesi ya da salonun yıldızı olacak berjerler ve tekli koltuklar, outlet fiyatlarıyla.'], en: ['Armchairs', 'Lounge and accent chairs for a reading corner or the centre of the room, at outlet prices.'] },
+  { key: 'lighting', section: 'LIGHTING', tr: ['Aydınlatma', 'Masa, lambader ve sarkıt aydınlatmalar. Flos, Artemide ve daha fazlasından ışığı tasarımla buluşturan parçalar.'], en: ['Lighting', 'Table, floor and pendant lights: pieces where light meets design.'] },
+  { key: 'tables', cats: ['Coffee & Side Tables', 'Tables & Consoles'], tr: ['Masalar & Sehpalar', 'Yemek masaları, konsollar ve orta sehpalar. Mekânı tamamlayan, zamansız yüzeyler.'], en: ['Tables', 'Dining tables, consoles and coffee tables: timeless surfaces that complete a room.'] },
+  { key: 'chairs', cats: ['Chairs'], tr: ['Sandalyeler', 'Yemek masası, çalışma alanı ya da kafe için ikonik sandalyeler. Bazıları set halinde.'], en: ['Chairs', 'Iconic chairs for dining, work or hospitality. Some come as sets.'] },
+  { key: 'outdoor', section: 'OUTDOOR', tr: ['Dış Mekan', 'Teras, bahçe ve havuz başı için dayanıklı ve şık dış mekan mobilyaları.'], en: ['Outdoor', 'Durable, elegant furniture for terraces, gardens and poolside.'] },
+];
+
+function Selections({ products, onAll, onSelection, onOpen }) {
+  const { lang } = useI18n();
+  const tr = lang === 'tr';
+  const eur = (window.DATA && window.DATA.eurFmt) || (n => '€' + Number(n).toLocaleString('en-US'));
+  const blocks = React.useMemo(() => {
+    const usedHero = new Set();
+    return SELECTIONS.map(sel => {
+      const items = products.filter(p => sel.section ? p.section === sel.section : sel.cats.includes(p.category));
+      const byDisc = [...items].sort((a, b) => (b.discountPct || 0) - (a.discountPct || 0));
+      const hero = byDisc.find(p => (p.lifes || []).length && !usedHero.has(p.lifes[0]));
+      if (hero) usedHero.add(hero.lifes[0]);
+      const four = byDisc.filter(p => p !== hero && p.dekupe).slice(0, 4);
+      return { sel, items, hero, four };
+    }).filter(b => b.hero && b.four.length === 4);
+  }, [products]);
+  React.useEffect(() => { window.scrollTo({ top: 0 }); }, []);
+  return (
+    <section className="selections">
+      <div className="selections__top">
+        <h1 className="selections__title">{tr ? 'Seçkilerimiz' : 'Our selections'}</h1>
+        <button type="button" className="selections__all" onClick={onAll}>
+          {tr ? 'Tüm ürünleri gör' : 'See all pieces'}
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M2 2l8 8M10 3.5V10H3.5"/></svg>
+        </button>
+      </div>
+      {blocks.map(({ sel, items, hero, four }) => {
+        const [title, text] = tr ? sel.tr : sel.en;
+        const filter = sel.section ? { section: sel.section } : (sel.cats.length === 1 ? { category: sel.cats[0] } : { categories: sel.cats });
+        return (
+          <div className="selection" key={sel.key}>
+            <div className="selection__head">
+              <h2>{title}</h2>
+              <p>{text}</p>
+              <button type="button" className="brand-carousel__all" onClick={() => onSelection(filter)}>
+                {tr ? `Tüm ürünler (${items.length})` : `All pieces (${items.length})`}
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M2 2l8 8M10 3.5V10H3.5"/></svg>
+              </button>
+            </div>
+            <div className="feature-banner__grid">
+              <button type="button" className="feature-banner__hero" onClick={() => onOpen(hero)}>
+                <img src={hero.lifes[0]} alt={hero.name}/>
+              </button>
+              <div className="feature-banner__tiles">
+                {four.map(p => (
+                  <button type="button" key={p.id} className="feature-tile" onClick={() => onOpen(p)}>
+                    {p.discountPct > 0 && <span className="feature-tile__badge">-{p.discountPct}%</span>}
+                    <img className="feature-tile__img" src={p.dekupe} alt={p.name} loading="lazy"/>
+                    <span className="feature-tile__foot">
+                      <span className="feature-tile__name"><small>{p.brand}</small>{p.name}</span>
+                      <span className="feature-tile__price">
+                        <b>{eur(p.saleEur || p.outletEur)}</b>
+                        {p.listEur > (p.saleEur || p.outletEur) && <s>{eur(p.listEur)}</s>}
+                      </span>
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        );
+      })}
+      <div className="selections__bottom">
+        <button type="button" className="selections__all" onClick={onAll}>{tr ? 'Tüm ürünleri gör' : 'See all pieces'} →</button>
+      </div>
+    </section>
+  );
+}
+
 function NewsletterCol() {
   const { t, lang } = useI18n();
   const [email, setEmail] = useState('');
@@ -627,4 +707,4 @@ function Footer({ onShopFilter, onInfo, onBrands }) {
   );
 }
 
-window.CHROME = { TopBar, Hero, BrandStrip, BrandCarousel, OutletBanner, Footer };
+window.CHROME = { TopBar, Hero, BrandStrip, BrandCarousel, OutletBanner, Selections, Footer };
