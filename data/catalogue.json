@@ -1118,23 +1118,6 @@
     ]
   },
   {
-    "id": 254,
-    "brand": "ClassiCon",
-    "name": "Mars Chair",
-    "section": "INDOOR",
-    "category": "Chairs",
-    "qty": 6,
-    "listEur": 26712,
-    "outletEur": 18700,
-    "saleEur": 18700,
-    "discountPct": 30,
-    "dims": "48 x 55 cm H:75cm · İndirimli 6 adet fiyatı:",
-    "dekupe": "photos/dekupe/classicon-mars-chair.webp",
-    "lifes": [
-      "photos/life/classicon-mars-chair-life.webp"
-    ]
-  },
-  {
     "id": 258,
     "brand": "B&B Italia",
     "name": "Overscale Flames",
@@ -4740,5 +4723,294 @@
     "dims": "110 x 89cm H:39/74cm",
     "dekupe": "photos/dekupe/mdf-italia-peggy-armchair-pouf.webp",
     "lifes": []
+  },
+  {
+    "id": 642,
+    "brand": "Paola Lenti",
+    "name": "Giro Side Table",
+    "section": "OUTDOOR",
+    "category": "Outdoor Tables",
+    "qty": 1,
+    "listEur": 6368,
+    "outletEur": 3505,
+    "saleEur": 3505,
+    "discountPct": 45,
+    "dims": "Ø65cm H:28cm",
+    "dekupe": "photos/dekupe/paola-lenti-giro-side-table.webp",
+    "lifes": [
+      "photos/life/paola-lenti-giro-side-table-life.webp"
+    ]
+  },
+  {
+    "id": 643,
+    "brand": "Knoll",
+    "name": "Pillo Sofa",
+    "section": "INDOOR",
+    "category": "Sofas",
+    "qty": 1,
+    "listEur": 13376,
+    "outletEur": 7360,
+    "saleEur": 7360,
+    "discountPct": 45,
+    "dims": "292 x 108cm H:46/90cm",
+    "dekupe": "photos/dekupe/knoll-pillo-sofa-v2.webp",
+    "lifes": [
+      "photos/life/knoll-pillo-sofa-v2-life.webp"
+    ]
+  },
+  {
+    "id": 644,
+    "brand": "B&B Italia",
+    "name": "Husk Armchair",
+    "section": "INDOOR",
+    "category": "Armchairs",
+    "qty": 2,
+    "listEur": 9930,
+    "outletEur": 5465,
+    "saleEur": 5465,
+    "discountPct": 45,
+    "dims": "84 x 84cm H:45/92cm · 2 adet fiyatıdır (1 adet: €2,733)",
+    "dekupe": "photos/dekupe/bb-italia-husk-armchair.webp",
+    "lifes": [
+      "photos/life/bb-italia-husk-armchair-life.webp"
+    ]
+  },
+  {
+    "id": 645,
+    "brand": "B&B Italia",
+    "name": "Button Table",
+    "section": "INDOOR",
+    "category": "Coffee & Side Tables",
+    "qty": 1,
+    "listEur": 1740,
+    "outletEur": 960,
+    "saleEur": 960,
+    "discountPct": 45,
+    "dims": "54 x 44cm H:50cm",
+    "dekupe": "photos/dekupe/bb-italia-button-table.webp",
+    "lifes": [
+      "photos/life/bb-italia-button-table-life.webp"
+    ]
+  },
+  {
+    "id": 646,
+    "brand": "B&B Italia",
+    "name": "Tobi Ishi Table",
+    "section": "INDOOR",
+    "category": "Tables & Consoles",
+    "qty": 1,
+    "listEur": 7804,
+    "outletEur": 4685,
+    "saleEur": 4685,
+    "discountPct": 40,
+    "dims": "Ø160cm H:74cm",
+    "dekupe": "photos/dekupe/bb-italia-tobi-ishi-table.webp",
+    "lifes": [
+      "photos/life/bb-italia-tobi-ishi-table-life.webp"
+    ]
+  },
+  {
+    "id": 647,
+    "brand": "Knoll",
+    "name": "Klismos Daybed",
+    "section": "INDOOR",
+    "category": "Beds & Daybeds",
+    "qty": 1,
+    "listEur": 11232,
+    "outletEur": 6180,
+    "saleEur": 6180,
+    "discountPct": 45,
+    "dims": "155 x 85cm H:87cm",
+    "dekupe": "photos/dekupe/knoll-klismos-daybed.webp",
+    "lifes": [
+      "photos/life/knoll-klismos-daybed-life.webp"
+    ]
+  },
+  {
+    "id": 648,
+    "brand": "Ceccotti",
+    "name": "Pigra Armchair & Ottoman",
+    "section": "INDOOR",
+    "category": "Armchairs",
+    "qty": 1,
+    "listEur": 13654,
+    "outletEur": 7510,
+    "saleEur": 7510,
+    "discountPct": 45,
+    "dims": "Koltuk 75 x 90cm H:40/102cm + Puf 63 x 63cm H:43,5cm",
+    "dekupe": "photos/dekupe/ceccotti-pigra-armchair-ottoman.webp",
+    "lifes": [
+      "photos/life/ceccotti-pigra-armchair-ottoman-life.webp"
+    ]
+  },
+  {
+    "id": 649,
+    "brand": "Maxalto",
+    "name": "Lithos Square Small Table",
+    "section": "INDOOR",
+    "category": "Coffee & Side Tables",
+    "qty": 1,
+    "listEur": 5045,
+    "outletEur": 2775,
+    "saleEur": 2775,
+    "discountPct": 45,
+    "dims": "90 x 90cm H:39cm",
+    "dekupe": "photos/dekupe/maxalto-lithos-square-small-table-v2.webp",
+    "lifes": [
+      "photos/life/maxalto-lithos-square-small-table-v2-life.webp"
+    ]
+  },
+  {
+    "id": 650,
+    "brand": "Maxalto",
+    "name": "Ebe Night Table",
+    "section": "INDOOR",
+    "category": "Coffee & Side Tables",
+    "qty": 1,
+    "listEur": 2910,
+    "outletEur": 1500,
+    "saleEur": 1500,
+    "discountPct": 48,
+    "dims": "40 x 40cm H:57cm",
+    "dekupe": "photos/dekupe/maxalto-ebe-night-table.webp",
+    "lifes": [
+      "photos/life/maxalto-ebe-night-table-life.webp"
+    ]
+  },
+  {
+    "id": 657,
+    "brand": "Maxalto",
+    "name": "Ebe Night Table",
+    "section": "INDOOR",
+    "category": "Coffee & Side Tables",
+    "qty": 1,
+    "listEur": 2910,
+    "outletEur": 1500,
+    "saleEur": 1500,
+    "discountPct": 48,
+    "dims": "40 x 40cm H:57cm",
+    "dekupe": "photos/dekupe/maxalto-ebe-night-table-2.webp",
+    "lifes": [
+      "photos/life/maxalto-ebe-night-table-2-life.webp"
+    ]
+  },
+  {
+    "id": 658,
+    "brand": "Maxalto",
+    "name": "Ebe Night Table",
+    "section": "INDOOR",
+    "category": "Coffee & Side Tables",
+    "qty": 1,
+    "listEur": 2910,
+    "outletEur": 1500,
+    "saleEur": 1500,
+    "discountPct": 48,
+    "dims": "40 x 40cm H:57cm",
+    "dekupe": "photos/dekupe/maxalto-ebe-night-table.webp",
+    "lifes": [
+      "photos/life/maxalto-ebe-night-table-life.webp"
+    ]
+  },
+  {
+    "id": 651,
+    "brand": "Ceccotti",
+    "name": "Hypnos Armchair",
+    "section": "INDOOR",
+    "category": "Armchairs",
+    "qty": 2,
+    "listEur": 21348,
+    "outletEur": 11745,
+    "saleEur": 11745,
+    "discountPct": 45,
+    "dims": "74 x 60cm H:42/82cm · 2 adet fiyatıdır (1 adet: €5,872)",
+    "dekupe": "photos/dekupe/ceccotti-hypnos-armchair.webp",
+    "lifes": [
+      "photos/life/ceccotti-hypnos-armchair-life.webp"
+    ]
+  },
+  {
+    "id": 652,
+    "brand": "Maxalto",
+    "name": "Loto Small Table",
+    "section": "INDOOR",
+    "category": "Coffee & Side Tables",
+    "qty": 1,
+    "listEur": 1472,
+    "outletEur": 810,
+    "saleEur": 810,
+    "discountPct": 45,
+    "dims": "Ø35cm H:44cm",
+    "dekupe": "photos/dekupe/maxalto-loto-small-table.webp",
+    "lifes": [
+      "photos/life/maxalto-loto-small-table-life.webp"
+    ]
+  },
+  {
+    "id": 653,
+    "brand": "Vitra",
+    "name": "Eames Coffee Table",
+    "section": "INDOOR",
+    "category": "Coffee & Side Tables",
+    "qty": 1,
+    "listEur": 2148,
+    "outletEur": 1185,
+    "saleEur": 1185,
+    "discountPct": 45,
+    "dims": "76 x 76cm H:39cm",
+    "dekupe": "photos/dekupe/vitra-eames-coffee-table.webp",
+    "lifes": [
+      "photos/life/vitra-eames-coffee-table-life.webp"
+    ]
+  },
+  {
+    "id": 654,
+    "brand": "Cassina",
+    "name": "Passion Chair",
+    "section": "INDOOR",
+    "category": "Chairs",
+    "qty": 1,
+    "listEur": 1602,
+    "outletEur": 885,
+    "saleEur": 885,
+    "discountPct": 45,
+    "dims": "58 x 57cm H:45/82cm",
+    "dekupe": "photos/dekupe/cassina-passion-chair.webp",
+    "lifes": [
+      "photos/life/cassina-passion-chair-life.webp"
+    ]
+  },
+  {
+    "id": 655,
+    "brand": "Cimento",
+    "name": "Torcello Chair",
+    "section": "OUTDOOR",
+    "category": "Outdoor Chairs",
+    "qty": 1,
+    "listEur": 4002,
+    "outletEur": 2205,
+    "saleEur": 2205,
+    "discountPct": 45,
+    "dims": "45,5 x 55,5cm H:72cm",
+    "dekupe": "photos/dekupe/cimento-torcello-chair.webp",
+    "lifes": [
+      "photos/life/cimento-torcello-chair-life.webp"
+    ]
+  },
+  {
+    "id": 656,
+    "brand": "B&B Italia",
+    "name": "Diesis Armchair",
+    "section": "INDOOR",
+    "category": "Armchairs",
+    "qty": 1,
+    "listEur": 8711,
+    "outletEur": 4795,
+    "saleEur": 4795,
+    "discountPct": 45,
+    "dims": "106 x 90cm H:44/80cm",
+    "dekupe": "photos/dekupe/bb-italia-diesis-armchair.webp",
+    "lifes": [
+      "photos/life/bb-italia-diesis-armchair-life.webp"
+    ]
   }
 ]
