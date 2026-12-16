@@ -44,7 +44,10 @@ function TopBar({ onSearch, searchQuery, cartCount, onBagClick, onOpenFilters, o
       {window.PROMO && window.PROMO.promoActive() ? <window.PROMO.PromoBanner/> : <div className="site-header__announce">{t.announce}</div>}
       <div className="site-header__main">
         <div className="site-header__nav site-header__nav--left">
-          <a href="#indoor" onClick={handleNav('indoor')}>{t.nav.indoor}</a>
+          <a href="#indoor" className="site-header__menu" onClick={handleNav('indoor')}>
+            <svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M0 1h18M0 7h18M0 13h18"/></svg>
+            {t.nav.indoor}
+          </a>
           <a href="#outdoor" onClick={handleNav('outdoor')}>{t.nav.outdoor}</a>
           <a href="#lighting" onClick={handleNav('lighting')}>{t.nav.lighting}</a>
           <a href="#office" onClick={handleNav('office')}>{t.nav.office}</a>
@@ -56,16 +59,17 @@ function TopBar({ onSearch, searchQuery, cartCount, onBagClick, onOpenFilters, o
           <span className="logo-tag">Outlet Catalogue</span>
         </a>
         <div className="site-header__nav site-header__nav--right">
-          <div className="site-header__search">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
-            </svg>
+          <label className="site-header__search site-header__search--line">
             <input
               value={searchQuery}
               onChange={e => onSearch(e.target.value)}
-              placeholder={window.fillCount(t.searchPlaceholder)}
+              placeholder={lang === 'tr' ? 'Ara' : 'Search'}
+              aria-label={window.fillCount(t.searchPlaceholder)}
             />
-          </div>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+              <circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/>
+            </svg>
+          </label>
           <LangToggle/>
           <a href="#newsletter" className="site-header__subscribe" onClick={(e) => {
             e.preventDefault();
@@ -74,9 +78,11 @@ function TopBar({ onSearch, searchQuery, cartCount, onBagClick, onOpenFilters, o
             form?.scrollIntoView({ behavior: 'smooth', block: 'center' });
             setTimeout(() => input?.focus(), 600);
           }}>{t.subscribe}</a>
-          <a href="#">{t.account}</a>
-          <a href="#" className="site-header__cart" onClick={(e) => { e.preventDefault(); onBagClick && onBagClick(); }}>
-            {t.bag} <span className="site-header__cart-badge">{cartCount}</span>
+          <a href="#" className="site-header__cart site-header__icon" aria-label={t.bag} title={t.bag} onClick={(e) => { e.preventDefault(); onBagClick && onBagClick(); }}>
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round">
+              <path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/>
+            </svg>
+            {cartCount > 0 && <span className="site-header__cart-badge">{cartCount}</span>}
           </a>
         </div>
       </div>
@@ -245,6 +251,82 @@ function BrandStrip({ products }) {
         {[...brands, ...brands].map((b, i) => (
           <span key={i}>{b}</span>
         ))}
+      </div>
+    </section>
+  );
+}
+
+/* Silvera-style "Markalar" carousel: one big lifestyle card per brand,
+   showing the brand's biggest discount. Data comes straight from the
+   catalogue, so it updates itself with the weekly product changes. */
+function BrandCarousel({ products, onBrand, onAll }) {
+  const { lang } = useI18n();
+  const trackRef = useRef(null);
+  const [progress, setProgress] = useState(0);
+  const brands = React.useMemo(() => {
+    const map = {};
+    products.forEach(p => {
+      if (!p.brand) return;
+      const b = map[p.brand] || (map[p.brand] = { name: p.brand, count: 0, max: 0, img: null, imgPct: -1 });
+      b.count += 1;
+      const pct = p.discountPct || 0;
+      if (pct > b.max) b.max = pct;
+      const life = (p.lifes || [])[0];
+      if (life && !b.img) { b.img = life; }
+    });
+    return Object.values(map)
+      .filter(b => b.img && b.max > 0)
+      .sort((a, b) => b.count - a.count)
+      .slice(0, 14);
+  }, [products]);
+
+  const onScroll = () => {
+    const el = trackRef.current;
+    if (!el) return;
+    const max = el.scrollWidth - el.clientWidth;
+    setProgress(max > 0 ? el.scrollLeft / max : 0);
+  };
+  const scroll = (dir) => {
+    const el = trackRef.current;
+    if (!el) return;
+    const card = el.querySelector('.brand-card');
+    const step = card ? card.getBoundingClientRect().width + 24 : el.clientWidth * 0.8;
+    el.scrollBy({ left: dir * step, behavior: 'smooth' });
+  };
+  if (!brands.length) return null;
+  const visibleShare = trackRef.current ? Math.min(1, trackRef.current.clientWidth / trackRef.current.scrollWidth) : 0.25;
+  return (
+    <section className="brand-carousel" id="brands">
+      <div className="brand-carousel__head">
+        <h2 className="brand-carousel__title">{lang === 'tr' ? 'Markalar' : 'Brands'}</h2>
+        <button type="button" className="brand-carousel__all" onClick={onAll}>
+          {lang === 'tr' ? 'Tüm markalar' : 'All brands'}
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M2 2l8 8M10 3.5V10H3.5"/></svg>
+        </button>
+      </div>
+      <div className="brand-carousel__viewport">
+        <div className="brand-carousel__track" ref={trackRef} onScroll={onScroll}>
+          {brands.map(b => (
+            <button type="button" key={b.name} className="brand-card" onClick={() => onBrand(b.name)}>
+              <img className="brand-card__img" src={b.img} alt="" loading="lazy"/>
+              <span className="brand-card__shade"/>
+              <span className="brand-card__pct">
+                <small>{lang === 'tr' ? <>EN FAZLA<br/>İNDİRİM</> : <>UP TO<br/>OFF</>}</small>
+                {lang === 'tr' ? `-%${b.max}` : `-${b.max}%`}
+              </span>
+              <span className="brand-card__brand">{b.name}</span>
+            </button>
+          ))}
+        </div>
+        <button type="button" className="brand-carousel__arrow brand-carousel__arrow--prev" onClick={() => scroll(-1)} aria-label="Previous">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M13 8H3M7 4L3 8l4 4"/></svg>
+        </button>
+        <button type="button" className="brand-carousel__arrow brand-carousel__arrow--next" onClick={() => scroll(1)} aria-label="Next">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </button>
+      </div>
+      <div className="brand-carousel__progress">
+        <span style={{ width: (visibleShare * 100) + '%', left: (progress * (1 - visibleShare) * 100) + '%' }}/>
       </div>
     </section>
   );
@@ -472,4 +554,4 @@ function Footer({ onShopFilter, onInfo, onBrands }) {
   );
 }
 
-window.CHROME = { TopBar, Hero, BrandStrip, Footer };
+window.CHROME = { TopBar, Hero, BrandStrip, BrandCarousel, Footer };

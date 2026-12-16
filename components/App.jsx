@@ -1,6 +1,6 @@
 /* global React, ReactDOM, DATA, CHROME, FILTERS, CARDS, MODAL, I18N */
 const { useState, useEffect, useMemo } = React;
-const { TopBar, Hero, BrandStrip, Footer } = CHROME;
+const { TopBar, Hero, BrandStrip, BrandCarousel, Footer } = CHROME;
 const { Filters } = FILTERS;
 const { GridCard, EditorialCard, ListRow } = CARDS;
 const { QuickView } = MODAL;
@@ -276,7 +276,8 @@ function App() {
             setFilters({ ...filters, section: 'All', category: 'Objects & Vases', categories: null });
             scrollToCatalogue();
           } else if (key === 'brands') {
-            setBrandsOpen(true);
+            const el = document.querySelector('.brand-carousel');
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); else setBrandsOpen(true);
           } else if (key === 'home') {
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }
@@ -301,6 +302,17 @@ function App() {
           outdoor: catalogue.filter(p => p.section === 'OUTDOOR').length,
           lighting: catalogue.filter(p => p.section === 'LIGHTING').length,
           total: catalogue.length,
+        }}
+      />
+
+      <BrandCarousel
+        products={catalogue}
+        onAll={() => setBrandsOpen(true)}
+        onBrand={(b) => {
+          setFilters({ ...filters, section: 'All', category: null, categories: null, brand: b });
+          setTimeout(() => {
+            document.querySelector('.catalogue-main')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 50);
         }}
       />
 
