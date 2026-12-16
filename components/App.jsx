@@ -337,18 +337,6 @@ function App() {
         }}
       />
 
-      <BrandCarousel
-        products={catalogue}
-        onAll={() => {
-          setFilters({ ...filters, section: 'All', category: null, categories: null, brand: null, discountBand: 'any' });
-          setTimeout(() => document.querySelector('.catalogue-main')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
-        }}
-        onBand={(band) => {
-          setFilters({ ...filters, section: 'All', category: null, categories: null, brand: null, discountBand: band });
-          setTimeout(() => document.querySelector('.catalogue-main')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
-        }}
-      />
-
       <OutletBanner
         products={catalogue}
         onOpen={(p) => setOpenProduct(p)}
@@ -475,7 +463,6 @@ function App() {
       </main>
       </div>
       </>)}
-      {XMAS_ON && window.XMAS && <window.XMAS.MusicButton/>}
 
       <Footer onShopFilter={(action) => {
         setFilters({

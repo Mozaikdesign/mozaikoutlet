@@ -2556,3 +2556,7 @@ body, body *:not(svg):not(path) { font-family: var(--sans) !important; font-styl
   .selection__hero-name { font-size: 16px; }
   .selection__hero-price { font-size: 15px; }
 }
+/* Banner: red frame around the moving outlet cutouts */
+.outlet-banner { border: 12px solid #c41e2e; margin: 24px 36px 72px; }
+.outlet-banner__divider { background: #c41e2e; width: auto; }
+@media (max-width: 720px) { .outlet-banner { border-width: 8px; margin: 16px 12px 48px; } }
