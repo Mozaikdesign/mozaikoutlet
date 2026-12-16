@@ -1,10 +1,13 @@
 /* global React, ReactDOM, DATA, CHROME, FILTERS, CARDS, MODAL, I18N */
 const { useState, useEffect, useMemo } = React;
-const { TopBar, Hero, BrandStrip, BrandCarousel, FeatureBanner, Footer } = CHROME;
+const { TopBar, Hero, BrandStrip, BrandCarousel, OutletBanner, Footer } = CHROME;
 const { Filters } = FILTERS;
 const { GridCard, EditorialCard, ListRow } = CARDS;
 const { QuickView } = MODAL;
 const { I18nProvider, useI18n } = I18N;
+
+// New Year theme (red product area, snow, music button) until this moment.
+const XMAS_ON = Date.now() < Date.parse('2027-01-01T00:00:00+03:00') || /[?&]xmas=1/.test(location.search);
 
 // Render a string, turning any email address into a mailto: link.
 function linkifyEmail(text) {
@@ -327,15 +330,17 @@ function App() {
         }}
       />
 
-      <FeatureBanner
+      <OutletBanner
         products={catalogue}
         onOpen={(p) => setOpenProduct(p)}
-        onBrand={(b) => {
-          setFilters({ ...filters, section: 'All', category: null, categories: null, brand: b, discountBand: 'any' });
+        onExplore={() => {
+          setFilters({ ...filters, section: 'All', category: null, categories: null, brand: null, discountBand: 'any', sort: 'discount' });
           setTimeout(() => document.querySelector('.catalogue-main')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
         }}
       />
 
+      {/* New Year look for the product area: on until 1 January 2027 (Istanbul) */}
+      <div className={'catalogue-zone' + (XMAS_ON ? ' is-xmas' : '')}>
       <main className="catalogue-main">
         <div className="catalogue-main__layout">
           <button
@@ -452,6 +457,8 @@ function App() {
           </section>
         </div>
       </main>
+      </div>
+      {XMAS_ON && window.XMAS && <window.XMAS.MusicButton/>}
 
       <Footer onShopFilter={(action) => {
         setFilters({

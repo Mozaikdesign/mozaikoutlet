@@ -2403,3 +2403,97 @@ body, body *:not(svg):not(path) { font-family: var(--sans) !important; font-styl
 }
 .filters__item > span:first-child { flex: 1; }
 .filters__item.is-active::before { margin-left: 0; }
+
+/* ---- Moving outlet banner (replaces the rotating seçki banner) ---- */
+.outlet-banner {
+  position: relative; overflow: hidden; display: grid; grid-template-columns: 1.15fr 18px 1fr;
+  min-height: 600px; margin: 0 0 72px; background: #fff;
+  border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair);
+}
+.outlet-banner__rows { display: flex; flex-direction: column; justify-content: center; gap: 28px; padding: 44px 0; overflow: hidden; }
+.outlet-banner__row { overflow: hidden; }
+.outlet-banner__strip { display: flex; gap: 56px; width: max-content; animation: obMarquee 60s linear infinite; }
+.outlet-banner__row--1 .outlet-banner__strip { animation-direction: reverse; animation-duration: 70s; }
+.outlet-banner__row--2 .outlet-banner__strip { animation-duration: 54s; }
+.outlet-banner:hover .outlet-banner__strip { animation-play-state: paused; }
+@keyframes obMarquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.outlet-banner__item { flex: 0 0 auto; width: 150px; height: 150px; padding: 0; display: flex; align-items: center; justify-content: center; }
+.outlet-banner__item img { max-width: 100%; max-height: 100%; object-fit: contain; mix-blend-mode: multiply; transition: transform 0.3s; }
+.outlet-banner__item:hover img { transform: scale(1.08); }
+.outlet-banner__divider {
+  background: repeating-linear-gradient(180deg, var(--red, #c0392b) 0 2px, #fff 2px 4px);
+  position: relative; z-index: 2;
+}
+.outlet-banner__text { position: relative; z-index: 2; background: #fff; display: flex; flex-direction: column; justify-content: center; padding: 48px 8% 48px 9%; }
+.outlet-banner__title {
+  align-self: flex-start; margin: 0 0 30px; background: #c44236; color: #fff;
+  font-size: clamp(24px, 2.4vw, 36px); font-weight: 700; letter-spacing: -0.01em; line-height: 1.15; padding: 14px 26px;
+}
+.outlet-banner__text p { margin: 0 0 16px; font-size: 17px; line-height: 1.7; color: var(--ink-2); max-width: 470px; }
+.outlet-banner__cta {
+  align-self: flex-start; margin-top: 22px; padding: 18px 40px; min-width: 260px;
+  border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); font-size: 15px; color: var(--ink);
+}
+.outlet-banner__cta:hover { color: #c44236; }
+.outlet-banner__snow { position: absolute; inset: 0; pointer-events: none; z-index: 3; }
+.outlet-banner__snow span {
+  position: absolute; top: -10px; border-radius: 50%; background: rgba(170,170,170,0.45);
+  animation: obSnow linear infinite;
+}
+@keyframes obSnow { from { transform: translateY(-10px); } to { transform: translateY(640px); } }
+@media (max-width: 1100px) {
+  .outlet-banner { grid-template-columns: 1fr; min-height: 0; }
+  .outlet-banner__divider { height: 14px; background: repeating-linear-gradient(90deg, #c0392b 0 2px, #fff 2px 4px); order: 2; }
+  .outlet-banner__text { order: 1; padding: 40px 24px 32px; }
+  .outlet-banner__rows { order: 3; padding: 30px 0; gap: 18px; }
+  .outlet-banner__item { width: 110px; height: 110px; }
+  .outlet-banner__strip { gap: 32px; }
+  .outlet-banner__text p { font-size: 15px; }
+}
+
+/* ---- New Year theme for the product area (until 1 Jan 2027) ---- */
+.catalogue-zone { position: relative; }
+.catalogue-zone.is-xmas {
+  background: radial-gradient(120% 60% at 50% 0%, #a8272b 0%, #8a1a1e 45%, #6b1014 100%);
+  color: #fff; overflow: hidden;
+}
+.catalogue-zone.is-xmas::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 3;
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,0.55) 0 1.6px, transparent 2.2px),
+    radial-gradient(circle, rgba(255,255,255,0.35) 0 2.4px, transparent 3px),
+    radial-gradient(circle, rgba(255,255,255,0.25) 0 1.2px, transparent 1.8px);
+  background-size: 180px 180px, 240px 240px, 120px 120px;
+  background-position: 20px 0, 130px 60px, 70px 30px;
+  animation: xmasSnow 24s linear infinite;
+}
+@keyframes xmasSnow {
+  from { background-position: 20px 0, 130px 60px, 70px 30px; }
+  to   { background-position: 50px 720px, 100px 780px, 90px 750px; }
+}
+.catalogue-zone.is-xmas .catalogue-main { position: relative; z-index: 2; }
+.is-xmas .catalogue-main__breadcrumb { color: #fff; border-color: rgba(255,255,255,0.25); }
+.is-xmas .catalogue-main__breadcrumb * { color: inherit; }
+.is-xmas .card {
+  background: rgba(58, 8, 11, 0.72); padding: 16px 16px 18px; border-radius: 4px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+.is-xmas .card .card__image { background: #fff; border: 0; border-radius: 3px; }
+.is-xmas .card__body { margin-top: 14px; }
+.is-xmas .card__name { order: 1; color: #fff; font-weight: 600; }
+.is-xmas .card__brand { order: 2; color: rgba(255,255,255,0.62); text-transform: none; letter-spacing: 0; font-size: 14px; }
+.is-xmas .card__prices { order: 3; }
+.is-xmas .card__price { color: #f3c969; font-weight: 600; }
+.is-xmas .card__list, .is-xmas .card__vat { color: rgba(255,255,255,0.5); }
+.is-xmas .card__discount { background: #c44236; border-radius: 3px; }
+.is-xmas .pagination, .is-xmas .pagination * { color: #fff; border-color: rgba(255,255,255,0.35); }
+.is-xmas .pagination__btn.is-active, .is-xmas .pagination button.is-active { background: #fff; color: #7d1418; }
+.is-xmas .list-row, .is-xmas .list-row * { color: #fff; border-color: rgba(255,255,255,0.2); }
+.is-xmas .list-row .card__price, .is-xmas .list-row__price { color: #f3c969; }
+.xmas-music {
+  position: fixed; left: 20px; bottom: 20px; z-index: 900; width: 48px; height: 48px; border-radius: 50%;
+  background: #c41e2e; color: #fff; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+}
+.xmas-music.is-on { animation: xmasPulse 1.8s ease-in-out infinite; }
+@keyframes xmasPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(196,30,46,0.45); } 50% { box-shadow: 0 0 0 10px rgba(196,30,46,0); } }

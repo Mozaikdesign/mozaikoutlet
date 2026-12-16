@@ -332,71 +332,75 @@ function BrandCarousel({ products, onBand, onAll }) {
   );
 }
 
-/* Rotating "seçki" banner: big lifestyle photo on the left, 4 pieces of the
-   same brand on the right. Changes by itself every few seconds. */
-function FeatureBanner({ products, onOpen, onBrand }) {
+/* Moving outlet banner: rows of white-background cutouts drifting sideways,
+   a red striped divider and a red title block (Silvera-style holiday edit).
+   Only cutouts whose corners are white are used, checked in the browser,
+   so it keeps working with every weekly catalogue update. */
+function useWhiteCutouts(products, limit) {
+  const [list, setList] = useState([]);
+  React.useEffect(() => {
+    let alive = true;
+    const cands = products.filter(p => p.dekupe).slice(0, 90);
+    const ok = [];
+    let pending = cands.length;
+    const done = () => { if (--pending === 0 && alive) setList(ok.slice(0, limit)); };
+    cands.forEach(p => {
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const c = document.createElement('canvas'); const w = 24, h = 24; c.width = w; c.height = h;
+          const ctx = c.getContext('2d'); ctx.drawImage(img, 0, 0, w, h);
+          const d = ctx.getImageData(0, 0, w, h).data;
+          const px = (x, y) => { const i = (y * w + x) * 4; return d[i + 3] < 10 ? 255 : Math.min(d[i], d[i + 1], d[i + 2]); };
+          const pts = [[0,0],[w-1,0],[0,h-1],[w-1,h-1],[w>>1,0],[w>>1,h-1],[0,h>>1],[w-1,h>>1]];
+          if (pts.every(([x, y]) => px(x, y) > 236)) ok.push(p);
+        } catch (e) {}
+        done();
+      };
+      img.onerror = done;
+      img.src = p.dekupe;
+    });
+    if (!cands.length) setList([]);
+    return () => { alive = false; };
+  }, [products, limit]);
+  return list;
+}
+
+function OutletBanner({ products, onOpen, onExplore }) {
   const { lang } = useI18n();
   const tr = lang === 'tr';
-  const eur = (window.DATA && window.DATA.eurFmt) || (n => '€' + Number(n).toLocaleString('en-US'));
-  const slides = React.useMemo(() => {
-    const by = {};
-    products.forEach(p => { if (p.dekupe) (by[p.brand] = by[p.brand] || []).push(p); });
-    return Object.entries(by)
-      .map(([brand, items]) => {
-        const hero = items.find(p => (p.lifes || []).length);
-        const four = items.filter(p => p !== hero).sort((x, y) => (y.discountPct || 0) - (x.discountPct || 0)).slice(0, 4);
-        return { brand, hero, four, n: items.length };
-      })
-      .filter(s => s.hero && s.four.length === 4)
-      .sort((a, b) => b.n - a.n)
-      .slice(0, 8);
-  }, [products]);
-  const [i, setI] = useState(0);
-  const [paused, setPaused] = useState(false);
-  React.useEffect(() => {
-    if (paused || slides.length < 2) return;
-    const id = setInterval(() => setI(x => (x + 1) % slides.length), 6000);
-    return () => clearInterval(id);
-  }, [paused, slides.length]);
-  if (!slides.length) return null;
-  const s = slides[i % slides.length];
-  const go = d => setI(x => (x + d + slides.length) % slides.length);
+  const items = useWhiteCutouts(products, 30);
+  const rows = [0, 1, 2].map(r => items.filter((_, k) => k % 3 === r));
+  const flakes = React.useMemo(() => Array.from({ length: 26 }, (_, k) => ({
+    left: (k * 37) % 100, delay: -((k * 1.7) % 12), dur: 10 + (k % 7), size: 4 + (k % 4) * 2,
+  })), []);
   return (
-    <section className="feature-banner" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-      <div className="feature-banner__grid" key={s.brand}>
-        <button type="button" className="feature-banner__hero" onClick={() => onBrand(s.brand)}>
-          <img src={s.hero.lifes[0]} alt=""/>
-          <span className="feature-banner__label">
-            <small>{tr ? 'Seçki' : 'Edit'}</small>
-            {s.brand}
-            <em>{tr ? 'Tümünü gör →' : 'See all →'}</em>
-          </span>
-        </button>
-        <div className="feature-banner__tiles">
-          {s.four.map(p => (
-            <button type="button" key={p.id} className="feature-tile" onClick={() => onOpen(p)}>
-              {p.discountPct > 0 && <span className="feature-tile__badge">-{p.discountPct}%</span>}
-              <img className="feature-tile__img" src={p.dekupe} alt={p.name} loading="lazy"/>
-              <span className="feature-tile__foot">
-                <span className="feature-tile__name">{p.name}</span>
-                <span className="feature-tile__price">
-                  <b>{eur(p.saleEur || p.outletEur)}</b>
-                  {p.listEur > (p.saleEur || p.outletEur) && <s>{eur(p.listEur)}</s>}
-                </span>
-              </span>
-            </button>
-          ))}
-        </div>
+    <section className="outlet-banner">
+      <div className="outlet-banner__rows">
+        {items.length > 0 && rows.map((row, r) => (
+          <div key={r} className={'outlet-banner__row outlet-banner__row--' + r}>
+            <div className="outlet-banner__strip">
+              {[...row, ...row].map((p, k) => (
+                <button type="button" key={k} className="outlet-banner__item" onClick={() => onOpen(p)} title={p.brand + ' — ' + p.name}>
+                  <img src={p.dekupe} alt={p.name} loading="lazy"/>
+                </button>
+              ))}
+            </div>
+          </div>
+        ))}
       </div>
-      {slides.length > 1 && (
-        <div className="feature-banner__nav">
-          <button type="button" onClick={() => go(-1)} aria-label="Previous">←</button>
-          <span className="feature-banner__dots">
-            {slides.map((x, k) => <button type="button" key={x.brand} className={k === i % slides.length ? 'is-active' : ''} onClick={() => setI(k)} aria-label={x.brand}/>)}
-          </span>
-          <button type="button" onClick={() => go(1)} aria-label="Next">→</button>
-        </div>
-      )}
+      <div className="outlet-banner__divider"/>
+      <div className="outlet-banner__text">
+        <h2 className="outlet-banner__title">{tr ? 'Mozaik’te Yılbaşı Outlet Seçkisi' : 'Mozaik Holiday Outlet Edit'}</h2>
+        <p>{tr ? 'Showroom’umuzdan seçilen ikonik tasarımlar, yılın son günlerine özel fiyatlarla.'
+               : 'Iconic pieces from our showroom, at special prices for the last days of the year.'}</p>
+        <p>{tr ? 'Yeni yıla evinize ya da sevdiklerinize ilham veren bir tasarımla girin; her parçadan yalnızca bir tane var.'
+               : 'Start the new year with a design that inspires you or someone you love; there is only one of each piece.'}</p>
+        <button type="button" className="outlet-banner__cta" onClick={onExplore}>{tr ? 'Outlet Seçkisini Keşfet' : 'Explore the outlet edit'}</button>
+      </div>
+      <div className="outlet-banner__snow" aria-hidden="true">
+        {flakes.map((f, k) => <span key={k} style={{ left: f.left + '%', width: f.size, height: f.size, animationDelay: f.delay + 's', animationDuration: f.dur + 's' }}/>)}
+      </div>
     </section>
   );
 }
@@ -623,4 +627,4 @@ function Footer({ onShopFilter, onInfo, onBrands }) {
   );
 }
 
-window.CHROME = { TopBar, Hero, BrandStrip, BrandCarousel, FeatureBanner, Footer };
+window.CHROME = { TopBar, Hero, BrandStrip, BrandCarousel, OutletBanner, Footer };
