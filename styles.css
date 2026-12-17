@@ -2660,3 +2660,6 @@ body, body *:not(svg):not(path) { font-family: var(--sans) !important; font-styl
 .promo-extra { color: #c41e2e; font-weight: 700; }
 .catalogue-zone.is-xmas .promo-extra { color: #fff; }
 @media (max-width: 720px) { .card__discount .promo-week { display: none; } }
+.hero__lead--promo { display: block !important; grid-template-columns: none !important; width: 100%; max-width: 1240px; margin: 0 auto 40px !important; }
+.hero__lead--promo .promo-hero { border-radius: 6px; overflow: hidden; }
+.hero__stat--promo span, .hero__stat--promo label { color: #c41e2e !important; }

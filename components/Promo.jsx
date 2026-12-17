@@ -65,8 +65,8 @@ function PromoHero() {
   return (
     <button type="button" className="promo-hero" onClick={goCatalogue} aria-label={l === 'tr' ? 'Hemen keşfet' : 'Discover now'}>
       <picture>
-        <source media="(max-width: 720px)" srcSet={'assets/promo/ek10-mobile-' + l + '.webp'}/>
-        <img src={'assets/promo/ek10-desktop-' + l + '.webp'} alt={l === 'tr' ? 'Tasarımlar tükenmeden! Mevcut indirimlere ek %10 indirim.' : 'Before the designs are gone! An extra 10% off existing discounts.'}/>
+        <source media="(max-width: 720px)" srcSet="assets/promo/ek20-31aralik-mobile.webp"/>
+        <img src="assets/promo/ek20-31aralik.webp" alt={l === 'tr' ? '31 Aralık’a kadar: Tasarımlar tükenmeden! Mevcut indirimlere ek %20 indirim.' : 'Until 31 Dec: an extra 20% off existing discounts.'}/>
       </picture>
     </button>
   );
@@ -77,8 +77,8 @@ function PromoPopup() {
   const l = lang === 'tr' ? 'tr' : 'en';
   const [open, setOpen] = React.useState(false);
   React.useEffect(() => {
-    if (sessionStorage.getItem('mozaik.promoPopup')) return;
-    const id = setTimeout(() => { setOpen(true); sessionStorage.setItem('mozaik.promoPopup', '1'); }, 1500);
+    if (sessionStorage.getItem('mozaik.promoPopup20')) return;
+    const id = setTimeout(() => { setOpen(true); sessionStorage.setItem('mozaik.promoPopup20', '1'); }, 1500);
     return () => clearTimeout(id);
   }, []);
   if (!open) return null;
@@ -88,7 +88,7 @@ function PromoPopup() {
       <div className="promo-popup__dialog" onClick={e => e.stopPropagation()}>
         <button className="promo-popup__close" onClick={close} aria-label="Close">×</button>
         <button type="button" className="promo-popup__img" onClick={() => { close(); goCatalogue(); }}>
-          <img src={'assets/promo/ek10-popup-' + l + '.webp'} alt={l === 'tr' ? 'Mevcut indirimlere ek %10 indirim' : 'An extra 10% off existing discounts'}/>
+          <img src="assets/promo/ek20-31aralik.webp" alt={l === 'tr' ? 'Mevcut indirimlere ek %20 indirim, 31 Aralık’a kadar' : 'An extra 20% off existing discounts, until 31 Dec'}/>
         </button>
       </div>
     </div>
