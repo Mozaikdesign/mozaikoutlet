@@ -35,7 +35,7 @@ function GridCard({ product, onOpen, onSave, saved, cardStyle }) {
       onClick={() => onOpen(product)}
     >
       <div className="card__image">
-        <Img src={showLife ? firstLife : product.dekupe} alt={product.name}/>
+        <Img src={showLife ? firstLife : (product.thumb || product.dekupe)} fallback={showLife ? null : product.dekupe} alt={product.name}/>
         {product.discountPct >= 15 && (
           <span className="card__discount">{product.promo && <i className="promo-week">{window.PROMO.promoWeekLabel(lang)}</i>}{product.promo && <s>−{product.prevDiscountPct}%</s>}−{product.discountPct}%</span>
         )}
@@ -49,7 +49,7 @@ function GridCard({ product, onOpen, onSave, saved, cardStyle }) {
         )}
         {hasHovered && firstLife && product.dekupe && (
           <div className="card__photo-flip" aria-hidden="true">
-            <Img src={showLife ? product.dekupe : firstLife} alt=""/>
+            <Img src={showLife ? (product.thumb || product.dekupe) : firstLife} fallback={showLife ? product.dekupe : null} alt=""/>
             {lifes.length > 1 && (
               <span className="card__photo-count">+{lifes.length}</span>
             )}
@@ -105,7 +105,7 @@ function EditorialCard({ product, onOpen, onSave, saved, index }) {
       onClick={() => onOpen(product)}
     >
       <div className="ed-card__image">
-        <Img src={product.dekupe} alt={product.name}/>
+        <Img src={product.thumb || product.dekupe} fallback={product.dekupe} alt={product.name}/>
         {(() => {
           if (!inView) return null;
           const lifes = Array.isArray(product.lifes) ? product.lifes : (product.life ? [product.life] : []);
@@ -141,7 +141,7 @@ function ListRow({ product, onOpen, onSave, saved }) {
   return (
     <tr className="list-row" onClick={() => onOpen(product)}>
       <td className="list-row__img">
-        <Img src={product.dekupe} alt={product.name}/>
+        <Img src={product.thumb || product.dekupe} fallback={product.dekupe} alt={product.name}/>
       </td>
       <td className="list-row__brand">{product.brand}</td>
       <td className="list-row__name">

@@ -80,14 +80,22 @@ function App() {
 
   // Load catalogue
   useEffect(() => {
-    if (typeof window.__resolveCatalogue__ === 'function') {
-      // Standalone bundled mode — inlined JSON + blob URLs
-      setCatalogue(window.PROMO ? window.PROMO.applyPromo(window.__resolveCatalogue__()) : window.__resolveCatalogue__());
-      return;
-    }
-    fetch('data/catalogue.json?v=1216b')
-      .then(r => r.json())
-      .then(d => { window.CAT_COUNT = d.length; window.CAT_BRANDS = new Set(d.map(p => p.brand)).size; setCatalogue(window.PROMO ? window.PROMO.applyPromo(d) : d); });
+    // thumbs.json (made by tools/make_thumbs.py): small photos for cards and the moving banner,
+    // and which cutouts have a white background.
+    const bundled = typeof window.__resolveCatalogue__ === 'function'; // standalone preview: inlined JSON + blob URLs
+    const thumbs = fetch('data/thumbs.json?v=1217t').then(r => r.json()).catch(() => ({ have: [], white: [] }));
+    const cat = bundled ? Promise.resolve(window.__resolveCatalogue__()) : fetch('data/catalogue.json?v=1216b').then(r => r.json());
+    Promise.all([cat, thumbs])
+      .then(([d, th]) => {
+        const have = new Set(th.have || []), white = new Set(th.white || []);
+        d = d.map(p => {
+          const b = p.dekupe ? p.dekupe.split('/').pop().replace(/\.[a-z]+$/i, '.webp') : null;
+          if (!b || !have.has(b)) return p;
+          return { ...p, thumb: bundled ? undefined : 'photos/thumb/' + b, white: white.has(b) };
+        });
+        window.CAT_COUNT = d.length; window.CAT_BRANDS = new Set(d.map(p => p.brand)).size;
+        setCatalogue(window.PROMO ? window.PROMO.applyPromo(d) : d);
+      });
   }, []);
 
   // Persist state
@@ -169,7 +177,7 @@ function App() {
       });
     });
     catalogue.forEach(p => {
-      if (out.length < 54 && p.dekupe && !seen.has(p.dekupe)) { seen.add(p.dekupe); out.push(p.dekupe); }
+      if (out.length < 54 && p.dekupe && !seen.has(p.dekupe)) { seen.add(p.dekupe); out.push(p.thumb || p.dekupe); }
     });
     return out;
   }, [catalogue]);
@@ -180,7 +188,7 @@ function App() {
       const out = [];
       const push = (s) => { if (s && out.indexOf(s) === -1) out.push(s); };
       catalogue.forEach(p => { if (out.length < n && pred(p)) (p.lifes || []).forEach(s => { if (out.length < n) push(s); }); });
-      catalogue.forEach(p => { if (out.length < n && pred(p) && p.dekupe) push(p.dekupe); });
+      catalogue.forEach(p => { if (out.length < n && pred(p) && p.dekupe) push(p.thumb || p.dekupe); });
       return out.slice(0, n);
     };
     const objects = imgsFor(p => /vase|object|lamp|light|bowl|console|shelf|table/i.test((p.category || '') + ' ' + (p.name || '')));
@@ -673,7 +681,7 @@ function App() {
               <ul className="saved-tray__list">
                 {catalogue.filter(p => savedIds.has(p.id)).map(p => (
                   <li key={p.id} className="saved-tray__item">
-                    <img src={p.dekupe} alt="" className="saved-tray__img" onClick={() => { setSavedTrayOpen(false); setOpenProduct(p); }}/>
+                    <img src={p.thumb || p.dekupe} alt="" className="saved-tray__img" onClick={() => { setSavedTrayOpen(false); setOpenProduct(p); }}/>
                     <div className="saved-tray__meta" onClick={() => { setSavedTrayOpen(false); setOpenProduct(p); }}>
                       <div className="saved-tray__brand">{p.brand}</div>
                       <div className="saved-tray__name">{p.name}</div>
