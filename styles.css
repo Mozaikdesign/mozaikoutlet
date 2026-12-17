@@ -2640,3 +2640,6 @@ body, body *:not(svg):not(path) { font-family: var(--sans) !important; font-styl
   .is-xmas .card { padding: 8px 8px 10px; }
   .is-xmas .card__body { margin-top: 8px; }
 }
+
+/* Hero vurgusu ("şimdi outlet'te") turuncu değil, siyah */
+.hero__title em { color: #111; }
