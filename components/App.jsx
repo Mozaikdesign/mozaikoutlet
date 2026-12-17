@@ -681,7 +681,7 @@ function App() {
               <ul className="saved-tray__list">
                 {catalogue.filter(p => savedIds.has(p.id)).map(p => (
                   <li key={p.id} className="saved-tray__item">
-                    <img src={p.thumb || p.dekupe} alt="" className="saved-tray__img" onClick={() => { setSavedTrayOpen(false); setOpenProduct(p); }}/>
+                    <img src={p.thumb || p.dekupe} alt="" className="saved-tray__img" onError={e => { const i = e.currentTarget; if (p.dekupe && !i.dataset.fb) { i.dataset.fb = '1'; i.src = p.dekupe; } }} onClick={() => { setSavedTrayOpen(false); setOpenProduct(p); }}/>
                     <div className="saved-tray__meta" onClick={() => { setSavedTrayOpen(false); setOpenProduct(p); }}>
                       <div className="saved-tray__brand">{p.brand}</div>
                       <div className="saved-tray__name">{p.name}</div>
