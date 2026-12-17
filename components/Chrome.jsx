@@ -196,7 +196,7 @@ function Hero({ view, setView, section, setSection, counts, cubeImages, pickerIm
         <span className="hero__dot">·</span>
         <span className="hero__eyebrow">{t.hero.eyebrowRight}</span>
       </div>
-      {!(window.PROMO && window.PROMO.promoActive()) && <div className="hero__lead">
+      {window.PROMO && window.PROMO.promoActive() ? null : <div className="hero__lead">
         <h1 className="hero__title">
           {t.hero.titlePart1}<br/><em>{t.hero.titleEm}</em>
           {t.hero.titlePart2 ? <><br/>{t.hero.titlePart2}</> : null}
@@ -209,7 +209,7 @@ function Hero({ view, setView, section, setSection, counts, cubeImages, pickerIm
       </div>}
 
       <div className="hero__stats">
-        {t.hero.stats.map((s, i) => (i === 2 && window.PROMO && window.PROMO.promoActive()) ? (lang === 'tr' ? ['%70', "'e varan indirim · Bu haftaya özel"] : ['−70%', 'off list price · this week only']) : s).map(([v, l], i) => (
+        {t.hero.stats.map((s, i) => (i === 2 && window.PROMO && window.PROMO.promoActive()) ? (lang === 'tr' ? ['+%' + window.PROMO.PROMO_CFG.EXTRA, "ekstra indirim · 31 Aralık’a kadar"] : ['+' + window.PROMO.PROMO_CFG.EXTRA + '%', 'extra off · until 31 Dec']) : s).map(([v, l], i) => (
           <div key={i} className={'hero__stat' + (i === 2 && window.PROMO && window.PROMO.promoActive() ? ' hero__stat--promo' : '')}><span>{window.fillCount(v)}</span><label>{l}</label></div>
         ))}
       </div>

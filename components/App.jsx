@@ -82,12 +82,12 @@ function App() {
   useEffect(() => {
     if (typeof window.__resolveCatalogue__ === 'function') {
       // Standalone bundled mode — inlined JSON + blob URLs
-      setCatalogue(window.__resolveCatalogue__());
+      setCatalogue(window.PROMO ? window.PROMO.applyPromo(window.__resolveCatalogue__()) : window.__resolveCatalogue__());
       return;
     }
     fetch('data/catalogue.json?v=1216b')
       .then(r => r.json())
-      .then(d => { window.CAT_COUNT = d.length; window.CAT_BRANDS = new Set(d.map(p => p.brand)).size; setCatalogue(d); });
+      .then(d => { window.CAT_COUNT = d.length; window.CAT_BRANDS = new Set(d.map(p => p.brand)).size; setCatalogue(window.PROMO ? window.PROMO.applyPromo(d) : d); });
   }, []);
 
   // Persist state
@@ -338,6 +338,7 @@ function App() {
           }}
         />
       ) : (<>
+      {window.PROMO && window.PROMO.promoActive() && <div className="hero__lead--promo promo-top"><window.PROMO.PromoHero/></div>}
       <OutletBanner
         products={catalogue}
         onOpen={(p) => setOpenProduct(p)}
@@ -694,6 +695,7 @@ function App() {
         <TweakPanel tweaks={tweaks} update={updateTweak} onClose={() => setTweakOpen(false)}/>
       )}
 
+      {window.PROMO && window.PROMO.promoActive() && <window.PROMO.PromoPopup/>}
       {toast && (
         <div className="toast" role="status" aria-live="polite">
           <span className="toast__msg">{toast.msg}</span>

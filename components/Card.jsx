@@ -37,7 +37,7 @@ function GridCard({ product, onOpen, onSave, saved, cardStyle }) {
       <div className="card__image">
         <Img src={showLife ? firstLife : product.dekupe} alt={product.name}/>
         {product.discountPct >= 15 && (
-          <span className="card__discount">{product.promo && <i className="promo-week">{lang === 'tr' ? 'Bu haftaya özel' : 'This week only'}</i>}{product.promo && <s>−{product.prevDiscountPct}%</s>}−{product.discountPct}%</span>
+          <span className="card__discount">{product.promo && <i className="promo-week">{window.PROMO.promoWeekLabel(lang)}</i>}{product.promo && <s>−{product.prevDiscountPct}%</s>}−{product.discountPct}%</span>
         )}
         {product.qty !== 1 && (
           <span className={'card__qty card__qty--' + (product.qty === 2 ? 'two' : 'many')}>
@@ -128,7 +128,7 @@ function EditorialCard({ product, onOpen, onSave, saved, index }) {
           <span className="ed-card__arrow">→</span>
           <span className="ed-card__sale">{eurFmt(product.saleEur)}</span>
           {product.extra10 && <window.PROMO.Extra10/>}
-          <span className="ed-card__pct">{product.promo && <i className="promo-week">{lang === 'tr' ? 'Bu haftaya özel' : 'This week only'}</i>}{product.promo && <s>−{product.prevDiscountPct}%</s>} −{product.discountPct}%</span>
+          <span className="ed-card__pct">{product.promo && <i className="promo-week">{window.PROMO.promoWeekLabel(lang)}</i>}{product.promo && <s>−{product.prevDiscountPct}%</s>} −{product.discountPct}%</span>
         </div>
       </div>
     </article>
@@ -154,7 +154,7 @@ function ListRow({ product, onOpen, onSave, saved }) {
         {product.promo && <span className="list-row__prev">{eurFmt(product.prevSaleEur)}</span>}
         {product.extra10 && <window.PROMO.Extra10 className="promo-extra--block"/>}
         {eurFmt(product.saleEur)}
-        <span className="list-row__pct">{product.promo && <i className="promo-week">{lang === 'tr' ? 'Bu haftaya özel' : 'This week only'}</i>}{product.promo && <s>−{product.prevDiscountPct}%</s>} −{product.discountPct}%</span>
+        <span className="list-row__pct">{product.promo && <i className="promo-week">{window.PROMO.promoWeekLabel(lang)}</i>}{product.promo && <s>−{product.prevDiscountPct}%</s>} −{product.discountPct}%</span>
       </td>
       <td className="list-row__cta">
         <button onClick={(e) => { e.stopPropagation(); onOpen(product); }}>view →</button>
