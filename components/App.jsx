@@ -9,6 +9,20 @@ const { I18nProvider, useI18n } = I18N;
 // New Year theme (red product area, snow, music button) until this moment.
 const XMAS_ON = Date.now() < Date.parse('2027-01-01T00:00:00+03:00') || /[?&]xmas=1/.test(location.search);
 
+
+// Category rows for the default catalogue view
+const CAT_ROWS = [
+  { key: 'sofas', tr: 'Kanepeler', en: 'Sofas', test: p => p.category === 'Sofas', filter: { category: 'Sofas' } },
+  { key: 'arm', tr: 'Koltuklar & Puflar', en: 'Armchairs & Poufs', test: p => ['Armchairs', 'Poufs & Ottomans'].includes(p.category), filter: { categories: ['Armchairs', 'Poufs & Ottomans'] } },
+  { key: 'chairs', tr: 'Sandalyeler', en: 'Chairs', test: p => p.category === 'Chairs', filter: { category: 'Chairs' } },
+  { key: 'tables', tr: 'Masalar & Konsollar', en: 'Tables & Consoles', test: p => p.category === 'Tables & Consoles', filter: { category: 'Tables & Consoles' } },
+  { key: 'coffee', tr: 'Sehpalar', en: 'Coffee & Side Tables', test: p => p.category === 'Coffee & Side Tables', filter: { category: 'Coffee & Side Tables' } },
+  { key: 'beds', tr: 'Yatak, Şezlong & Depolama', en: 'Beds, Daybeds & Storage', test: p => ['Beds & Daybeds', 'Storage & Bookcases'].includes(p.category), filter: { categories: ['Beds & Daybeds', 'Storage & Bookcases'] } },
+  { key: 'light', tr: 'Aydınlatma', en: 'Lighting', test: p => p.section === 'LIGHTING', filter: { section: 'LIGHTING' } },
+  { key: 'outdoor', tr: 'Dış Mekan', en: 'Outdoor', test: p => p.section === 'OUTDOOR', filter: { section: 'OUTDOOR' } },
+  { key: 'objects', tr: 'Objeler', en: 'Objects', test: p => p.category === 'Objects & Vases', filter: { category: 'Objects & Vases' } },
+];
+
 // Render a string, turning any email address into a mailto: link.
 function linkifyEmail(text) {
   const parts = String(text).split(/([\w.+-]+@[\w.-]+\.\w+)/g);
@@ -249,6 +263,12 @@ function App() {
     prevCountRef.current = visible.length;
   }, [visible.length, catalogue.length]);
 
+  // Default view (nothing selected): one swipeable row per category instead of one endless list.
+  const rowsMode = view === 'grid' && !searchQuery && filters.section === 'All' && !filters.category &&
+    !(filters.categories && filters.categories.length) && !filters.brand && !filters.newOnly &&
+    (!filters.discountBand || filters.discountBand === 'any') && !filters.minDiscount &&
+    (!filters.sort || filters.sort === 'featured');
+
   if (catalogue.length === 0) {
     return (
       <div className="loading">
@@ -409,7 +429,43 @@ function App() {
               );
             })()}
 
-            {view === 'grid' && (
+            {rowsMode && (
+              <div className="cat-rows">
+                {CAT_ROWS.map(r => {
+                  const items = catalogue.filter(r.test);
+                  if (!items.length) return null;
+                  return (
+                    <section className="cat-row" key={r.key}>
+                      <div className="cat-row__head">
+                        <h3>{lang === 'tr' ? r.tr : r.en} <em>{items.length}</em></h3>
+                        <button type="button" className="cat-row__all" onClick={() => {
+                          setFilters({ ...filters, ...r.filter });
+                          setTimeout(() => document.querySelector('.catalogue-main')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+                        }}>{lang === 'tr' ? 'Tümünü gör' : 'See all'} →</button>
+                      </div>
+                      <div className="cat-row__track">
+                        {items.slice(0, 10).map(p => (
+                          <div className="cat-row__item" key={p.id}>
+                            <GridCard product={p} onOpen={setOpenProduct} onSave={toggleSave} saved={savedIds.has(p.id)} cardStyle={tweaks.cardStyle}/>
+                          </div>
+                        ))}
+                        {items.length > 10 && (
+                          <button type="button" className="cat-row__more" onClick={() => {
+                            setFilters({ ...filters, ...r.filter });
+                            setTimeout(() => document.querySelector('.catalogue-main')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+                          }}>
+                            <span>+{items.length - 10}</span>
+                            {lang === 'tr' ? 'Tümünü gör' : 'See all'} →
+                          </button>
+                        )}
+                      </div>
+                    </section>
+                  );
+                })}
+              </div>
+            )}
+
+            {view === 'grid' && !rowsMode && (
               <div className={'grid grid--' + tweaks.density}>
                 {pageItems.map(p => (
                   <GridCard
@@ -466,7 +522,7 @@ function App() {
               </table>
             )}
 
-            {visible.length > 0 && totalPages > 1 && (
+            {!rowsMode && visible.length > 0 && totalPages > 1 && (
               <Pagination
                 page={page}
                 totalPages={totalPages}

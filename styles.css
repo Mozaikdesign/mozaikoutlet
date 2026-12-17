@@ -2582,3 +2582,64 @@ body, body *:not(svg):not(path) { font-family: var(--sans) !important; font-styl
 @media (max-width: 720px) { .new-grid { grid-template-columns: repeat(2, 1fr); } .new-grid .feature-tile { min-height: 220px; } .feature-tile__badge--pct { right: 12px; } }
 /* Banner now sits at the very top, right under the header */
 .outlet-banner { margin: 0 0 8px; border-top: 0; }
+/* 2026-12-17: black announcement bar; banner keeps its desktop layout on phones */
+.site-header__announce { background: #111; color: #fff; }
+@media (max-width: 1100px) {
+  .outlet-banner { grid-template-columns: 1.15fr 8px 1fr; height: auto; min-height: 0; }
+  .outlet-banner__rows { order: 0; padding: 14px 0; gap: 8px; }
+  .outlet-banner__divider { order: 0; height: auto; background: repeating-linear-gradient(180deg, #c0392b 0 2px, #fff 2px 4px); }
+  .outlet-banner__text { order: 0; padding: 16px 14px 16px 16px; }
+  .outlet-banner__item { width: 64px; height: 64px; }
+  .outlet-banner__strip { gap: 18px; }
+}
+@media (max-width: 720px) {
+  .outlet-banner__item { width: 46px; height: 46px; }
+  .outlet-banner__strip { gap: 12px; }
+  .outlet-banner__title { font-size: 14px; padding: 7px 10px; margin-bottom: 10px; }
+  .outlet-banner__text p { font-size: 11px; line-height: 1.45; margin-bottom: 6px; }
+  .outlet-banner__text p + p { display: none; }
+  .outlet-banner__cta { min-width: 0; padding: 9px 12px; font-size: 11px; margin-top: 6px; }
+}
+
+/* ---- Category rows (default catalogue view, instead of one endless list) ---- */
+.cat-rows { display: flex; flex-direction: column; gap: 48px; }
+.cat-row__head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.cat-row__head h3 { margin: 0; font-size: 24px; font-weight: 500; letter-spacing: -0.01em; }
+.cat-row__head h3 em { font-size: 13px; font-weight: 400; opacity: 0.6; margin-left: 6px; }
+.cat-row__all { font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: inherit; white-space: nowrap; }
+.cat-row__all:hover { text-decoration: underline; }
+.cat-row__track {
+  display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px;
+  scrollbar-width: thin;
+}
+.cat-row__item { flex: 0 0 calc((100% - 60px) / 4.25); scroll-snap-align: start; }
+.cat-row__more {
+  flex: 0 0 180px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  border: 1px solid currentColor; border-radius: 4px; color: inherit; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase;
+}
+.cat-row__more span { font-size: 32px; letter-spacing: 0; }
+.is-xmas .cat-row__head h3, .is-xmas .cat-row__all, .is-xmas .cat-row__more { color: #fff; }
+.is-xmas .cat-row__track { scrollbar-color: rgba(255,255,255,0.4) transparent; }
+@media (max-width: 1100px) { .cat-row__item { flex-basis: calc((100% - 40px) / 3.2); } }
+@media (max-width: 720px) {
+  .cat-rows { gap: 32px; }
+  .cat-row__head h3 { font-size: 18px; }
+  .cat-row__track { gap: 10px; }
+  .cat-row__item { flex-basis: 42%; }
+  .cat-row__more { flex-basis: 110px; }
+  /* Smaller product cards on phones */
+  .card__body { gap: 2px; }
+  .card__brand { font-size: 9px; }
+  .card__name { font-size: 13px; line-height: 1.25; }
+  .card__price { font-size: 13px; }
+  .card__list, .card__vat { font-size: 10px; }
+  .card__discount { font-size: 11px; padding: 3px 6px; }
+  .card__qty { font-size: 8px; padding: 3px 5px; }
+  .card__save { transform: scale(0.8); transform-origin: top right; }
+  .grid, .grid--compact { gap: 20px 10px; }
+  .is-xmas .card { padding: 8px 8px 10px; }
+  .is-xmas .card__body { margin-top: 8px; }
+}
+
+/* Hero vurgusu ("şimdi outlet'te") kırmızı */
+.hero__title em { color: #c41e2e; }
