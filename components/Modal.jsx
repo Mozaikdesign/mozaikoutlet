@@ -88,7 +88,7 @@ function QuickView({ product, onClose, onSave, saved, onAdd }) {
                 <span className="modal__list-price">{eurFmt(product.prevSaleEur)}</span>
               </div>
               <div className="modal__pricing-row modal__pricing-row--promo">
-                <span>{product.extra10 ? (lang === 'tr' ? '%10 ek indirim ile fiyat' : 'Price with extra 10% off') : (lang === 'tr' ? 'Özel indirimli fiyat' : 'Special offer price')}</span>
+                <span>{lang === 'tr' ? `Ekstra %${window.PROMO.PROMO_CFG.EXTRA} indirimle fiyat` : `Price with extra ${window.PROMO.PROMO_CFG.EXTRA}% off`}</span>
                 <span className="modal__sale-price">{eurFmt(product.saleEur)}</span>
               </div>
             </>) : (
@@ -99,7 +99,7 @@ function QuickView({ product, onClose, onSave, saved, onAdd }) {
             )}
             <div className="modal__pricing-rule"/>
             <div className="modal__pricing-row modal__pricing-row--save">
-              <span>{m.youSave}{product.promo && <i className="promo-week promo-week--inline">{lang === 'tr' ? 'Bu haftaya özel' : 'This week only'}</i>}</span>
+              <span>{m.youSave}{product.promo && <i className="promo-week promo-week--inline">{window.PROMO.promoWeekLabel(lang)}</i>}</span>
               <span>{eurFmt(savings)} <em>({product.promo && <s>−{product.prevDiscountPct}%</s>} −{product.discountPct}%)</em></span>
             </div>
             <div className="modal__vat">{lang === 'tr' ? 'Fiyatlara KDV dahil değildir.' : 'Prices exclude VAT.'}</div>

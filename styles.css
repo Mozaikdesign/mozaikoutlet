@@ -2652,3 +2652,11 @@ body, body *:not(svg):not(path) { font-family: var(--sans) !important; font-styl
 }
 .crumbs__toggle:hover { background: #fff; color: #7d1418; border-color: #fff; }
 .catalogue-zone:not(.is-xmas) .crumbs__toggle:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+/* Ekstra %20 kampanyası (18–31 Aralık): Mozaik kırmızısı, turuncu yok */
+.promo-banner { background: #c41e2e; }
+.promo-week { color: #c41e2e; }
+.card__discount:has(.promo-week) { background: #c41e2e; }
+.promo-extra { color: #c41e2e; font-weight: 700; }
+.catalogue-zone.is-xmas .promo-extra { color: #fff; }
+@media (max-width: 720px) { .card__discount .promo-week { display: none; } }

@@ -4,35 +4,25 @@
 // Phase 1 countdown ends ANNOUNCED_END; then banner shows "extended" and counts to FINAL_END.
 // After FINAL_END everything reverts automatically to catalogue prices.
 const PROMO_CFG = {
-  ENABLED: false, // set to false to switch the whole campaign off instantly
-  ANNOUNCED_END: new Date('2026-11-04T23:59:59+03:00'),
-  FINAL_END: new Date('2026-11-11T23:59:59+03:00'),
-  bands: [
-    { min: 60, pct: 70 },
-    { min: 45, pct: 65 },
-    { min: 30, pct: 55 },
-    { min: 15, pct: 40 },
-  ],
-  fallbackExtra: 10, // items under 15% get +10 points
+  ENABLED: true, // set to false to switch the whole campaign off instantly
+  START: new Date('2026-12-18T00:00:00+03:00'), // starts by itself at midnight (Istanbul)
+  END: new Date('2026-12-31T23:59:59+03:00'),   // ends by itself after 31 December
+  EXTRA: 20, // extra % off the current outlet price (6.500 € → 5.200 €)
 };
 
-const promoActive = (now = new Date()) => PROMO_CFG.ENABLED && now < PROMO_CFG.FINAL_END;
-const promoExtended = (now = new Date()) => now >= PROMO_CFG.ANNOUNCED_END;
-
-function promoPct(p) {
-  const b = PROMO_CFG.bands.find(b => p.discountPct >= b.min);
-  return b ? b.pct : (p.discountPct || 0) + PROMO_CFG.fallbackExtra;
-}
+// ?extra=1 in the address forces the campaign on (for previewing before it starts).
+const promoForced = () => { try { return new URLSearchParams(location.search).get('extra') === '1'; } catch (e) { return false; } };
+const promoActive = (now = new Date()) => PROMO_CFG.ENABLED && ((now >= PROMO_CFG.START && now <= PROMO_CFG.END) || (promoForced() && now <= PROMO_CFG.END));
+const promoWeekLabel = (lang) => lang === 'tr' ? '31 Aralık’a kadar' : 'Until 31 Dec';
 
 function applyPromo(list) {
   if (!promoActive() || !Array.isArray(list)) return list;
   return list.map(p => {
-    if (!p.listEur || !p.saleEur) return p;
-    const pct = promoPct(p);
-    const newSale = Math.round((p.listEur * (1 - pct / 100)) / 10) * 10;
+    if (!p.saleEur) return p;
+    const newSale = Math.round((p.saleEur * (1 - PROMO_CFG.EXTRA / 100)) / 10) * 10;
     if (newSale >= p.saleEur) return p;
-    const extra10 = true;
-    return { ...p, prevSaleEur: p.saleEur, prevDiscountPct: p.discountPct, saleEur: newSale, discountPct: pct, promo: true, extra10 };
+    const pct = p.listEur ? Math.round((1 - newSale / p.listEur) * 100) : p.discountPct;
+    return { ...p, prevSaleEur: p.saleEur, prevDiscountPct: p.discountPct, saleEur: newSale, outletEur: newSale, discountPct: pct, promo: true, extra10: true };
   });
 }
 
@@ -46,15 +36,14 @@ function useCountdown(target) {
 
 function PromoBanner() {
   const { lang } = I18N.useI18n();
-  const extended = promoExtended();
-  const c = useCountdown(extended ? PROMO_CFG.FINAL_END : PROMO_CFG.ANNOUNCED_END);
+  const c = useCountdown(PROMO_CFG.END);
   const pad = n => String(n).padStart(2, '0');
   const tr = lang === 'tr';
   const u = tr ? ['g', 's', 'dk', 'sn'] : ['d', 'h', 'm', 's'];
   return (
     <div className="promo-banner" role="status">
-      <span className="promo-banner__tag">{extended ? (tr ? 'Süre uzatıldı' : 'Extended') : (tr ? 'Özel indirim' : 'Special offer')}</span>
-      <span className="promo-banner__msg">{tr ? <>Tüm outlet’te <strong>%70’e varan</strong> ekstra indirim</> : <>Extra savings — <strong>up to 70% off</strong> the whole outlet</>}</span>
+      <span className="promo-banner__tag">{tr ? '31 Aralık’a kadar' : 'Until 31 Dec'}</span>
+      <span className="promo-banner__msg">{tr ? <>Tüm outlet fiyatlarına <strong>ekstra %{PROMO_CFG.EXTRA} indirim</strong></> : <><strong>Extra {PROMO_CFG.EXTRA}% off</strong> all outlet prices</>}</span>
       <span className="promo-banner__clock" aria-label="countdown">
         <em>{tr ? 'Bitimine' : 'Ends in'}</em>
         <b>{c.d}{u[0]}</b><b>{pad(c.h)}{u[1]}</b><b>{pad(c.m)}{u[2]}</b><b>{pad(c.s)}{u[3]}</b>
@@ -65,7 +54,7 @@ function PromoBanner() {
 
 function Extra10({ className }) {
   const { lang } = I18N.useI18n();
-  return <span className={'promo-extra ' + (className || '')}>{lang === 'tr' ? '%10 ek indirim ile' : 'with extra 10% off'}</span>;
+  return <span className={'promo-extra ' + (className || '')}>{lang === 'tr' ? `%${PROMO_CFG.EXTRA} ek indirim ile` : `with extra ${PROMO_CFG.EXTRA}% off`}</span>;
 }
 
 const goCatalogue = () => setTimeout(() => { const el = document.querySelector('.catalogue-main'); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 80, behavior: 'smooth' }); }, 50);
@@ -106,4 +95,4 @@ function PromoPopup() {
   );
 }
 
-window.PROMO = { PROMO_CFG, promoActive, applyPromo, PromoBanner, Extra10, PromoHero, PromoPopup };
+window.PROMO = { PROMO_CFG, promoActive, promoWeekLabel, applyPromo, PromoBanner, Extra10, PromoHero, PromoPopup };
