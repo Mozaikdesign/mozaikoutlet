@@ -353,7 +353,7 @@ function OutletBanner({ products, onOpen, onExplore }) {
             <div className="outlet-banner__strip">
               {[...row, ...row].map((p, k) => (
                 <button type="button" key={k} className="outlet-banner__item" onClick={() => onOpen(p)} title={p.brand + ' — ' + p.name}>
-                  <img src={p.thumb || p.dekupe} alt={p.name} loading="lazy" decoding="async"/>
+                  <img src={p.thumb || p.dekupe} alt={p.name} loading="lazy" decoding="async" onError={e => { const i = e.currentTarget; if (p.dekupe && !i.dataset.fb) { i.dataset.fb = '1'; i.src = p.dekupe; } }}/>
                 </button>
               ))}
             </div>
@@ -440,7 +440,7 @@ function Selections({ products, onAll, onSelection, onOpen }) {
                 <button type="button" key={p.id} className="feature-tile" onClick={() => onOpen(p)}>
                   <span className="feature-tile__badge feature-tile__badge--new">{tr ? 'YENİ' : 'NEW'}</span>
                   {p.discountPct > 0 && <span className="feature-tile__badge feature-tile__badge--pct">-{p.discountPct}%</span>}
-                  <img className="feature-tile__img" src={p.thumb || p.dekupe} alt={p.name} loading="lazy"/>
+                  <img className="feature-tile__img" src={p.thumb || p.dekupe} alt={p.name} loading="lazy" onError={e => { const i = e.currentTarget; if (p.dekupe && !i.dataset.fb) { i.dataset.fb = '1'; i.src = p.dekupe; } }}/>
                   <span className="feature-tile__foot">
                     <span className="feature-tile__name"><small>{p.brand}</small>{p.name}</span>
                     <span className="feature-tile__price">
@@ -483,7 +483,7 @@ function Selections({ products, onAll, onSelection, onOpen }) {
                 {four.map(p => (
                   <button type="button" key={p.id} className="feature-tile" onClick={() => onOpen(p)}>
                     {p.discountPct > 0 && <span className="feature-tile__badge">-{p.discountPct}%</span>}
-                    <img className="feature-tile__img" src={p.thumb || p.dekupe} alt={p.name} loading="lazy"/>
+                    <img className="feature-tile__img" src={p.thumb || p.dekupe} alt={p.name} loading="lazy" onError={e => { const i = e.currentTarget; if (p.dekupe && !i.dataset.fb) { i.dataset.fb = '1'; i.src = p.dekupe; } }}/>
                     <span className="feature-tile__foot">
                       <span className="feature-tile__name"><small>{p.brand}</small>{p.name}</span>
                       <span className="feature-tile__price">
