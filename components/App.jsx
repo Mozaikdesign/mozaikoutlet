@@ -75,6 +75,7 @@ function App() {
   const [selectionsOpen, setSelectionsOpen] = useState(false);
   const [toast, setToast] = useState(null); // { msg, action?: { label, onClick } }
   const [page, setPage] = useState(1);
+  const [flatAll, setFlatAll] = useState(false); // 'Tüm ürünleri gör': plain list instead of category rows
   const PAGE_SIZE = 24;
 
   // Load catalogue
@@ -264,7 +265,7 @@ function App() {
   }, [visible.length, catalogue.length]);
 
   // Default view (nothing selected): one swipeable row per category instead of one endless list.
-  const rowsMode = view === 'grid' && !searchQuery && filters.section === 'All' && !filters.category &&
+  const rowsMode = !flatAll && view === 'grid' && !searchQuery && filters.section === 'All' && !filters.category &&
     !(filters.categories && filters.categories.length) && !filters.brand && !filters.newOnly &&
     (!filters.discountBand || filters.discountBand === 'any') && !filters.minDiscount &&
     (!filters.sort || filters.sort === 'featured');
@@ -418,6 +419,11 @@ function App() {
                       : parts.map((x, i) => (
                           <span key={i} className={i === parts.length - 1 ? 'crumbs__current' : 'crumbs__part'}>{x}</span>
                         ))}
+                    {parts.length === 0 && view === 'grid' && (
+                      <button type="button" className="crumbs__toggle" onClick={() => { setFlatAll(!flatAll); setPage(1); }}>
+                        {flatAll ? (tr ? 'Kategorilere göre gör' : 'View by category') : (tr ? 'Tüm ürünleri gör →' : 'See all pieces →')}
+                      </button>
+                    )}
                     {parts.length > 0 && (
                       <button type="button" className="crumbs__all" onClick={resetFilters}>
                         {tr ? 'Tümü' : 'All'} <span aria-hidden="true">×</span>
