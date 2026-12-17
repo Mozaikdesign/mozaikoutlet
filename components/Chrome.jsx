@@ -336,44 +336,11 @@ function BrandCarousel({ products, onBand, onAll }) {
    a red striped divider and a red title block (Silvera-style holiday edit).
    Only cutouts whose corners are white are used, checked in the browser,
    so it keeps working with every weekly catalogue update. */
-function useWhiteCutouts(products, limit, maxCheck = 90) {
-  const [list, setList] = useState([]);
-  React.useEffect(() => {
-    let alive = true, finished = false;
-    const cands = products.filter(p => p.dekupe).slice(0, maxCheck);
-    const ok = [];
-    let pending = cands.length;
-    const finish = () => { if (alive && !finished) { finished = true; setList(ok.slice(0, limit)); } };
-    const done = () => { if (--pending <= 0) finish(); };
-    const guard = setTimeout(finish, 5000); // never wait forever on a slow photo
-    cands.forEach(p => {
-      const img = new Image();
-      img.onload = () => {
-        try {
-          const c = document.createElement('canvas'); const w = 24, h = 24; c.width = w; c.height = h;
-          const ctx = c.getContext('2d'); ctx.drawImage(img, 0, 0, w, h);
-          const d = ctx.getImageData(0, 0, w, h).data;
-          let opaque = false; for (let i = 3; i < d.length; i += 4) if (d[i] > 10) { opaque = true; break; }
-          if (!opaque) return; // placeholder while the real photo loads: wait for the next load
-          const px = (x, y) => { const i = (y * w + x) * 4; return d[i + 3] < 10 ? 255 : Math.min(d[i], d[i + 1], d[i + 2]); };
-          const pts = [[0,0],[w-1,0],[0,h-1],[w-1,h-1],[w>>1,0],[w>>1,h-1],[0,h>>1],[w-1,h>>1]];
-          if (pts.every(([x, y]) => px(x, y) > 236)) ok.push(p);
-        } catch (e) {}
-        done();
-      };
-      img.onerror = done;
-      img.src = p.dekupe;
-    });
-    if (!cands.length) finish();
-    return () => { alive = false; clearTimeout(guard); };
-  }, [products, limit, maxCheck]);
-  return list;
-}
-
 function OutletBanner({ products, onOpen, onExplore }) {
   const { lang } = useI18n();
   const tr = lang === 'tr';
-  const items = useWhiteCutouts(products, 30);
+  // white-background cutouts, known in advance from data/thumbs.json (no photo downloads to check them)
+  const items = React.useMemo(() => products.filter(p => p.white).slice(0, 30), [products]);
   const rows = [0, 1, 2].map(r => items.filter((_, k) => k % 3 === r));
   const flakes = React.useMemo(() => Array.from({ length: 26 }, (_, k) => ({
     left: (k * 37) % 100, delay: -((k * 1.7) % 12), dur: 10 + (k % 7), size: 4 + (k % 4) * 2,
@@ -386,7 +353,7 @@ function OutletBanner({ products, onOpen, onExplore }) {
             <div className="outlet-banner__strip">
               {[...row, ...row].map((p, k) => (
                 <button type="button" key={k} className="outlet-banner__item" onClick={() => onOpen(p)} title={p.brand + ' — ' + p.name}>
-                  <img src={p.dekupe} alt={p.name} loading="lazy"/>
+                  <img src={p.thumb || p.dekupe} alt={p.name} loading="lazy" decoding="async"/>
                 </button>
               ))}
             </div>
@@ -425,8 +392,7 @@ function Selections({ products, onAll, onSelection, onOpen }) {
   const { lang } = useI18n();
   const tr = lang === 'tr';
   const eur = (window.DATA && window.DATA.eurFmt) || (n => '€' + Number(n).toLocaleString('en-US'));
-  const white = useWhiteCutouts(products, 9999, 9999);
-  const whiteIds = React.useMemo(() => new Set(white.map(p => p.id)), [white]);
+  const whiteIds = React.useMemo(() => new Set(products.filter(p => p.white).map(p => p.id)), [products]);
   const blocks = React.useMemo(() => {
     const usedHero = new Set();
     return SELECTIONS.map(sel => {
@@ -474,7 +440,7 @@ function Selections({ products, onAll, onSelection, onOpen }) {
                 <button type="button" key={p.id} className="feature-tile" onClick={() => onOpen(p)}>
                   <span className="feature-tile__badge feature-tile__badge--new">{tr ? 'YENİ' : 'NEW'}</span>
                   {p.discountPct > 0 && <span className="feature-tile__badge feature-tile__badge--pct">-{p.discountPct}%</span>}
-                  <img className="feature-tile__img" src={p.dekupe} alt={p.name} loading="lazy"/>
+                  <img className="feature-tile__img" src={p.thumb || p.dekupe} alt={p.name} loading="lazy"/>
                   <span className="feature-tile__foot">
                     <span className="feature-tile__name"><small>{p.brand}</small>{p.name}</span>
                     <span className="feature-tile__price">
@@ -517,7 +483,7 @@ function Selections({ products, onAll, onSelection, onOpen }) {
                 {four.map(p => (
                   <button type="button" key={p.id} className="feature-tile" onClick={() => onOpen(p)}>
                     {p.discountPct > 0 && <span className="feature-tile__badge">-{p.discountPct}%</span>}
-                    <img className="feature-tile__img" src={p.dekupe} alt={p.name} loading="lazy"/>
+                    <img className="feature-tile__img" src={p.thumb || p.dekupe} alt={p.name} loading="lazy"/>
                     <span className="feature-tile__foot">
                       <span className="feature-tile__name"><small>{p.brand}</small>{p.name}</span>
                       <span className="feature-tile__price">

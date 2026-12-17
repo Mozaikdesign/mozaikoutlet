@@ -26,15 +26,17 @@ const PLACEHOLDER_SVG =
     </svg>`
   );
 
-function Img({ src, alt, style, className }) {
-  const [err, setErr] = React.useState(false);
+function Img({ src, alt, style, className, fallback }) {
+  const [err, setErr] = React.useState(0); // 1 = small photo failed (use fallback), 2 = show placeholder
+  React.useEffect(() => setErr(0), [src]);
+  const cur = err === 0 ? src : err === 1 && fallback ? fallback : null;
   return (
     <img
-      src={err || !src ? PLACEHOLDER_SVG : src}
+      src={cur || PLACEHOLDER_SVG}
       alt={alt || ''}
       loading="lazy"
       decoding="async"
-      onError={() => setErr(true)}
+      onError={() => setErr(e => (e === 0 && fallback && fallback !== src) ? 1 : 2)}
       style={style}
       className={className}
     />
