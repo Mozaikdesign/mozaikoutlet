@@ -338,6 +338,7 @@ function App() {
           }}
         />
       ) : (<>
+      {window.PROMO && window.PROMO.promoActive() && <div className="hero__lead--promo promo-top"><window.PROMO.PromoHero/></div>}
       <OutletBanner
         products={catalogue}
         onOpen={(p) => setOpenProduct(p)}

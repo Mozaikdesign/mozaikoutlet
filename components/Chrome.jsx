@@ -196,7 +196,7 @@ function Hero({ view, setView, section, setSection, counts, cubeImages, pickerIm
         <span className="hero__dot">·</span>
         <span className="hero__eyebrow">{t.hero.eyebrowRight}</span>
       </div>
-      {window.PROMO && window.PROMO.promoActive() ? <div className="hero__lead hero__lead--promo"><window.PROMO.PromoHero/></div> : <div className="hero__lead">
+      {window.PROMO && window.PROMO.promoActive() ? null : <div className="hero__lead">
         <h1 className="hero__title">
           {t.hero.titlePart1}<br/><em>{t.hero.titleEm}</em>
           {t.hero.titlePart2 ? <><br/>{t.hero.titlePart2}</> : null}

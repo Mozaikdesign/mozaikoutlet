@@ -2663,3 +2663,5 @@ body, body *:not(svg):not(path) { font-family: var(--sans) !important; font-styl
 .hero__lead--promo { display: block !important; grid-template-columns: none !important; width: 100%; max-width: 1240px; margin: 0 auto 40px !important; }
 .hero__lead--promo .promo-hero { border-radius: 6px; overflow: hidden; }
 .hero__stat--promo span, .hero__stat--promo label { color: #c41e2e !important; }
+.promo-top { padding: 24px 24px 0; box-sizing: border-box; margin-bottom: 24px !important; }
+@media (max-width: 720px) { .promo-top { padding: 12px 12px 0; margin-bottom: 12px !important; } }
