@@ -2643,3 +2643,12 @@ body, body *:not(svg):not(path) { font-family: var(--sans) !important; font-styl
 
 /* Hero vurgusu ("şimdi outlet'te") kırmızı */
 .hero__title em { color: #c41e2e; }
+
+/* "Tüm ürünleri gör" toggle next to "Tüm koleksiyon" */
+.crumbs__toggle {
+  margin-left: 8px; display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px;
+  border: 1px solid currentColor; border-radius: 999px; font-size: 12px; font-weight: 500;
+  letter-spacing: 0.1em; text-transform: uppercase; color: inherit; background: transparent; cursor: pointer;
+}
+.crumbs__toggle:hover { background: #fff; color: #7d1418; border-color: #fff; }
+.catalogue-zone:not(.is-xmas) .crumbs__toggle:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
