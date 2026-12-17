@@ -395,12 +395,12 @@ function OutletBanner({ products, onOpen, onExplore }) {
       </div>
       <div className="outlet-banner__divider"/>
       <div className="outlet-banner__text">
-        <h2 className="outlet-banner__title">{tr ? 'Mozaik’te Yılbaşı Outlet Seçkisi' : 'Mozaik Holiday Outlet Edit'}</h2>
+        <h2 className="outlet-banner__title">{tr ? 'Mozaik’te Yılbaşı Outlet Seçkisi' : 'Mozaik Holiday Outlet Selection'}</h2>
         <p>{tr ? 'Showroom’umuzdan seçilen ikonik tasarımlar, yılın son günlerine özel fiyatlarla.'
                : 'Iconic pieces from our showroom, at special prices for the last days of the year.'}</p>
         <p>{tr ? 'Yeni yıla evinize ya da sevdiklerinize ilham veren bir tasarımla girin; her parçadan yalnızca bir tane var.'
                : 'Start the new year with a design that inspires you or someone you love; there is only one of each piece.'}</p>
-        <button type="button" className="outlet-banner__cta" onClick={onExplore}>{tr ? 'Outlet Seçkisini Keşfet' : 'Explore the outlet edit'}</button>
+        <button type="button" className="outlet-banner__cta" onClick={onExplore}>{tr ? 'Outlet Seçkisini Keşfet' : 'Explore the outlet selection'}</button>
       </div>
       <div className="outlet-banner__snow" aria-hidden="true">
         {flakes.map((f, k) => <span key={k} style={{ left: f.left + '%', width: f.size, height: f.size, animationDelay: f.delay + 's', animationDuration: f.dur + 's' }}/>)}
