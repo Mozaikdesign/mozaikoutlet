@@ -42,8 +42,8 @@ function PromoBanner() {
   const u = tr ? ['g', 's', 'dk', 'sn'] : ['d', 'h', 'm', 's'];
   return (
     <div className="promo-banner" role="status">
-      <span className="promo-banner__tag">{tr ? '31 Aralık’a kadar' : 'Until 31 Dec'}</span>
-      <span className="promo-banner__msg">{tr ? <>Tüm outlet fiyatlarına <strong>ekstra %{PROMO_CFG.EXTRA} indirim</strong></> : <><strong>Extra {PROMO_CFG.EXTRA}% off</strong> all outlet prices</>}</span>
+      <span className="promo-banner__big">{tr ? <>+%{PROMO_CFG.EXTRA} EKSTRA İNDİRİM</> : <>+{PROMO_CFG.EXTRA}% EXTRA OFF</>}</span>
+      <span className="promo-banner__msg">{tr ? 'Tüm outlet fiyatlarına, 31 Aralık’a kadar' : 'On all outlet prices, until 31 Dec'}</span>
       <span className="promo-banner__clock" aria-label="countdown">
         <em>{tr ? 'Bitimine' : 'Ends in'}</em>
         <b>{c.d}{u[0]}</b><b>{pad(c.h)}{u[1]}</b><b>{pad(c.m)}{u[2]}</b><b>{pad(c.s)}{u[3]}</b>
@@ -95,4 +95,18 @@ function PromoPopup() {
   );
 }
 
-window.PROMO = { PROMO_CFG, promoActive, promoWeekLabel, applyPromo, PromoBanner, Extra10, PromoHero, PromoPopup };
+function PromoStrip() {
+  const { lang } = I18N.useI18n();
+  const tr = lang === 'tr';
+  return (
+    <div className="promo-strip">
+      <span className="promo-strip__big">{tr ? '+%' + PROMO_CFG.EXTRA : '+' + PROMO_CFG.EXTRA + '%'}</span>
+      <span className="promo-strip__txt">
+        <b>{tr ? 'EKSTRA İNDİRİM' : 'EXTRA OFF'}</b>
+        <em>{tr ? 'Tüm ürünlerde, outlet fiyatına ek olarak · 31 Aralık’a kadar' : 'On every piece, on top of the outlet price · until 31 Dec'}</em>
+      </span>
+    </div>
+  );
+}
+
+window.PROMO = { PromoStrip, PROMO_CFG, promoActive, promoWeekLabel, applyPromo, PromoBanner, Extra10, PromoHero, PromoPopup };

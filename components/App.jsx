@@ -404,6 +404,7 @@ function App() {
           </div>
 
           <section className="catalogue-main__grid-wrap">
+            {window.PROMO && window.PROMO.promoActive() && <window.PROMO.PromoStrip/>}
             {(() => {
               const tr = lang === 'tr';
               const secLabel = { INDOOR: t.hero.indoorTitle, OUTDOOR: t.hero.outdoorTitle, LIGHTING: t.hero.lightingTitle, OFFICE: t.hero.officeTitle };

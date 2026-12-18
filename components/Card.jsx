@@ -37,7 +37,10 @@ function GridCard({ product, onOpen, onSave, saved, cardStyle }) {
       <div className="card__image">
         <Img src={showLife ? firstLife : (product.thumb || product.dekupe)} fallback={showLife ? null : product.dekupe} alt={product.name}/>
         {product.discountPct >= 15 && (
-          <span className="card__discount">{product.promo && <i className="promo-week">{window.PROMO.promoWeekLabel(lang)}</i>}{product.promo && <s>−{product.prevDiscountPct}%</s>}−{product.discountPct}%</span>
+          <span className="card__discount">{product.promo && <s>−{product.prevDiscountPct}%</s>}−{product.discountPct}%</span>
+        )}
+        {product.promo && (
+          <span className="card__extra">{lang === 'tr' ? <><b>+%{window.PROMO.PROMO_CFG.EXTRA}</b> EKSTRA<span className="card__extra-w"> İNDİRİM</span></> : <><b>+{window.PROMO.PROMO_CFG.EXTRA}%</b> EXTRA<span className="card__extra-w"> OFF</span></>}</span>
         )}
         {product.qty !== 1 && (
           <span className={'card__qty card__qty--' + (product.qty === 2 ? 'two' : 'many')}>
