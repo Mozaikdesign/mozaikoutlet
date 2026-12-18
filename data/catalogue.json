@@ -3530,23 +3530,6 @@
     ]
   },
   {
-    "id": 553,
-    "brand": "Vitra",
-    "name": "EM Table",
-    "section": "INDOOR",
-    "category": "Tables & Consoles",
-    "qty": 1,
-    "listEur": 9540,
-    "outletEur": 5250,
-    "saleEur": 5250,
-    "discountPct": 45,
-    "dims": "240 x 90cm H:74cm",
-    "dekupe": "photos/dekupe/vitra-em-table.webp",
-    "lifes": [
-      "photos/life/vitra-em-table-life.webp"
-    ]
-  },
-  {
     "id": 554,
     "brand": "B&B Italia",
     "name": "Pab Wall Unit",
