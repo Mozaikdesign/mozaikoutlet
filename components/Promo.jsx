@@ -78,7 +78,7 @@ function PromoPopup() {
   const [open, setOpen] = React.useState(false);
   React.useEffect(() => {
     if (sessionStorage.getItem('mozaik.promoPopup20')) return;
-    const id = setTimeout(() => { setOpen(true); sessionStorage.setItem('mozaik.promoPopup20', '1'); }, 1500);
+    const id = setTimeout(() => { setOpen(true); sessionStorage.setItem('mozaik.promoPopup20', '1'); }, window.__promoIntro ? 5200 : 1500);
     return () => clearTimeout(id);
   }, []);
   if (!open) return null;
@@ -110,4 +110,56 @@ function PromoStrip() {
   );
 }
 
-window.PROMO = { PromoStrip, PROMO_CFG, promoActive, promoWeekLabel, applyPromo, PromoBanner, Extra10, PromoHero, PromoPopup };
+// Opening "tape" intro: the page is covered with red/black bands carrying the
+// campaign line; after ~3 s they tear in the middle one by one and fly away.
+// Once per browser session, only while the campaign runs; click skips it.
+const TAPE_FWD = '✦ OUTLET FİYATLARINA EK %20 İNDİRİM ✦ İKONİK TASARIMLAR, BİR DAHA GÖRÜLMEYECEK FİYATLAR ';
+const TAPE_FWD_EN = '✦ AN EXTRA 20% OFF OUTLET PRICES ✦ ICONIC DESIGNS, PRICES YOU WON’T SEE AGAIN ';
+const TAPE_BANDS = [
+  { top: -6, rot: -9, dark: false }, { top: 8, rot: 6, dark: true }, { top: 20, rot: -5, dark: false },
+  { top: 33, rot: 8, dark: true }, { top: 45, rot: -7, dark: false }, { top: 57, rot: 5, dark: true },
+  { top: 69, rot: -8, dark: false }, { top: 81, rot: 6, dark: true }, { top: 93, rot: -5, dark: false },
+];
+function PromoIntro() {
+  const { lang } = I18N.useI18n();
+  const [phase, setPhase] = React.useState(() => {
+    try {
+      if (sessionStorage.getItem('mozaik.intro20')) return 'gone';
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return 'gone';
+    } catch (e) {}
+    window.__promoIntro = true;
+    return 'in';
+  });
+  React.useEffect(() => {
+    if (phase !== 'in') return;
+    try { sessionStorage.setItem('mozaik.intro20', '1'); } catch (e) {}
+    document.documentElement.style.overflow = 'hidden';
+    const t1 = setTimeout(() => setPhase('hold'), 60);
+    const t2 = setTimeout(() => setPhase('break'), 3000);
+    return () => { clearTimeout(t1); clearTimeout(t2); };
+  }, []);
+  React.useEffect(() => {
+    if (phase !== 'break') return;
+    const t = setTimeout(() => { setPhase('gone'); document.documentElement.style.overflow = ''; }, 1700);
+    return () => clearTimeout(t);
+  }, [phase]);
+  if (phase === 'gone') return null;
+  const txt = (lang === 'tr' ? TAPE_FWD : TAPE_FWD_EN).repeat(6);
+  return (
+    <div className={'tape-intro is-' + phase} onClick={() => setPhase('break')} aria-hidden="true">
+      <div className="tape-intro__bg"/>
+      {TAPE_BANDS.map((b, i) => (
+        <div key={i} className={'tape' + (b.dark ? ' tape--dark' : '')}
+             style={{ top: b.top + '%', '--rot': b.rot + 'deg', '--i': i, '--dir': i % 2 ? 1 : -1 }}>
+          {['l', 'r'].map(h => (
+            <div key={h} className={'tape__half tape__half--' + h}>
+              <div className="tape__track"><span>{txt}</span><span>{txt}</span></div>
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+window.PROMO = { PromoIntro, PromoStrip, PROMO_CFG, promoActive, promoWeekLabel, applyPromo, PromoBanner, Extra10, PromoHero, PromoPopup };

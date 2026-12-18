@@ -704,6 +704,7 @@ function App() {
         <TweakPanel tweaks={tweaks} update={updateTweak} onClose={() => setTweakOpen(false)}/>
       )}
 
+      {window.PROMO && window.PROMO.promoActive() && <window.PROMO.PromoIntro/>}
       {window.PROMO && window.PROMO.promoActive() && <window.PROMO.PromoPopup/>}
       {toast && (
         <div className="toast" role="status" aria-live="polite">
