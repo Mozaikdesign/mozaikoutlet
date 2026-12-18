@@ -2693,3 +2693,4 @@ body, body *:not(svg):not(path) { font-family: var(--sans) !important; font-styl
 .card__image:has(.card__extra) .card__discount { background: #c41e2e; }
 .promo-strip__tag { font-size: 20px; font-weight: 800; color: #111; letter-spacing: -0.01em; }
 @media (max-width: 720px) { .promo-strip__tag { font-size: 15px; } }
+.promo-banner__msg strong { font-size: 14px; font-weight: 800; letter-spacing: 0.02em; } @media (max-width: 720px) { .promo-banner__msg strong { font-size: 12px; } }

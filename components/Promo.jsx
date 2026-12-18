@@ -43,7 +43,7 @@ function PromoBanner() {
   return (
     <div className="promo-banner" role="status">
       <span className="promo-banner__big">{tr ? <>+%{PROMO_CFG.EXTRA} EKSTRA İNDİRİM</> : <>+{PROMO_CFG.EXTRA}% EXTRA OFF</>}</span>
-      <span className="promo-banner__msg">{tr ? 'Tüm outlet fiyatlarına, 31 Aralık’a kadar' : 'On all outlet prices, until 31 Dec'}</span>
+      <span className="promo-banner__msg"><strong>{tr ? 'İkonik Tasarımlar. Bir Daha Görülmeyecek Fiyatlar.' : 'Iconic designs. Prices you won’t see again.'}</strong></span>
       <span className="promo-banner__clock" aria-label="countdown">
         <em>{tr ? 'Bitimine' : 'Ends in'}</em>
         <b>{c.d}{u[0]}</b><b>{pad(c.h)}{u[1]}</b><b>{pad(c.m)}{u[2]}</b><b>{pad(c.s)}{u[3]}</b>
