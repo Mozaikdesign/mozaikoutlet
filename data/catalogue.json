@@ -4738,9 +4738,9 @@
     "saleEur": 7360,
     "discountPct": 45,
     "dims": "292 x 108cm H:46/90cm",
-    "dekupe": "photos/dekupe/knoll-pillo-sofa-v2.webp",
+    "dekupe": "photos/dekupe/knoll-pillo-sofa-v3.webp",
     "lifes": [
-      "photos/life/knoll-pillo-sofa-v2-life.webp"
+      "photos/life/knoll-pillo-sofa-v3-life.webp"
     ]
   },
   {
@@ -5011,6 +5011,42 @@
     "dekupe": "photos/dekupe/bb-italia-diesis-armchair.webp",
     "lifes": [
       "photos/life/bb-italia-diesis-armchair-life.webp"
+    ]
+  },
+  {
+    "id": 659,
+    "added": "2026-12-18",
+    "brand": "Roda",
+    "name": "Aspic Table",
+    "section": "OUTDOOR",
+    "category": "Outdoor Tables",
+    "qty": 1,
+    "listEur": 7200,
+    "outletEur": 3960,
+    "saleEur": 3960,
+    "discountPct": 45,
+    "dims": "Ø160cm H:75cm · Concrete",
+    "dekupe": "photos/dekupe/roda-aspic-table.webp",
+    "lifes": [
+      "photos/life/roda-aspic-table-life.webp"
+    ]
+  },
+  {
+    "id": 660,
+    "added": "2026-12-18",
+    "brand": "Bonacina",
+    "name": "Curcuma Outdoor Dining Chair",
+    "section": "OUTDOOR",
+    "category": "Outdoor Chairs",
+    "qty": 4,
+    "listEur": 15180,
+    "outletEur": 8350,
+    "saleEur": 8350,
+    "discountPct": 45,
+    "dims": "4 adet fiyatıdır (1 adet: €2,087)",
+    "dekupe": "photos/dekupe/bonacina-curcuma-outdoor-dining-chair.webp",
+    "lifes": [
+      "photos/life/bonacina-curcuma-outdoor-dining-chair-life.webp"
     ]
   }
 ]
