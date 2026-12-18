@@ -103,6 +103,7 @@ function PromoStrip() {
       <span className="promo-strip__big">{tr ? '+%' + PROMO_CFG.EXTRA : '+' + PROMO_CFG.EXTRA + '%'}</span>
       <span className="promo-strip__txt">
         <b>{tr ? 'EKSTRA İNDİRİM' : 'EXTRA OFF'}</b>
+        <strong className="promo-strip__tag">{tr ? 'İkonik Tasarımlar. Bir Daha Görülmeyecek Fiyatlar.' : 'Iconic designs. Prices you won’t see again.'}</strong>
         <em>{tr ? 'Tüm ürünlerde, outlet fiyatına ek olarak · 31 Aralık’a kadar' : 'On every piece, on top of the outlet price · until 31 Dec'}</em>
       </span>
     </div>
