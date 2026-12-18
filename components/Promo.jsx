@@ -115,7 +115,7 @@ function PromoStrip() {
 //  a: thin, dense red/black bands with the campaign line; they dissolve away one by one
 //  b: paper background, huge "+%20" with two thin ribbons crossing it (shopping-day look)
 //  c: deep red paper that tears open to show "+%20 EKSTRA İNDİRİM", then lifts away
-const INTRO_VARIANT = 'a';
+const INTRO_VARIANT = 'b';
 const TAPE_TR = '✦ OUTLET FİYATLARINA EK %20 İNDİRİM ✦ İKONİK TASARIMLAR, BİR DAHA GÖRÜLMEYECEK FİYATLAR ';
 const TAPE_EN = '✦ AN EXTRA 20% OFF OUTLET PRICES ✦ ICONIC DESIGNS, PRICES YOU WON’T SEE AGAIN ';
 const introParam = () => { try { return new URLSearchParams(location.search).get('intro'); } catch (e) { return null; } };
