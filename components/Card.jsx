@@ -37,7 +37,10 @@ function GridCard({ product, onOpen, onSave, saved, cardStyle }) {
       <div className="card__image">
         <Img src={showLife ? firstLife : (product.thumb || product.dekupe)} fallback={showLife ? null : product.dekupe} alt={product.name}/>
         {product.discountPct >= 15 && (
-          <span className="card__discount">{product.promo && <i className="promo-week">{window.PROMO.promoWeekLabel(lang)}</i>}{product.promo && <s>−{product.prevDiscountPct}%</s>}−{product.discountPct}%</span>
+          <span className="card__discount">{product.promo && <s>−{product.prevDiscountPct}%</s>}−{product.discountPct}%</span>
+        )}
+        {product.promo && (
+          <span className="card__extra">{lang === 'tr' ? <><b>+%{window.PROMO.PROMO_CFG.EXTRA}</b> EKSTRA<span className="card__extra-w"> İNDİRİM</span></> : <><b>+{window.PROMO.PROMO_CFG.EXTRA}%</b> EXTRA<span className="card__extra-w"> OFF</span></>}</span>
         )}
         {product.qty !== 1 && (
           <span className={'card__qty card__qty--' + (product.qty === 2 ? 'two' : 'many')}>
@@ -71,10 +74,10 @@ function GridCard({ product, onOpen, onSave, saved, cardStyle }) {
         <div className="card__prices">
           {product.extra10 && <window.PROMO.Extra10/>}
           <span className={'card__price' + (product.promo ? ' is-promo' : '')}>{eurFmt(product.saleEur)}</span>
-          {product.promo ? (
-            <span className="card__list">{eurFmt(product.prevSaleEur)}</span>
-          ) : product.listEur > product.saleEur && (
+          {product.listEur > product.saleEur ? (
             <span className="card__list">{eurFmt(product.listEur)}</span>
+          ) : product.promo && (
+            <span className="card__list">{eurFmt(product.prevSaleEur)}</span>
           )}
           <span className="card__vat">{lang === 'tr' ? '+KDV' : '+VAT'}</span>
         </div>
@@ -124,7 +127,7 @@ function EditorialCard({ product, onOpen, onSave, saved, index }) {
         <h3 className="ed-card__name">{product.name}</h3>
         <div className="ed-card__meta">{product.category}</div>
         <div className="ed-card__prices">
-          <span className="ed-card__list">{eurFmt(product.promo ? product.prevSaleEur : product.listEur)}</span>
+          <span className="ed-card__list">{eurFmt(product.listEur > product.saleEur ? product.listEur : product.prevSaleEur)}</span>
           <span className="ed-card__arrow">→</span>
           <span className="ed-card__sale">{eurFmt(product.saleEur)}</span>
           {product.extra10 && <window.PROMO.Extra10/>}
