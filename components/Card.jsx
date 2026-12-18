@@ -74,10 +74,10 @@ function GridCard({ product, onOpen, onSave, saved, cardStyle }) {
         <div className="card__prices">
           {product.extra10 && <window.PROMO.Extra10/>}
           <span className={'card__price' + (product.promo ? ' is-promo' : '')}>{eurFmt(product.saleEur)}</span>
-          {product.promo ? (
-            <span className="card__list">{eurFmt(product.prevSaleEur)}</span>
-          ) : product.listEur > product.saleEur && (
+          {product.listEur > product.saleEur ? (
             <span className="card__list">{eurFmt(product.listEur)}</span>
+          ) : product.promo && (
+            <span className="card__list">{eurFmt(product.prevSaleEur)}</span>
           )}
           <span className="card__vat">{lang === 'tr' ? '+KDV' : '+VAT'}</span>
         </div>
@@ -127,7 +127,7 @@ function EditorialCard({ product, onOpen, onSave, saved, index }) {
         <h3 className="ed-card__name">{product.name}</h3>
         <div className="ed-card__meta">{product.category}</div>
         <div className="ed-card__prices">
-          <span className="ed-card__list">{eurFmt(product.promo ? product.prevSaleEur : product.listEur)}</span>
+          <span className="ed-card__list">{eurFmt(product.listEur > product.saleEur ? product.listEur : product.prevSaleEur)}</span>
           <span className="ed-card__arrow">→</span>
           <span className="ed-card__sale">{eurFmt(product.saleEur)}</span>
           {product.extra10 && <window.PROMO.Extra10/>}
