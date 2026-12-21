@@ -5,9 +5,9 @@
 const CATEGORY_ORDER = [
   'Sofas', 'Armchairs', 'Chairs', 'Beds & Daybeds',
   'Tables & Consoles', 'Coffee & Side Tables',
-  'Storage & Bookcases', 'Poufs & Ottomans', 'Objects & Vases',
+  'Storage & Bookcases', 'Poufs & Ottomans', 'Objects & Vases', 'Rugs',
   'Outdoor Seating', 'Outdoor Chairs', 'Outdoor Tables',
-  'Outdoor Accents', 'Outdoor Architecture', 'Outdoor',
+  'Outdoor Accents', 'Outdoor Architecture', 'Outdoor Rugs', 'Outdoor',
   'Indoor',
   'Pendants & Chandeliers', 'Table Lamps', 'Floor Lamps', 'Wall Lights',
 ];

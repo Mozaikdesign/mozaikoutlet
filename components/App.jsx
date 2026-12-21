@@ -20,6 +20,7 @@ const CAT_ROWS = [
   { key: 'beds', tr: 'Yatak, Şezlong & Depolama', en: 'Beds, Daybeds & Storage', test: p => ['Beds & Daybeds', 'Storage & Bookcases'].includes(p.category), filter: { categories: ['Beds & Daybeds', 'Storage & Bookcases'] } },
   { key: 'light', tr: 'Aydınlatma', en: 'Lighting', test: p => p.section === 'LIGHTING', filter: { section: 'LIGHTING' } },
   { key: 'outdoor', tr: 'Dış Mekan', en: 'Outdoor', test: p => p.section === 'OUTDOOR', filter: { section: 'OUTDOOR' } },
+  { key: 'rugs', tr: 'Halılar', en: 'Rugs', test: p => ['Rugs', 'Outdoor Rugs'].includes(p.category), filter: { categories: ['Rugs', 'Outdoor Rugs'] } },
   { key: 'objects', tr: 'Objeler', en: 'Objects', test: p => p.category === 'Objects & Vases', filter: { category: 'Objects & Vases' } },
 ];
 
@@ -84,7 +85,7 @@ function App() {
     // and which cutouts have a white background.
     const bundled = typeof window.__resolveCatalogue__ === 'function'; // standalone preview: inlined JSON + blob URLs
     const thumbs = fetch('data/thumbs.json?v=1217t').then(r => r.json()).catch(() => ({ have: [], white: [] }));
-    const cat = bundled ? Promise.resolve(window.__resolveCatalogue__()) : fetch('data/catalogue.json?v=1218w').then(r => r.json());
+    const cat = bundled ? Promise.resolve(window.__resolveCatalogue__()) : fetch('data/catalogue.json?v=1221').then(r => r.json());
     Promise.all([cat, thumbs])
       .then(([d, th]) => {
         const have = new Set(th.have || []), white = new Set(th.white || []);
@@ -322,6 +323,9 @@ function App() {
           } else if (key === 'objects') {
             setFilters({ ...filters, section: 'All', category: 'Objects & Vases', categories: null });
             scrollToCatalogue();
+          } else if (key === 'rugs') {
+            setFilters({ ...filters, section: 'All', category: null, categories: ['Rugs', 'Outdoor Rugs'] });
+            scrollToCatalogue();
           } else if (key === 'brands') {
             setBrandsOpen(true);
           } else if (key === 'home') {
@@ -415,7 +419,7 @@ function App() {
               const parts = [
                 filters.section !== 'All' && secLabel[filters.section],
                 filters.category,
-                filters.categories && filters.categories.length && filters.categories.join(', '),
+                filters.categories && filters.categories.length && (filters.categories.join() === 'Rugs,Outdoor Rugs' ? (tr ? 'Halılar' : 'Rugs') : filters.categories.join(', ')),
                 filters.brand,
                 bandLabel,
                 filters.newOnly && 'New Arrivals',
