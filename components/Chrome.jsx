@@ -41,9 +41,12 @@ function TopBar({ onSearch, searchQuery, cartCount, onBagClick, onOpenFilters, o
     setMega(null);
     onNav && onNav(key);
   };
-  // Clicking/tapping a section link toggles its dropdown; hovering opens it.
-  const toggleMega = (key) => (e) => { e.preventDefault(); setMega(m => m === key ? null : key); };
+  // Hovering a section link opens its dropdown; clicking it goes straight to that part of the catalogue.
   const pick = (patch) => { setMega(null); onFilter && onFilter(patch); };
+  const NAV_PICK = {
+    indoor: { section: 'INDOOR' }, outdoor: { section: 'OUTDOOR' }, lighting: { section: 'LIGHTING' }, office: { section: 'OFFICE' },
+    rugs: { section: 'All', categories: ['Rugs', 'Outdoor Rugs'] }, objects: { section: 'All', category: 'Objects & Vases' },
+  };
   const MEGA_KEYS = ['indoor', 'outdoor', 'lighting', 'office', 'rugs', 'objects', 'brands'];
   return (
     <header className="site-header" onMouseLeave={() => setMega(null)}>
@@ -57,7 +60,7 @@ function TopBar({ onSearch, searchQuery, cartCount, onBagClick, onOpenFilters, o
             <a key={k} href={'#' + k}
               className={'site-header__link' + (mega === k ? ' is-open' : '')}
               onMouseEnter={() => setMega(k)}
-              onClick={toggleMega(k)}>{t.nav[k]}</a>
+              onClick={NAV_PICK[k] ? (e) => { e.preventDefault(); onFilter && onFilter(NAV_PICK[k]); setMega(k); } : handleNav(k)}>{t.nav[k]}</a>
           ))}
         </div>
         <a href="#top" className="site-header__logo" onClick={handleNav('home')}>
@@ -92,6 +95,12 @@ function TopBar({ onSearch, searchQuery, cartCount, onBagClick, onOpenFilters, o
           </a>
         </div>
       </div>
+      <nav className="site-header__strip">
+        {MEGA_KEYS.map(k => (
+          <a key={k} href={'#' + k} className="site-header__strip-link"
+            onClick={NAV_PICK[k] ? (e) => { e.preventDefault(); pick(NAV_PICK[k]); } : handleNav(k)}>{t.nav[k]}</a>
+        ))}
+      </nav>
       <div className="site-header__mobile-toolbar">
         <div className="site-header__search site-header__search--mobile">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">

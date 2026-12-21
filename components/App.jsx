@@ -76,6 +76,7 @@ function App() {
   const [selectionsOpen, setSelectionsOpen] = useState(false);
   const [toast, setToast] = useState(null); // { msg, action?: { label, onClick } }
   const [page, setPage] = useState(1);
+  const [subFiltOpen, setSubFiltOpen] = useState(false);
   const [flatAll, setFlatAll] = useState(false); // 'Tüm ürünleri gör': plain list instead of category rows
   const PAGE_SIZE = 24;
 
@@ -426,6 +427,7 @@ function App() {
                 searchQuery && `“${searchQuery}”`,
               ].filter(Boolean);
               return (
+                <>
                 <div className="catalogue-main__breadcrumb">
                   <div className="crumbs">
                     {parts.length === 0
@@ -446,6 +448,74 @@ function App() {
                   </div>
                   <strong>{visible.length} {t.breadcrumb.pieces}</strong>
                 </div>
+                {(() => {
+                  // Sub-category chips for the open section (e.g. Aydınlatma → Table Lamps, Floor Lamps …)
+                  const RUGS = ['Rugs', 'Outdoor Rugs'];
+                  const isRugs = filters.section === 'All' && ((filters.categories && filters.categories.join() === RUGS.join()) || RUGS.includes(filters.category));
+                  if (filters.section === 'All' && !isRugs) return null;
+                  const scope = isRugs ? catalogue.filter(p => RUGS.includes(p.category)) : catalogue.filter(p => p.section === filters.section);
+                  const base = isRugs ? { section: 'All', category: null, categories: RUGS } : { section: filters.section, category: null, categories: null };
+                  const counts = {};
+                  scope.forEach(p => { counts[p.category] = (counts[p.category] || 0) + 1; });
+                  const order = window.DATA.CATEGORY_ORDER;
+                  const cats = Object.keys(counts).sort((a, b) => ((order.indexOf(a) + 1) || 99) - ((order.indexOf(b) + 1) || 99) || a.localeCompare(b));
+                  if (cats.length < 2) return null;
+                  const pickCat = (patch) => { setFilters({ ...filters, ...patch }); setPage(1); };
+                  return (
+                    <div className="subcats">
+                      <button type="button" className={'subcats__chip' + (!filters.category ? ' is-active' : '')} onClick={() => pickCat(base)}>
+                        {tr ? 'Tümü' : 'All'} <em>{scope.length}</em>
+                      </button>
+                      {cats.map(c => (
+                        <button type="button" key={c} className={'subcats__chip' + (filters.category === c ? ' is-active' : '')}
+                          onClick={() => pickCat(isRugs ? { section: 'All', category: c, categories: null } : { section: filters.section, category: c, categories: null })}>
+                          {c} <em>{counts[c]}</em>
+                        </button>
+                      ))}
+                      <button type="button" className={'subcats__chip subcats__chip--filter' + (subFiltOpen || filters.brand || (filters.discountBand && filters.discountBand !== 'any') ? ' is-open' : '')}
+                        onClick={() => setSubFiltOpen(o => !o)}>
+                        {tr ? 'Filtrele' : 'Filter'} <span aria-hidden="true">{subFiltOpen ? '▴' : '▾'}</span>
+                      </button>
+                      {subFiltOpen && (() => {
+                        const inCat = filters.category ? scope.filter(p => p.category === filters.category) : scope;
+                        const brands = {};
+                        inCat.forEach(p => { brands[p.brand] = (brands[p.brand] || 0) + 1; });
+                        const BANDS = [
+                          { key: '30-44', label: tr ? '%30–44' : '30–44%', test: p => p.discountPct >= 30 && p.discountPct < 45 },
+                          { key: '45-59', label: tr ? '%45–59' : '45–59%', test: p => p.discountPct >= 45 && p.discountPct < 60 },
+                          { key: '60-plus', label: tr ? '%60 ve üzeri' : '60% and more', test: p => p.discountPct >= 60 },
+                        ].map(b => ({ ...b, n: inCat.filter(b.test).length })).filter(b => b.n > 0);
+                        const band = filters.discountBand || 'any';
+                        return (
+                          <div className="subcats__panel">
+                            <div className="subcats__col">
+                              <h5>{tr ? 'İndirim aralığı' : 'Discount'}</h5>
+                              {BANDS.map(b => (
+                                <button type="button" key={b.key} className={band === b.key ? 'is-active' : ''}
+                                  onClick={() => pickCat({ discountBand: band === b.key ? 'any' : b.key })}>{b.label} <em>{b.n}</em></button>
+                              ))}
+                            </div>
+                            <div className="subcats__col subcats__col--brands">
+                              <h5>{tr ? 'Markalar' : 'Brands'}</h5>
+                              <div className="subcats__brands">
+                                {Object.keys(brands).sort((a, b) => a.localeCompare(b)).map(b => (
+                                  <button type="button" key={b} className={filters.brand === b ? 'is-active' : ''}
+                                    onClick={() => pickCat({ brand: filters.brand === b ? null : b })}>{b} <em>{brands[b]}</em></button>
+                                ))}
+                              </div>
+                            </div>
+                            {(filters.brand || band !== 'any') && (
+                              <button type="button" className="subcats__clear" onClick={() => pickCat({ brand: null, discountBand: 'any' })}>
+                                {tr ? 'Filtreleri temizle' : 'Clear filters'} ×
+                              </button>
+                            )}
+                          </div>
+                        );
+                      })()}
+                    </div>
+                  );
+                })()}
+                </>
               );
             })()}
 
