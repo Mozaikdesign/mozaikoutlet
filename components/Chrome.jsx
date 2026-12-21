@@ -44,7 +44,7 @@ function TopBar({ onSearch, searchQuery, cartCount, onBagClick, onOpenFilters, o
   // Clicking/tapping a section link toggles its dropdown; hovering opens it.
   const toggleMega = (key) => (e) => { e.preventDefault(); setMega(m => m === key ? null : key); };
   const pick = (patch) => { setMega(null); onFilter && onFilter(patch); };
-  const MEGA_KEYS = ['indoor', 'outdoor', 'lighting', 'office', 'objects', 'brands'];
+  const MEGA_KEYS = ['indoor', 'outdoor', 'lighting', 'office', 'rugs', 'objects', 'brands'];
   return (
     <header className="site-header" onMouseLeave={() => setMega(null)}>
       {window.PROMO && window.PROMO.promoActive() ? <window.PROMO.PromoBanner/> : <div className="site-header__announce">{t.announce}</div>}
@@ -128,10 +128,15 @@ function MegaMenu({ kind, products, onPick, onClose }) {
   const { t, lang } = useI18n();
   const tr = lang === 'tr';
   const section = MEGA_SECTIONS[kind] || 'All';
+  // Objects and Rugs are picked by category, across indoor and outdoor.
+  const MEGA_CATS = { objects: ['Objects & Vases'], rugs: ['Rugs', 'Outdoor Rugs'] };
+  const kindCats = MEGA_CATS[kind];
   const isObjects = kind === 'objects';
   const scoped = products.filter(p =>
-    isObjects ? p.category === 'Objects & Vases' : (section === 'All' || p.section === section));
-  const base = isObjects ? { section: 'All', category: 'Objects & Vases' } : { section, category: null };
+    kindCats ? kindCats.includes(p.category) : (section === 'All' || p.section === section));
+  const base = isObjects ? { section: 'All', category: 'Objects & Vases' }
+    : kindCats ? { section: 'All', category: null, categories: kindCats }
+    : { section, category: null };
   const count = (arr, f) => { const m = {}; arr.forEach(p => { const k = f(p); if (k) m[k] = (m[k] || 0) + 1; }); return m; };
   const cats = Object.entries(count(scoped, p => p.category));
   const order = (window.DATA && window.DATA.CATEGORY_ORDER) || [];
@@ -150,7 +155,7 @@ function MegaMenu({ kind, products, onPick, onClose }) {
               {tr ? 'Tümü' : 'All'} — {title} <em>{scoped.length}</em>
             </button>
             {!isObjects && cats.map(([c, n]) => (
-              <button type="button" key={c} onClick={() => onPick({ section, category: c })}>{catLabel(c)} <em>{n}</em></button>
+              <button type="button" key={c} onClick={() => onPick(kindCats ? { section: 'All', category: c, categories: null } : { section, category: c })}>{catLabel(c)} <em>{n}</em></button>
             ))}
           </div>
         )}
