@@ -20,6 +20,7 @@ const CAT_ROWS = [
   { key: 'beds', tr: 'Yatak, Şezlong & Depolama', en: 'Beds, Daybeds & Storage', test: p => ['Beds & Daybeds', 'Storage & Bookcases'].includes(p.category), filter: { categories: ['Beds & Daybeds', 'Storage & Bookcases'] } },
   { key: 'light', tr: 'Aydınlatma', en: 'Lighting', test: p => p.section === 'LIGHTING', filter: { section: 'LIGHTING' } },
   { key: 'outdoor', tr: 'Dış Mekan', en: 'Outdoor', test: p => p.section === 'OUTDOOR', filter: { section: 'OUTDOOR' } },
+  { key: 'rugs', tr: 'Halılar', en: 'Rugs', test: p => ['Rugs', 'Outdoor Rugs'].includes(p.category), filter: { categories: ['Rugs', 'Outdoor Rugs'] } },
   { key: 'objects', tr: 'Objeler', en: 'Objects', test: p => p.category === 'Objects & Vases', filter: { category: 'Objects & Vases' } },
 ];
 
@@ -84,8 +85,8 @@ function App() {
     // thumbs.json (made by tools/make_thumbs.py): small photos for cards and the moving banner,
     // and which cutouts have a white background.
     const bundled = typeof window.__resolveCatalogue__ === 'function'; // standalone preview: inlined JSON + blob URLs
-    const thumbs = fetch('data/thumbs.json?v=1222b').then(r => r.json()).catch(() => ({ have: [], white: [] }));
-    const cat = bundled ? Promise.resolve(window.__resolveCatalogue__()) : fetch('data/catalogue.json?v=1222b').then(r => r.json());
+    const thumbs = fetch('data/thumbs.json?v=1222c').then(r => r.json()).catch(() => ({ have: [], white: [] }));
+    const cat = bundled ? Promise.resolve(window.__resolveCatalogue__()) : fetch('data/catalogue.json?v=1222c').then(r => r.json());
     Promise.all([cat, thumbs])
       .then(([d, th]) => {
         const have = new Set(th.have || []), white = new Set(th.white || []);
@@ -323,6 +324,9 @@ function App() {
           } else if (key === 'objects') {
             setFilters({ ...filters, section: 'All', category: 'Objects & Vases', categories: null });
             scrollToCatalogue();
+          } else if (key === 'rugs') {
+            setFilters({ ...filters, section: 'All', category: null, categories: ['Rugs', 'Outdoor Rugs'] });
+            scrollToCatalogue();
           } else if (key === 'brands') {
             setBrandsOpen(true);
           } else if (key === 'home') {
@@ -416,7 +420,7 @@ function App() {
               const parts = [
                 filters.section !== 'All' && secLabel[filters.section],
                 filters.category,
-                filters.categories && filters.categories.length && filters.categories.join(', '),
+                filters.categories && filters.categories.length && (filters.categories.join() === 'Rugs,Outdoor Rugs' ? (tr ? 'Halılar' : 'Rugs') : filters.categories.join(', ')),
                 filters.brand,
                 bandLabel,
                 filters.newOnly && 'New Arrivals',
@@ -446,9 +450,11 @@ function App() {
                 </div>
                 {(() => {
                   // Sub-category chips for the open section (e.g. Aydınlatma → Table Lamps, Floor Lamps …)
-                  if (filters.section === 'All') return null;
-                  const scope = catalogue.filter(p => p.section === filters.section);
-                  const base = { section: filters.section, category: null, categories: null };
+                  const RUGS = ['Rugs', 'Outdoor Rugs'];
+                  const isRugs = filters.section === 'All' && ((filters.categories && filters.categories.join() === RUGS.join()) || RUGS.includes(filters.category));
+                  if (filters.section === 'All' && !isRugs) return null;
+                  const scope = isRugs ? catalogue.filter(p => RUGS.includes(p.category)) : catalogue.filter(p => p.section === filters.section);
+                  const base = isRugs ? { section: 'All', category: null, categories: RUGS } : { section: filters.section, category: null, categories: null };
                   const counts = {};
                   scope.forEach(p => { counts[p.category] = (counts[p.category] || 0) + 1; });
                   const order = window.DATA.CATEGORY_ORDER;
@@ -462,7 +468,7 @@ function App() {
                       </button>
                       {cats.map(c => (
                         <button type="button" key={c} className={'subcats__chip' + (filters.category === c ? ' is-active' : '')}
-                          onClick={() => pickCat({ section: filters.section, category: c, categories: null })}>
+                          onClick={() => pickCat(isRugs ? { section: 'All', category: c, categories: null } : { section: filters.section, category: c, categories: null })}>
                           {c} <em>{counts[c]}</em>
                         </button>
                       ))}
