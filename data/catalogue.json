@@ -4643,24 +4643,6 @@
     ]
   },
   {
-    "id": 646,
-    "added": "2026-12-16",
-    "brand": "B&B Italia",
-    "name": "Tobi Ishi Table",
-    "section": "INDOOR",
-    "category": "Tables & Consoles",
-    "qty": 1,
-    "listEur": 7804,
-    "outletEur": 4685,
-    "saleEur": 4685,
-    "discountPct": 40,
-    "dims": "Ø160cm H:74cm",
-    "dekupe": "photos/dekupe/bb-italia-tobi-ishi-table.webp",
-    "lifes": [
-      "photos/life/bb-italia-tobi-ishi-table-life.webp"
-    ]
-  },
-  {
     "id": 647,
     "added": "2026-12-16",
     "brand": "Knoll",
