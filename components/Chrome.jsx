@@ -45,9 +45,9 @@ function TopBar({ onSearch, searchQuery, cartCount, onBagClick, onOpenFilters, o
   const pick = (patch) => { setMega(null); onFilter && onFilter(patch); };
   const NAV_PICK = {
     indoor: { section: 'INDOOR' }, outdoor: { section: 'OUTDOOR' }, lighting: { section: 'LIGHTING' }, office: { section: 'OFFICE' },
-    rugs: { section: 'All', categories: ['Rugs', 'Outdoor Rugs'] }, objects: { section: 'All', category: 'Objects & Vases' },
+    objects: { section: 'All', category: 'Objects & Vases' },
   };
-  const MEGA_KEYS = ['indoor', 'outdoor', 'lighting', 'office', 'rugs', 'objects', 'brands'];
+  const MEGA_KEYS = ['indoor', 'outdoor', 'lighting', 'office', 'objects', 'brands'];
   return (
     <header className="site-header" onMouseLeave={() => setMega(null)}>
       {window.PROMO && window.PROMO.promoActive() ? <window.PROMO.PromoBanner/> : <div className="site-header__announce">{t.announce}</div>}
@@ -137,8 +137,8 @@ function MegaMenu({ kind, products, onPick, onClose }) {
   const { t, lang } = useI18n();
   const tr = lang === 'tr';
   const section = MEGA_SECTIONS[kind] || 'All';
-  // Objects and Rugs are picked by category, across indoor and outdoor.
-  const MEGA_CATS = { objects: ['Objects & Vases'], rugs: ['Rugs', 'Outdoor Rugs'] };
+  // Objects are picked by category, across indoor and outdoor.
+  const MEGA_CATS = { objects: ['Objects & Vases'] };
   const kindCats = MEGA_CATS[kind];
   const isObjects = kind === 'objects';
   const scoped = products.filter(p =>
