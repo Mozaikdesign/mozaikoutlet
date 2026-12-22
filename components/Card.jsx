@@ -29,7 +29,7 @@ function GridCard({ product, onOpen, onSave, saved, cardStyle }) {
 
   return (
     <article
-      className={'card card--' + cardStyle + (/Rugs$/.test(product.category || '') ? ' card--photo' : '')}
+      className={'card card--' + cardStyle}
       onMouseEnter={handleEnter}
       onMouseLeave={() => setHover(false)}
       onClick={() => onOpen(product)}
