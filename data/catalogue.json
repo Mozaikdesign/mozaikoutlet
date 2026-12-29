@@ -594,23 +594,6 @@
     ]
   },
   {
-    "id": 165,
-    "brand": "B&B Italia",
-    "name": "Ginestra Table",
-    "section": "OUTDOOR",
-    "category": "Outdoor Tables",
-    "qty": 1,
-    "listEur": 10599,
-    "outletEur": 4500,
-    "saleEur": 4500,
-    "discountPct": 58,
-    "dims": "Ø180cm H:73,5cm · 1 Coro Table · Ø135cm H:75cm · f",
-    "dekupe": "photos/dekupe/bb-ginestra-table.webp",
-    "lifes": [
-      "photos/life/bb-ginestra-table.webp"
-    ]
-  },
-  {
     "id": 167,
     "brand": "Fermob",
     "name": "Table",
