@@ -85,7 +85,7 @@ function App() {
     // thumbs.json (made by tools/make_thumbs.py): small photos for cards and the moving banner,
     // and which cutouts have a white background.
     const bundled = typeof window.__resolveCatalogue__ === 'function'; // standalone preview: inlined JSON + blob URLs
-    const thumbs = fetch('data/thumbs.json?v=1222c').then(r => r.json()).catch(() => ({ have: [], white: [] }));
+    const thumbs = fetch('data/thumbs.json?v=1229a').then(r => r.json()).catch(() => ({ have: [], white: [] }));
     const cat = bundled ? Promise.resolve(window.__resolveCatalogue__()) : fetch('data/catalogue.json?v=1229a').then(r => r.json());
     Promise.all([cat, thumbs])
       .then(([d, th]) => {
