@@ -346,24 +346,6 @@
     ]
   },
   {
-    "id": 96,
-    "brand": "Gallotti & Radice",
-    "name": "Yuki Bed",
-    "section": "INDOOR",
-    "category": "Beds & Daybeds",
-    "qty": 1,
-    "listEur": 16536,
-    "outletEur": 7000,
-    "saleEur": 7000,
-    "discountPct": 58,
-    "dims": "363 x 225cm H:135cm",
-    "dekupe": "photos/dekupe/gallotti-radice-yuki.webp",
-    "lifes": [
-      "photos/dekupe/gallotti-radice-yuki.webp",
-      "photos/life/gallotti-radice-yuki.webp"
-    ]
-  },
-  {
     "id": 97,
     "brand": "Maison Dada",
     "name": "Mademoiselle Georges No4",
@@ -697,40 +679,6 @@
     ]
   },
   {
-    "id": 171,
-    "brand": "Cassina",
-    "name": "Trampoline Table",
-    "section": "OUTDOOR",
-    "category": "Outdoor Chairs",
-    "qty": 1,
-    "listEur": 8087,
-    "outletEur": 3500,
-    "saleEur": 3500,
-    "discountPct": 57,
-    "dims": "240 x 110 cm H:74cm · İndirimli 1 adet fiyatı:",
-    "dekupe": "photos/dekupe/cassina-trampoline-table-dekupe.webp",
-    "lifes": [
-      "photos/dekupe/cassina-trampoline-table.webp",
-      "photos/life/cassina-trampoline-table-life.webp",
-      "photos/life/cassina-trampoline-table-life-new.webp"
-    ]
-  },
-  {
-    "id": 172,
-    "brand": "Cassina",
-    "name": "Trampoline Chair",
-    "section": "OUTDOOR",
-    "category": "Outdoor Tables",
-    "qty": 6,
-    "listEur": 12390,
-    "outletEur": 6000,
-    "saleEur": 6000,
-    "discountPct": 52,
-    "dims": "10 58 x 63 cm H:45/68/80cm",
-    "dekupe": "photos/dekupe/cassina-trampoline-chair.webp",
-    "lifes": []
-  },
-  {
     "id": 175,
     "brand": "Fermob",
     "name": "Outdoor Masa",
@@ -862,23 +810,6 @@
     "dims": "73,5x200cm H:37/95cm",
     "dekupe": "photos/dekupe/bb-mirto-chaise-longue.webp",
     "lifes": []
-  },
-  {
-    "id": 198,
-    "brand": "Exteta",
-    "name": "Vertical Garden High",
-    "section": "OUTDOOR",
-    "category": "Outdoor Architecture",
-    "qty": 1,
-    "listEur": 8404,
-    "outletEur": 5883,
-    "saleEur": 4600,
-    "discountPct": 45,
-    "dims": "h:240cm · Steel_Bronze finish",
-    "dekupe": "photos/dekupe/exteta-vertical-garden-new.webp",
-    "lifes": [
-      "photos/life/exteta-vertical-garden-life.webp"
-    ]
   },
   {
     "id": 199,
@@ -1378,21 +1309,6 @@
     "lifes": [
       "photos/life/santa-cole-tatu-table-lamp-life.webp"
     ]
-  },
-  {
-    "id": 289,
-    "brand": "FontanaArte",
-    "name": "Setareh Medium Table Lamp",
-    "section": "LIGHTING",
-    "category": "Table Lamps",
-    "qty": 1,
-    "listEur": 1495,
-    "outletEur": 897,
-    "saleEur": 897,
-    "discountPct": 40,
-    "dims": "",
-    "dekupe": "photos/dekupe/fontanaarte-setareh-medium.webp",
-    "lifes": []
   },
   {
     "id": 290,
@@ -3105,25 +3021,6 @@
     ]
   },
   {
-    "id": 517,
-    "brand": "Moooi",
-    "name": "Container Table",
-    "section": "INDOOR",
-    "category": "Tables & Consoles",
-    "qty": 1,
-    "listEur": 1544,
-    "outletEur": 850,
-    "saleEur": 850,
-    "discountPct": 45,
-    "dims": "Ø120cm H:72cm",
-    "dekupe": "photos/dekupe/moooi-container-table.webp",
-    "lifes": [
-      "photos/life/moooi-container-table-life2.webp",
-      "photos/life/moooi-container-table-life.webp",
-      "photos/life/moooi-container-table-life3.webp"
-    ]
-  },
-  {
     "id": 518,
     "brand": "Roda",
     "name": "Spool Coffee Table",
@@ -3838,22 +3735,6 @@
     ]
   },
   {
-    "id": 593,
-    "brand": "Magis",
-    "name": "Steelwood Chair",
-    "section": "OFFICE",
-    "category": "Chairs",
-    "qty": 1,
-    "listEur": 420,
-    "outletEur": 180,
-    "saleEur": 180,
-    "discountPct": 57,
-    "dekupe": "photos/dekupe/magis-steelwood-chair.webp",
-    "lifes": [
-      "photos/life/magis-steelwood-chair-life.webp"
-    ]
-  },
-  {
     "id": 594,
     "brand": "Vitra",
     "name": "Eames Plastic Chair",
@@ -4115,22 +3996,6 @@
     }
   },
   {
-    "id": 610,
-    "brand": "Billiani",
-    "name": "Chair",
-    "section": "OFFICE",
-    "category": "Chairs",
-    "qty": 1,
-    "listEur": 300,
-    "outletEur": 150,
-    "saleEur": 150,
-    "discountPct": 50,
-    "dekupe": "photos/dekupe/billiani-chair.webp",
-    "lifes": [
-      "photos/life/billiani-chair-life.webp"
-    ]
-  },
-  {
     "id": 612,
     "brand": "Vitra",
     "name": "Eames Plastic Armchair Red",
@@ -4144,22 +4009,6 @@
     "dekupe": "photos/dekupe/vitra-eames-plastic-armchair-red.webp",
     "lifes": [
       "photos/life/vitra-eames-plastic-armchair-red-life.webp"
-    ]
-  },
-  {
-    "id": 613,
-    "brand": "Vitra",
-    "name": "Tom Vac Chair Blue",
-    "section": "OFFICE",
-    "category": "Chairs",
-    "qty": 1,
-    "listEur": 299,
-    "outletEur": 130,
-    "saleEur": 130,
-    "discountPct": 57,
-    "dekupe": "photos/dekupe/vitra-tom-vac-blue.webp",
-    "lifes": [
-      "photos/life/vitra-tom-vac-blue-life.webp"
     ]
   },
   {
@@ -4371,40 +4220,6 @@
     ]
   },
   {
-    "id": 625,
-    "brand": "Fendi Casa",
-    "name": "Ohe Table",
-    "section": "INDOOR",
-    "category": "Tables & Consoles",
-    "qty": 1,
-    "listEur": 12213,
-    "outletEur": 6720,
-    "saleEur": 6720,
-    "discountPct": 45,
-    "dims": "Ø180cm H:72cm · Green marble top",
-    "dekupe": "photos/dekupe/fendi-casa-ohe-table.webp",
-    "lifes": [
-      "photos/life/fendi-casa-ohe-2.webp"
-    ]
-  },
-  {
-    "id": 626,
-    "brand": "Fendi Casa",
-    "name": "Ohe Chair",
-    "section": "INDOOR",
-    "category": "Chairs",
-    "qty": 6,
-    "listEur": 26910,
-    "outletEur": 14800,
-    "saleEur": 14800,
-    "discountPct": 45,
-    "dims": "70 x 60cm H:44/73cm · İndirimli 6 adet fiyatı (1 adet: 2.466 €)",
-    "dekupe": "photos/dekupe/fendi-casa-ohe-chair.webp",
-    "lifes": [
-      "photos/dekupe/fendi-ohe-chair-new.webp"
-    ]
-  },
-  {
     "id": 627,
     "brand": "Living Divani",
     "name": "Gala Armchair",
@@ -4475,23 +4290,6 @@
     "dekupe": "photos/dekupe/andreu-world-costa-chair.webp",
     "lifes": [
       "photos/life/andreu-world-costa-chair-life.webp"
-    ]
-  },
-  {
-    "id": 632,
-    "brand": "Cimento",
-    "name": "Zaccaria Stool",
-    "section": "OUTDOOR",
-    "category": "Outdoor Accents",
-    "qty": 1,
-    "listEur": 3560,
-    "outletEur": 1960,
-    "saleEur": 1960,
-    "discountPct": 45,
-    "dims": "45 x 48cm H:56cm",
-    "dekupe": "photos/dekupe/cimento-zaccaria-stool.webp",
-    "lifes": [
-      "photos/life/cimento-zaccaria-stool-life.webp"
     ]
   },
   {
@@ -4856,24 +4654,6 @@
     "dekupe": "photos/dekupe/cimento-torcello-chair.webp",
     "lifes": [
       "photos/life/cimento-torcello-chair-life.webp"
-    ]
-  },
-  {
-    "id": 656,
-    "added": "2026-12-16",
-    "brand": "B&B Italia",
-    "name": "Diesis Armchair",
-    "section": "INDOOR",
-    "category": "Armchairs",
-    "qty": 1,
-    "listEur": 8711,
-    "outletEur": 4795,
-    "saleEur": 4795,
-    "discountPct": 45,
-    "dims": "106 x 90cm H:44/80cm",
-    "dekupe": "photos/dekupe/bb-italia-diesis-armchair.webp",
-    "lifes": [
-      "photos/life/bb-italia-diesis-armchair-life.webp"
     ]
   },
   {
