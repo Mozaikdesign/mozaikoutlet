@@ -879,24 +879,6 @@
     ]
   },
   {
-    "id": 213,
-    "brand": "B&B Italia",
-    "name": "Mirto Table",
-    "section": "OUTDOOR",
-    "category": "Outdoor Tables",
-    "qty": 1,
-    "listEur": 3912,
-    "outletEur": 1900,
-    "saleEur": 1900,
-    "discountPct": 51,
-    "dims": "150 x 150cm H:74cm",
-    "dekupe": "photos/dekupe/bb-mirto-table-2155.webp",
-    "lifes": [
-      "photos/dekupe/bb-mirto-table.webp",
-      "photos/life/bb-mirto-table-life.webp"
-    ]
-  },
-  {
     "id": 214,
     "brand": "Gandia Blasco",
     "name": "Isla Chair",
@@ -3341,23 +3323,6 @@
     ]
   },
   {
-    "id": 552,
-    "brand": "Knoll",
-    "name": "Womb Settee",
-    "section": "INDOOR",
-    "category": "Sofas",
-    "qty": 1,
-    "listEur": 8124,
-    "outletEur": 4000,
-    "saleEur": 4000,
-    "discountPct": 51,
-    "dims": "159 x 94cm H:43,5/92cm",
-    "dekupe": "photos/dekupe/knoll-womb-settee.webp",
-    "lifes": [
-      "photos/life/knoll-womb-settee-life.webp"
-    ]
-  },
-  {
     "id": 554,
     "brand": "B&B Italia",
     "name": "Pab Wall Unit",
@@ -3891,10 +3856,10 @@
     "name": "EA 108 Chair",
     "section": "OFFICE",
     "category": "Chairs",
-    "qty": 8,
-    "listEur": 20064,
-    "outletEur": 12040,
-    "saleEur": 12040,
+    "qty": 2,
+    "listEur": 5016,
+    "outletEur": 3010,
+    "saleEur": 3010,
     "discountPct": 40,
     "dims": "55 × 58 cm, H 48 / 82 cm",
     "dekupe": "photos/dekupe/vitra-ea108-chair.webp",
@@ -3902,8 +3867,8 @@
       "photos/life/vitra-ea108-chair-life.webp"
     ],
     "note": {
-      "tr": "8 adet fiyatıdır — adet fiyatı 1.505 €.",
-      "en": "Price for 8 — €1,505 each."
+      "tr": "2 adet fiyatıdır — adet fiyatı 1.505 €.",
+      "en": "Price for 2 — €1,505 each."
     }
   },
   {
@@ -4062,23 +4027,6 @@
     ]
   },
   {
-    "id": 618,
-    "brand": "Edra",
-    "name": "Standard Sofa",
-    "section": "INDOOR",
-    "category": "Sofas",
-    "qty": 1,
-    "listEur": 24774,
-    "outletEur": 13625,
-    "saleEur": 13625,
-    "discountPct": 45,
-    "dims": "334 x 154cm H:40/92cm",
-    "dekupe": "photos/dekupe/edra-standard-sofa.webp",
-    "lifes": [
-      "photos/life/edra-standard-sofa-life.webp"
-    ]
-  },
-  {
     "id": 386,
     "brand": "B&B Italia",
     "name": "Pablo Sofa",
@@ -4221,23 +4169,6 @@
     ]
   },
   {
-    "id": 629,
-    "brand": "Acerbis",
-    "name": "Free System Sofa",
-    "section": "INDOOR",
-    "category": "Sofas",
-    "qty": 1,
-    "listEur": 28210,
-    "outletEur": 15515,
-    "saleEur": 15515,
-    "discountPct": 45,
-    "dims": "400 x 200cm H:39/74cm",
-    "dekupe": "photos/dekupe/acerbis-freesystem-sofa.webp",
-    "lifes": [
-      "photos/life/acerbis-freesystem-2.webp"
-    ]
-  },
-  {
     "id": 630,
     "brand": "Knoll",
     "name": "Side Chair Black Cowhide",
@@ -4323,39 +4254,6 @@
     "dims": "48 x 53cm H:47,5/80cm · İndirimli 8 adet fiyatı (1 adet: 1.085 €)",
     "dekupe": "photos/dekupe/bb-italia-doyl-chair.webp",
     "lifes": []
-  },
-  {
-    "id": 638,
-    "brand": "B&B Italia",
-    "name": "Nooch Sofa",
-    "section": "OUTDOOR",
-    "category": "Outdoor Seating",
-    "qty": 1,
-    "listEur": 27592,
-    "outletEur": 15175,
-    "saleEur": 15175,
-    "discountPct": 45,
-    "dims": "420 x 195cm H:43/63cm",
-    "dekupe": "photos/dekupe/bb-italia-nooch-sofa.webp",
-    "lifes": []
-  },
-  {
-    "id": 639,
-    "brand": "B&B Italia",
-    "name": "Nooch Coffee Table",
-    "section": "OUTDOOR",
-    "category": "Outdoor Tables",
-    "qty": 1,
-    "listEur": 5411,
-    "outletEur": 2980,
-    "saleEur": 2980,
-    "discountPct": 45,
-    "dims": "136 x 95cm H:24cm",
-    "dekupe": "photos/dekupe/bb-nooch-outdoor-coffee-table.webp",
-    "lifes": [
-      "photos/life/bb-nooch-outdoor-coffee-table-life.webp",
-      "photos/life/bb-nooch-outdoor-coffee-table-life2.webp"
-    ]
   },
   {
     "id": 640,
@@ -4529,24 +4427,6 @@
     "dekupe": "photos/dekupe/maxalto-ebe-night-table.webp",
     "lifes": [
       "photos/life/maxalto-ebe-night-table-life.webp"
-    ]
-  },
-  {
-    "id": 651,
-    "added": "2026-12-16",
-    "brand": "Ceccotti",
-    "name": "Hypnos Armchair",
-    "section": "INDOOR",
-    "category": "Armchairs",
-    "qty": 2,
-    "listEur": 21348,
-    "outletEur": 11745,
-    "saleEur": 11745,
-    "discountPct": 45,
-    "dims": "74 x 60cm H:42/82cm · 2 adet fiyatıdır (1 adet: €5,872)",
-    "dekupe": "photos/dekupe/ceccotti-hypnos-armchair.webp",
-    "lifes": [
-      "photos/life/ceccotti-hypnos-armchair-life.webp"
     ]
   },
   {
